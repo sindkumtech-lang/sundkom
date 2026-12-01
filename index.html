@@ -3,39 +3,192 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سندكم لخدمات | سندكم</title>
+<title>سندكم PRO</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#15803d">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f6f8f7;color:#111;text-align:center}
-header{background:#fff;padding:30px 15px;box-shadow:0 2px 10px #0001}
-header img{width:150px;height:150px;object-fit:cover;border-radius:50%}
-h1{font-size:32px;margin:15px 0 5px;color:#0a7a5a}
-p{color:#555;line-height:1.8}
-.hero{padding:40px 20px}
-.hero h2{font-size:26px;margin-bottom:10px}
-.btn{display:inline-block;background:#0a7a5a;color:#fff;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:15px}
-.cards{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
-.card{background:#fff;width:280px;padding:20px;border-radius:15px;box-shadow:0 2px 10px #0001}
-.card h3{color:#0a7a5a;margin-bottom:8px}
-footer{background:#0a2e26;color:#fff;padding:20px;margin-top:20px}
+body{font-family:system-ui,Tahoma;background:#f1f5f9}
+.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
+input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:6px}
+.btn{padding:10px 14px;border-radius:10px;font-weight:bold;display:inline-block;text-align:center}
+.tab-btn.active{background:#16a34a!important;color:#fff!important}
+.overdue{background:#fee2e2!important;border:1px solid red}
+.admin-only{display:none}
+body.is-admin .admin-only{display:block}
+body.is-admin .admin-only-flex{display:flex}
+@media print{body *{visibility:hidden} #printArea,#printArea *{visibility:visible} #printArea{position:absolute;top:0;right:0;width:100%}}
 </style>
 </head>
 <body>
-<header>
-<img src="logo.png" alt="سندكم">
-<h1>سندكم لخدمات</h1>
-<p>سندك الموثوق في كل خدماتك</p>
+
+<header class="bg-white shadow sticky top-0 z-50">
+<div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+<div class="flex items-center gap-2">
+<img id="shopLogoImg" class="w-10 h-10 rounded-full object-cover hidden" src="">
+<div><div class="font-black text-xl text-green-700" id="shopNameLabel">سندكم <span class="text-orange-500">PRO</span></div><div class="text-xs text-gray-500"><span id="userLabel">ضيف</span> - <span id="roleLabel">كاشير</span></div></div>
+</div>
+<div class="flex gap-2 flex-wrap">
+<button onclick="openSettings()" class="btn bg-gray-900 text-white text-sm admin-only">⚙️ إعدادات المحل</button>
+<button onclick="cloudSync()" class="btn bg-blue-600 text-white text-sm">☁️ سحابة</button>
+<button onclick="switchRole()" class="btn bg-purple-600 text-white text-sm">🔐 تبديل حساب</button>
+<button onclick="installApp()" class="btn bg-orange-500 text-white text-sm">📱 ثبت التطبيق</button>
+<a href="https://wa.me/249905662093" target="_blank" class="btn bg-green-600 text-white text-sm">واتساب</a>
+</div>
+</div>
+<div class="flex gap-2 px-4 pb-3 overflow-auto text-sm font-bold whitespace-nowrap">
+<a href="#home" class="bg-gray-100 px-3 py-2 rounded">الرئيسية</a><a href="#acc" class="bg-green-100 px-3 py-2 rounded">المحاسبة</a><a href="#statement" class="bg-blue-100 px-3 py-2 rounded">كشف حساب</a><a href="#close" class="bg-orange-100 px-3 py-2 rounded">قفل اليومية</a><a href="#settingsSec" class="bg-gray-200 px-3 py-2 rounded">الإعدادات</a>
+</div>
+<div id="alertBox" class="max-w-7xl mx-auto px-4 pb-2"></div>
 </header>
-<div class="hero">
-<h2>نخدمك بسرعة واحترافية</h2>
-<p>نوفر ليك خدمات متكاملة، سهلة وسريعة، وين ما كنت.</p>
-<a class="btn" href="https://wa.me/249905662093">اطلب خدمتك الآن عبر واتساب</a>
+
+<section id="home" class="max-w-7xl mx-auto p-4">
+<div class="bg-green-700 text-white rounded-3xl p-6 text-center">
+<h1 class="text-3xl md:text-5xl font-black" id="heroTitle">سندكم PRO - نظام شركات متكامل</h1>
+<p class="mt-2" id="heroSub">محاسبة + مخزون + ديون + باركود + سحابة + صلاحيات</p>
+<div class="flex flex-wrap justify-center gap-2 mt-4">
+<a href="#acc" class="btn bg-white text-green-700">افتح النظام</a>
+<button onclick="installApp()" class="btn bg-orange-500 text-white">📱 ثبت كتطبيق</button>
 </div>
-<div class="cards">
-<div class="card"><h3>خدمات سريعة</h3><p>تنفيذ سريع ودقيق لكل طلباتك.</p></div>
-<div class="card"><h3>دعم متواصل</h3><p>معاك خطوة بخطوة لحد ما تخلص خدمتك.</p></div>
-<div class="card"><h3>أسعار مناسبة</h3><p>خدمة ممتازة بسعر في متناول الجميع.</p></div>
 </div>
-<footer>© 2026 سندكم لخدمات - جميع الحقوق محفوظة</footer>
+</section>
+
+<!-- إعدادات المحل -->
+<section id="settingsSec" class="max-w-7xl mx-auto p-4 admin-only">
+<div class="card">
+<h2 class="font-black text-xl">⚙️ إعدادات المحل - بتطلع في الفاتورة</h2>
+<input id="setShop" placeholder="اسم المحل - مثال سندكم لخدمات">
+<input id="setAddr" placeholder="العنوان - مثال الخرطوم - السوق العربي">
+<input id="setPhone" placeholder="تلفون المحل - 0905662093">
+<input id="setBank" placeholder="رقم بنكك - مثال 1234567">
+<input id="setLogo" placeholder="رابط الشعار - الصق رابط صورة من النت">
+<button onclick="saveSettings()" class="btn bg-green-600 text-white w-full mt-3">حفظ إعدادات المحل</button>
+<p class="text-sm text-gray-500 mt-2">لو ما عندك رابط شعار، ارفع صورتك في أي موقع وخد الرابط، أو خليها فاضية.</p>
+</div>
+</section>
+
+<section id="acc" class="max-w-7xl mx-auto p-4">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
+<div class="card text-center"><p>💵 مبيعات</p><b id="dSales">0</b></div>
+<div class="card text-center admin-only"><p>💸 مصاريف</p><b id="dExp">0</b></div>
+<div class="card text-center"><p>📦 مخزون</p><b id="dStock">0</b></div>
+<div class="card text-center admin-only"><p>🏦 صافي ربح</p><b id="dProfit">0</b></div>
+<div class="card text-center"><p>📥 ديون ليك</p><b id="dDebtIn">0</b></div>
+<div class="card text-center admin-only"><p>📤 ديون عليك</p><b id="dDebtOut">0</b></div>
+<div class="card text-center"><p>👥 عملاء</p><b id="dCust">0</b></div>
+<div class="card text-center admin-only"><p>🏦 خزينة / بنك</p><b id="dCash">0</b></div>
+</div>
+<div class="flex gap-2 flex-wrap mb-4">
+<button onclick="showTab('inv')" id="b-inv" class="tab-btn active btn bg-gray-200">🧾 فواتير</button>
+<button onclick="showTab('exp')" id="b-exp" class="tab-btn btn bg-gray-200 admin-only">💸 مصاريف</button>
+<button onclick="showTab('stock')" id="b-stock" class="tab-btn btn bg-gray-200">📦 مخزون + باركود</button>
+<button onclick="showTab('debt')" id="b-debt" class="tab-btn btn bg-gray-200">💳 ديون</button>
+<button onclick="showTab('cust')" id="b-cust" class="tab-btn btn bg-gray-200">👥 عملاء</button>
+<button onclick="showTab('sal')" id="b-sal" class="tab-btn btn bg-gray-200 admin-only">👨‍💼 رواتب</button>
+<button onclick="showTab('cash')" id="b-cash" class="tab-btn btn bg-gray-200 admin-only">🏦 خزينة</button>
+<button onclick="showTab('rep')" id="b-rep" class="tab-btn btn bg-gray-200 admin-only">📊 تقارير</button>
+</div>
+
+<div id="t-inv" class="card">
+<h3 class="font-black">فاتورة جديدة</h3>
+<input id="scanInput" placeholder="امسح الباركود هنا واضغط Enter" onkeydown="if(event.key==='Enter') scanBarcode()">
+<input id="iCust" placeholder="اسم العميل">
+<input id="iItem" placeholder="الخدمة / المنتج">
+<input id="iQty" type="number" value="1">
+<input id="iPrice" type="number" placeholder="السعر">
+<select id="iPay"><option>كاش</option><option>بنكك</option><option>آجل</option></select>
+<button onclick="addInv()" class="btn bg-green-600 text-white w-full mt-3">حفظ + طباعة + واتساب</button>
+<div id="l-inv" class="mt-4 space-y-2"></div>
+</div>
+<div id="t-exp" class="card hidden"><h3 class="font-black">مصروف / إيراد</h3><select id="eType"><option>مصروف</option><option>إيراد</option></select><input id="eName" placeholder="البيان"><input id="eAmt" type="number" placeholder="المبلغ"><button onclick="addExp()" class="btn bg-red-600 text-white w-full mt-3">حفظ</button><div id="l-exp" class="mt-4 space-y-2"></div></div>
+<div id="t-stock" class="card hidden"><h3 class="font-black">مخزون + باركود</h3><input id="sName" placeholder="اسم الصنف"><input id="sQty" type="number" placeholder="الكمية"><input id="sPrice" type="number" placeholder="سعر البيع"><input id="sCost" type="number" placeholder="سعر الشراء"><input id="sCode" placeholder="كود الباركود (فاضي = تلقائي)"><button onclick="addStock()" class="btn bg-blue-600 text-white w-full mt-3">حفظ + باركود</button><div id="l-stock" class="mt-4 space-y-3"></div></div>
+<div id="t-debt" class="card hidden"><h3 class="font-black">دين جديد</h3><input id="dName" placeholder="اسم الشخص"><input id="dPhone" placeholder="رقم واتساب الزول - مثال 2499xxxx"><select id="dType"><option value="ليك">دين ليك</option><option value="عليك">دين عليك</option></select><input id="dAmt" type="number" placeholder="المبلغ"><input id="dDate" type="date"><button onclick="addDebt()" class="btn bg-orange-500 text-white w-full mt-3">حفظ الدين</button><div id="l-debt" class="mt-4 space-y-2"></div></div>
+<div id="t-cust" class="card hidden"><h3 class="font-black">عميل / مورد</h3><input id="cName" placeholder="الاسم"><input id="cPhone" placeholder="التلفون"><select id="cType"><option>عميل</option><option>مورد</option></select><button onclick="addCust()" class="btn bg-blue-600 text-white w-full mt-3">حفظ</button><div id="l-cust" class="mt-4 space-y-2"></div></div>
+<div id="t-sal" class="card hidden"><h3 class="font-black">راتب</h3><input id="saName" placeholder="اسم الموظف"><input id="saAmt" type="number" placeholder="الراتب"><select id="saStatus"><option>مدفوع</option><option>غير مدفوع</option></select><button onclick="addSal()" class="btn bg-purple-600 text-white w-full mt-3">حفظ</button><div id="l-sal" class="mt-4 space-y-2"></div></div>
+<div id="t-cash" class="card hidden"><h3 class="font-black">خزينة / بنك</h3><select id="caType"><option>إيداع خزينة</option><option>سحب خزينة</option><option>إيداع بنك</option><option>سحب بنك</option></select><input id="caAmt" type="number" placeholder="المبلغ"><input id="caNote" placeholder="البيان"><button onclick="addCash()" class="btn bg-teal-600 text-white w-full mt-3">حفظ</button><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-green-50 p-3 rounded text-center">خزينة<br><b id="cashBal">0</b></div><div class="bg-blue-50 p-3 rounded text-center">بنك<br><b id="bankBal">0</b></div></div><div id="l-cash" class="mt-4 space-y-2"></div></div>
+<div id="t-rep" class="card hidden"><h3 class="font-black">تقارير (مدير فقط)</h3><p id="repText" class="leading-8"></p><div class="flex gap-2 flex-wrap mt-3"><button onclick="window.print()" class="btn bg-gray-900 text-white">طباعة</button><button onclick="exportData()" class="btn bg-green-600 text-white">تصدير نسخة</button><button onclick="clearAll()" class="btn bg-red-100 text-red-700">مسح الكل</button></div><input type="file" id="importFile" class="hidden" onchange="importData(event)"><button onclick="document.getElementById('importFile').click()" class="btn bg-blue-100 mt-3">استيراد نسخة</button></div>
+</section>
+
+<section id="statement" class="max-w-7xl mx-auto p-4">
+<div class="card"><h2 class="font-black text-xl">📄 كشف حساب عميل</h2><select id="stmtCust" onchange="showStatement()"></select><div id="stmtResult" class="mt-4"></div><button onclick="printStatement()" class="btn bg-gray-900 text-white mt-3">طباعة كشف الحساب</button></div>
+</section>
+
+<section id="close" class="max-w-7xl mx-auto p-4 admin-only">
+<div class="card"><h2 class="font-black text-xl">🔒 قفل اليومية</h2><div id="closeResult" class="mt-4 leading-8"></div><input id="closeCash" type="number" placeholder="الكاش الفعلي في الخزينة"><button onclick="doClose()" class="btn bg-orange-500 text-white w-full mt-3">قفل اليوم</button><div id="closeHistory" class="mt-4 space-y-2"></div></div>
+</section>
+
+<p class="text-center text-gray-500 py-6">© 2026 <span id="footerShop">سندكم</span> PRO - <span id="footerPhone">0905662093</span></p>
+<div id="printArea" class="hidden"></div>
+
+<script>
+let DB=JSON.parse(localStorage.getItem('sundkomPRO')||'{"inv":[],"exp":[],"stock":[],"debt":[],"cust":[],"sal":[],"cash":[],"closes":[]}');
+let SET=JSON.parse(localStorage.getItem('sundkomSET')||'{"shop":"سندكم لخدمات","addr":"الخرطوم","phone":"0905662093","bank":"","logo":""}');
+let ROLE=localStorage.getItem('sundkomROLE')||'cashier';
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert('من المتصفح: اضغط ⋮ فوق > Add to Home Screen / تثبيت التطبيق - ح يبقى أيقونة في تلفونك');}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+function save(){localStorage.setItem('sundkomPRO',JSON.stringify(DB));localStorage.setItem('sundkomSET',JSON.stringify(SET));localStorage.setItem('sundkomROLE',ROLE);render();}
+function switchRole(){let pin=prompt('اكتب رمز المدير (جرب 1234) - لو انت كاشير اضغط إلغاء:');if(pin==='1234'){ROLE='admin';alert('مرحب بيك يا مدير - هسي بتشوف الأرباح والتقارير');}else if(pin===null){ROLE='cashier';}else{alert('الرمز غلط - ح تفضل كاشير (تبيع بس)');ROLE='cashier';}save();}
+function openSettings(){document.getElementById('settingsSec').scrollIntoView({behavior:'smooth'});}
+function saveSettings(){SET.shop=setShop.value||SET.shop;SET.addr=setAddr.value||SET.addr;SET.phone=setPhone.value||SET.phone;SET.bank=setBank.value||SET.bank;SET.logo=setLogo.value||SET.logo;save();alert('تم حفظ إعدادات المحل - هسي بتطلع في كل فاتورة');}
+function cloudSync(){
+let code=prompt('للمزامنة السحابية:\n1- اضغط موافق عشان تنزل نسخة\n2- انسخ الملف وارفعو في Google Drive\n3- في التلفون التاني اضغط استيراد واختار نفس الملف\n\nاكتب OK للمزامنة:');
+if(code!==null){exportData();alert('تم تنزيل نسخة سحابية - ارفعها في Drive وافتحها من أي جهاز');}
+let shareCode=btoa(unescape(encodeURIComponent(JSON.stringify(DB)))).slice(0,100);
+navigator.clipboard&&navigator.clipboard.writeText(shareCode);
+}
+function showTab(t){['inv','exp','stock','debt','cust','sal','cash','rep'].forEach(x=>{let el=document.getElementById('t-'+x);if(el)el.classList.add('hidden');let b=document.getElementById('b-'+x);if(b)b.classList.remove('active')});document.getElementById('t-'+t).classList.remove('hidden');document.getElementById('b-'+t).classList.add('active');}
+function addInv(){let c=iCust.value.trim(),it=iItem.value.trim(),q=+iQty.value||1,p=+iPrice.value;if(!c||!it||!p)return alert('اكمل البيانات');let total=q*p;DB.inv.push({c,it,q,p,total,pay:iPay.value,date:new Date().toLocaleDateString('ar'),ts:Date.now()});if(iPay.value!=='آجل')DB.cash.push({type:iPay.value=='بنكك'?'إيداع بنك':'إيداع خزينة',amt:total,note:'فاتورة '+c});else DB.debt.push({name:c,phone:'',type:'ليك',amt:total,date:new Date().toISOString().slice(0,10)});save();printInv(DB.inv[DB.inv.length-1]);iCust.value='';iItem.value='';iPrice.value='';}
+function printInv(x){document.getElementById('printArea').innerHTML=`<div style="padding:20px;font-family:Tahoma;text-align:center">${SET.logo?`<img src="${SET.logo}" style="width:80px;height:80px;object-fit:cover;border-radius:50%">`:''}<h2>${SET.shop} - فاتورة</h2><p>${SET.addr} | ${SET.phone}</p><p>بنكك: ${SET.bank||'-'}</p><hr><p style="text-align:right">العميل: ${x.c}<br>الخدمة: ${x.it}<br>الكمية: ${x.q} × ${x.p} = ${x.total} جنيه<br>الدفع: ${x.pay} | ${x.date}</p><p>شكراً لتعاملك معنا ❤️</p></div>`;window.print();}
+function scanBarcode(){let code=scanInput.value.trim();let f=DB.stock.find(s=>String(s.code)===code);if(f){iItem.value=f.n;iPrice.value=f.price;alert('لقيت: '+f.n);}else alert('ما لقيت صنف');scanInput.value='';}
+function addExp(){if(ROLE!=='admin')return alert('دي للمدير بس');let t=eType.value,n=eName.value.trim(),a=+eAmt.value;if(!n||!a)return alert('اكمل');DB.exp.push({t,n,a});DB.cash.push({type:t=='مصروف'?'سحب خزينة':'إيداع خزينة',amt:a,note:n});save();eName.value='';eAmt.value='';}
+function addStock(){let n=sName.value.trim(),q=+sQty.value||0,a=+sPrice.value||0,c=+sCost.value||0;if(!n)return alert('اكتب الاسم');let code=sCode.value.trim()||('1'+Math.floor(1000+Math.random()*9000));DB.stock.push({n,q,price:a,cost:c,code});save();sName.value='';sQty.value='';sPrice.value='';sCost.value='';sCode.value='';}
+function addDebt(){let n=dName.value.trim(),a=+dAmt.value;if(!n||!a)return alert('اكمل');DB.debt.push({name:n,phone:dPhone.value,type:dType.value,amt:a,date:dDate.value||new Date().toISOString().slice(0,10)});save();dName.value='';dAmt.value='';dPhone.value='';}
+function addCust(){let n=cName.value.trim();if(!n)return alert('اكتب الاسم');DB.cust.push({n,p:cPhone.value,type:cType.value});save();cName.value='';cPhone.value='';}
+function addSal(){if(ROLE!=='admin')return alert('دي للمدير بس');let n=saName.value.trim(),a=+saAmt.value;if(!n||!a)return alert('اكمل');DB.sal.push({n,a,status:saStatus.value});if(saStatus.value=='مدفوع')DB.cash.push({type:'سحب خزينة',amt:a,note:'راتب '+n});save();saName.value='';saAmt.value='';}
+function addCash(){if(ROLE!=='admin')return alert('دي للمدير بس');let a=+caAmt.value;if(!a)return alert('اكتب المبلغ');DB.cash.push({type:caType.value,amt:a,note:caNote.value});save();caAmt.value='';caNote.value='';}
+function del(arr,i){DB[arr].splice(i,1);save();}
+function isOverdue(d){if(!d.date)return false;return (Date.now()-new Date(d.date).getTime())/(1000*60*60*24)>7&&d.amt>0;}
+function sendDebtWhatsApp(i){let d=DB.debt[i];let phone=d.phone||prompt('اكتب رقم واتساب '+d.name+' بدون + مثال 2499xxxx:');if(!phone)return;let msg=`مرحبا ${d.name} 👋\nمعاك ${SET.shop}\nعليك دين ${d.amt} جنيه من يوم ${d.date}\nلو سمحت ممكن تسدد؟\nبنكك: ${SET.bank}\nواتساب: ${SET.phone}`;window.open('https://wa.me/'+phone+'?text='+encodeURIComponent(msg),'_blank');}
+function showStatement(){let name=stmtCust.value;if(!name)return;let invs=DB.inv.filter(x=>x.c===name);let debts=DB.debt.filter(x=>x.name===name&&x.type=='ليك');let total=invs.reduce((s,x)=>s+x.total,0);let debtTotal=debts.reduce((s,x)=>s+x.amt,0);let paid=invs.filter(x=>x.pay!=='آجل').reduce((s,x)=>s+x.total,0);document.getElementById('stmtResult').innerHTML=`<div class="bg-gray-50 p-3 rounded leading-8"><b>${SET.shop} - كشف حساب ${name}</b><br>فواتير: ${invs.length} - إجمالي: ${total} ج - مدفوع: ${paid} ج - باقي: ${debtTotal} ج<hr>${invs.map(x=>`${x.date} - ${x.it} - ${x.total} ج - ${x.pay}`).join('<br>')}</div>`;}
+function printStatement(){document.getElementById('printArea').innerHTML=document.getElementById('stmtResult').innerHTML;window.print();}
+function doClose(){if(ROLE!=='admin')return alert('دي للمدير بس');let sales=DB.inv.reduce((s,x)=>s+x.total,0);let expAmt=DB.exp.filter(x=>x.t=='مصروف').reduce((s,x)=>s+x.a,0);let cashBal=DB.cash.filter(x=>x.type.includes('خزينة')&&x.type.includes('إيداع')).reduce((s,x)=>s+x.amt,0)-DB.cash.filter(x=>x.type.includes('خزينة')&&x.type.includes('سحب')).reduce((s,x)=>s+x.amt,0);let actual=+closeCash.value||cashBal;DB.closes.push({date:new Date().toLocaleString('ar'),sales,expAmt,cashBal,actual,diff:actual-cashBal});save();alert('تم قفل اليوم - الفرق: '+(actual-cashBal)+' ج');closeCash.value='';}
+function exportData(){let b=new Blob([JSON.stringify({DB,SET,ROLE})],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sundkom-cloud-backup.json';a.click();}
+function importData(e){let r=new FileReader();r.onload=()=>{try{let j=JSON.parse(r.result);if(j.DB){DB=j.DB;SET=j.SET||SET;}else DB=j;save();alert('تم الاستيراد - دي السحابة حقتك')}catch(err){alert('ملف غير صحيح')}};r.readAsText(e.target.files[0]);}
+function clearAll(){if(ROLE!=='admin')return alert('دي للمدير بس');if(confirm('تمسح كل البيانات؟')){DB={inv:[],exp:[],stock:[],debt:[],cust:[],sal:[],cash:[],closes:[]};save();}}
+function render(){
+document.body.classList.toggle('is-admin',ROLE==='admin');
+document.getElementById('roleLabel').textContent=ROLE==='admin'?'مدير 👑':'كاشير';
+document.getElementById('userLabel').textContent=ROLE==='admin'?'المدير':'الكاشير';
+document.getElementById('shopNameLabel').innerHTML=SET.shop+' <span class="text-orange-500">PRO</span>';
+document.getElementById('heroTitle').textContent=SET.shop+' - نظام شركات متكامل';
+document.getElementById('footerShop').textContent=SET.shop;document.getElementById('footerPhone').textContent=SET.phone;
+if(SET.logo){let img=document.getElementById('shopLogoImg');img.src=SET.logo;img.classList.remove('hidden');}
+setShop.value=SET.shop;setAddr.value=SET.addr;setPhone.value=SET.phone;setBank.value=SET.bank;setLogo.value=SET.logo;
+let sales=DB.inv.reduce((s,x)=>s+x.total,0);let expAmt=DB.exp.filter(x=>x.t=='مصروف').reduce((s,x)=>s+x.a,0);let incAmt=DB.exp.filter(x=>x.t=='إيراد').reduce((s,x)=>s+x.a,0);let salAmt=DB.sal.reduce((s,x)=>s+x.a,0);
+let cashBal=DB.cash.filter(x=>x.type.includes('خزينة')&&x.type.includes('إيداع')).reduce((s,x)=>s+x.amt,0)-DB.cash.filter(x=>x.type.includes('خزينة')&&x.type.includes('سحب')).reduce((s,x)=>s+x.amt,0);
+let bankBal=DB.cash.filter(x=>x.type.includes('بنك')&&x.type.includes('إيداع')).reduce((s,x)=>s+x.amt,0)-DB.cash.filter(x=>x.type.includes('بنك')&&x.type.includes('سحب')).reduce((s,x)=>s+x.amt,0);
+dSales.textContent=sales+' ج';if(document.getElementById('dExp'))dExp.textContent=expAmt+' ج';dStock.textContent=DB.stock.length+' صنف';if(document.getElementById('dProfit'))dProfit.textContent=(sales+incAmt-expAmt-salAmt)+' ج';dDebtIn.textContent=DB.debt.filter(x=>x.type=='ليك').reduce((s,x)=>s+x.amt,0)+' ج';if(document.getElementById('dDebtOut'))dDebtOut.textContent=DB.debt.filter(x=>x.type=='عليك').reduce((s,x)=>s+x.amt,0)+' ج';dCust.textContent=DB.cust.length;if(document.getElementById('dCash'))dCash.textContent='خزينة '+cashBal+' | بنك '+bankBal;
+if(document.getElementById('cashBal'))cashBal.textContent=cashBal+' ج';if(document.getElementById('bankBal'))bankBal.textContent=bankBal+' ج';
+let overdue=DB.debt.filter(isOverdue);
+document.getElementById('alertBox').innerHTML=overdue.length?`<div class="bg-red-100 text-red-700 p-3 rounded font-bold">⚠️ ${overdue.length} دين متأخر! ${overdue.map(x=>x.name+' ('+x.amt+' ج)').join(' ، ')} - اضغط زر واتساب في قسم الديون لتنبيههم</div>`:`<div class="bg-green-50 text-green-700 p-2 rounded text-sm">✅ لا توجد ديون متأخرة</div>`;
+document.getElementById('l-inv').innerHTML=DB.inv.map((x,i)=>`<div class="flex justify-between bg-gray-50 p-2 rounded text-sm"><span>${x.c} - ${x.it} (${x.q}×${x.p}) = ${x.total} ج - ${x.pay}</span><span><button onclick="printInv(DB.inv[${i}])" class="text-blue-600">طباعة</button> <button onclick="del('inv',${i})" class="text-red-600">حذف</button></span></div>`).join('')||'لا توجد فواتير';
+document.getElementById('l-exp').innerHTML=DB.exp.map((x,i)=>`<div class="flex justify-between bg-gray-50 p-2 rounded text-sm"><span>${x.t}: ${x.n} - ${x.a} ج</span><button onclick="del('exp',${i})" class="text-red-600">حذف</button></div>`).join('')||'لا توجد';
+document.getElementById('l-stock').innerHTML=DB.stock.map((x,i)=>`<div class="bg-gray-50 p-3 rounded"><div class="flex justify-between text-sm"><span>${x.n} - كمية ${x.q} - بيع ${x.price} - كود ${x.code}</span><span><button onclick="DB.stock[${i}].q--;save()" class="text-green-700">بيع -1</button> <button onclick="del('stock',${i})" class="text-red-600">حذف</button></span></div><svg id="bc-${i}"></svg></div>`).join('')||'المخزون فاضي';
+DB.stock.forEach((x,i)=>{try{JsBarcode('#bc-'+i,String(x.code),{format:'CODE128',width:1.5,height:40})}catch(e){}});
+document.getElementById('l-debt').innerHTML=DB.debt.map((x,i)=>`<div class="flex justify-between p-2 rounded text-sm ${isOverdue(x)?'overdue':'bg-gray-50'}"><span>دين ${x.type}: ${x.name} - ${x.amt} ج - ${x.date} ${isOverdue(x)?'⚠️ متأخر!':''}</span><span><button onclick="sendDebtWhatsApp(${i})" class="text-green-700">📲 واتساب تنبيه</button> <button onclick="DB.debt[${i}].amt=0;save()" class="text-blue-600">سدد</button> <button onclick="del('debt',${i})" class="text-red-600">حذف</button></span></div>`).join('')||'لا توجد ديون';
+document.getElementById('l-cust').innerHTML=DB.cust.map((x,i)=>`<div class="flex justify-between bg-gray-50 p-2 rounded text-sm"><span>${x.type}: ${x.n} - ${x.p}</span><span><button onclick="stmtCust.value='${x.n}';showStatement();location.hash='#statement'" class="text-blue-600">كشف حساب</button> <button onclick="del('cust',${i})" class="text-red-600">حذف</button></span></div>`).join('')||'لا يوجد عملاء';
+document.getElementById('l-sal').innerHTML=DB.sal.map((x,i)=>`<div class="flex justify-between bg-gray-50 p-2 rounded text-sm"><span>${x.n} - ${x.a} ج - ${x.status}</span><button onclick="del('sal',${i})" class="text-red-600">حذف</button></div>`).join('')||'لا توجد رواتب';
+document.getElementById('l-cash').innerHTML=DB.cash.map((x,i)=>`<div class="flex justify-between bg-gray-50 p-2 rounded text-sm"><span>${x.type}: ${x.amt} ج - ${x.note}</span><button onclick="del('cash',${i})" class="text-red-600">حذف</button></div>`).join('')||'لا توجد حركات';
+document.getElementById('closeResult').innerHTML=`مبيعات: ${sales} ج<br>مصاريف: ${expAmt} ج<br>خزينة متوقعة: ${cashBal} ج | بنك: ${bankBal} ج`;
+document.getElementById('closeHistory').innerHTML=DB.closes.map(x=>`<div class="bg-gray-50 p-2 rounded text-sm">${x.date} - مبيعات ${x.sales} - خزينة ${x.cashBal} - فعلي ${x.actual} - فرق ${x.diff}</div>`).join('')||'لسه ما قفلت أي يوم';
+document.getElementById('repText').innerHTML=`المبيعات: ${sales} ج<br>المصاريف: ${expAmt} ج<br>الرواتب: ${salAmt} ج<br>صافي الربح: ${sales+incAmt-expAmt-salAmt} ج<br>خزينة: ${cashBal} | بنك: ${bankBal}`;
+let names=[...new Set([...DB.cust.map(x=>x.n),...DB.inv.map(x=>x.c)])];
+document.getElementById('stmtCust').innerHTML=names.map(n=>`<option>${n}</option>`).join('')||'<option>لا يوجد عملاء</option>';
+}
+render();
+</script>
 </body>
-  </html>
+</html>
