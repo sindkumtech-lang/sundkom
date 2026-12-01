@@ -3,222 +3,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سندكم لخدمات - سندك في كل حاجة</title>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#15803d">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<title>سندكم لخدمات</title>
 <style>
-body{font-family:system-ui,Tahoma;background:#f1f5f9}
-.card{background:#fff;border-radius:16px;padding:16px;box-shadow:0 4px 12px rgba(0,0,0,.05)}
-input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;margin-top:6px}
-.btn{padding:10px 14px;border-radius:10px;font-weight:bold;display:inline-block;text-align:center}
-.tab-btn.active{background:#16a34a!important;color:#fff!important}
-.overdue{background:#fee2e2!important;border:1px solid red}
-.admin-only{display:none}
-body.is-admin .admin-only{display:block}
-@media print{body *{visibility:hidden} #printArea,#printArea *{visibility:visible} #printArea{position:absolute;top:0;right:0;width:100%}}
+*{box-sizing:border-box;font-family:sans-serif}
+body{margin:0;background:#f2f2f2}
+header{background:#0f766e;color:#fff;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.container{padding:15px}
+.card{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.card h3{margin:0 0 5px}
+.price{color:#0f766e;font-weight:bold;font-size:18px}
+button{width:100%;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;margin-top:8px}
+input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;font-size:18px;text-align:center}
+#lock{position:fixed;inset:0;background:#0f766e;display:flex;align-items:center;justify-content:center;z-index:999}
+.lock-box{background:#fff;padding:25px;border-radius:16px;width:90%;max-width:350px;text-align:center}
+.lock-box h2{margin:0 0 10px}
+#msg{color:red;margin-top:10px;min-height:20px}
+#cartBar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;text-align:center;display:none}
 </style>
 </head>
 <body>
 
-<!-- قفل التطبيق -->
-<div id="lockScreen" style="position:fixed;inset:0;background:#15803d;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center">
-  <h1 style="color:white;font-size:32px;font-weight:900">سندكم لخدمات 🔒</h1>
-  <p style="color:#dcfce7;margin:10px 0">سندكم لخدمات - لأي حاجة محتاجها في بيتك ومحلك وشغلك ✅</p>
-  <p style="color:white">اكتب رمز الدخول</p>
-  <input id="appPin" type="password" inputmode="numeric" placeholder="اكتب الرمز" style="width:260px;max-width:90%;padding:14px;border-radius:12px;border:none;text-align:center;font-size:20px;margin-top:10px">
-  <button onclick="unlockApp()" style="width:260px;max-width:90%;background:#f97316;color:white;padding:14px;border-radius:12px;font-weight:bold;margin-top:12px;font-size:18px">🔓 افتح التطبيق</button>
-  <p style="color:white;font-size:13px;margin-top:12px">مدير: 1234 | كاشير: 0000</p>
-  <a href="https://wa.me/249905662093" style="color:white;font-size:13px;margin-top:8px;text-decoration:underline">نسيت الرمز؟ راسلنا واتساب</a>
+<div id="lock">
+  <div class="lock-box">
+    <h2>🔒 سندكم لخدمات</h2>
+    <p>أدخل رمز الدخول</p>
+    <input type="password" id="code" placeholder="اكتب الرمز هنا" inputmode="numeric">
+    <button onclick="unlockApp()">🔓 افتح التطبيق</button>
+    <div id="msg"></div>
+    <p style="font-size:13px;color:#888">الرمز هو: 1234</p>
+  </div>
 </div>
 
-<header class="bg-white shadow sticky top-0 z-50">
-<div class="max-w-7xl mx-auto flex justify-between items-center p-4">
-<div class="flex items-center gap-2">
-<img id="shopLogoImg" class="w-10 h-10 rounded-full object-cover hidden" src="">
-<div><div class="font-black text-xl text-green-700" id="shopNameLabel">سندكم <span class="text-orange-500">لخدمات</span></div><div class="text-xs text-gray-500"><span id="userLabel">ضيف</span> - <span id="roleLabel">كاشير</span></div></div>
-</div>
-<div class="flex gap-2 flex-wrap">
-<button onclick="openSettings()" class="btn bg-gray-900 text-white text-sm admin-only">⚙️ إعدادات</button>
-<button onclick="cloudSync()" class="btn bg-blue-600 text-white text-sm">☁️ سحابة</button>
-<button onclick="lockAgain()" class="btn bg-red-600 text-white text-sm">🔒 قفل</button>
-<button onclick="installApp()" class="btn bg-orange-500 text-white text-sm">📱 ثبت التطبيق</button>
-<a href="https://wa.me/249905662093" target="_blank" class="btn bg-green-600 text-white text-sm">واتساب</a>
-</div>
-</div>
-<div class="flex gap-2 px-4 pb-3 overflow-auto text-sm font-bold whitespace-nowrap">
-<a href="#home" class="bg-gray-100 px-3 py-2 rounded">الرئيسية</a><a href="#services" class="bg-gray-100 px-3 py-2 rounded">خدماتنا</a><a href="#subscribe" class="bg-orange-100 px-3 py-2 rounded">اشتراك 70,000</a><a href="#acc" class="bg-green-100 px-3 py-2 rounded">المحاسبة</a><a href="#statement" class="bg-blue-100 px-3 py-2 rounded">كشف حساب</a><a href="#close" class="bg-purple-100 px-3 py-2 rounded">قفل اليومية</a>
-</div>
-<div id="alertBox" class="max-w-7xl mx-auto px-4 pb-2"></div>
-</header>
+<header>🛒 سندكم لخدمات</header>
 
-<section id="home" class="max-w-7xl mx-auto p-4">
-<div class="bg-green-700 text-white rounded-3xl p-6 md:p-10 text-center">
-<h1 class="text-3xl md:text-5xl font-black">سندكم لخدمات</h1>
-<p class="text-xl mt-3 font-bold">لأي حاجة محتاجها في بيتك ومحلك وشغلك ✅</p>
-<p class="mt-2">اتصل ونحن بنصلك لحد عندك.</p>
-<div class="flex flex-wrap justify-center gap-3 mt-6">
-<a href="https://wa.me/249905662093?text=مرحبا%20سندكم%20عايز%20اطلب%20خدمة" target="_blank" class="btn bg-white text-green-700">اطلب خدمتك واتساب</a>
-<a href="tel:+249905662093" class="btn bg-orange-500 text-white">📞 اتصل 0905662093</a>
-<a href="#acc" class="btn bg-gray-900 text-white">افتح النظام المحاسبي</a>
-</div>
-</div>
-</section>
+<div class="container">
+  <div class="card">
+    <h3>📱 رصيد زين - 5000 جنيه</h3>
+    <div class="price">5000 جنيه</div>
+    <button onclick="addToCart('رصيد زين 5000',5000)">أضف للسلة</button>
+  </div>
 
-<!-- خدماتنا الستة -->
-<section id="services" class="max-w-7xl mx-auto p-4">
-<h2 class="text-2xl font-black mb-4">خدماتنا - سندك في كل حاجة</h2>
-<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+  <div class="card">
+    <h3>📱 رصيد سوداني - 5000 جنيه</h3>
+    <div class="price">5000 جنيه</div>
+    <button onclick="addToCart('رصيد سوداني 5000',5000)">أضف للسلة</button>
+  </div>
 
-<div class="card">
-<h3 class="font-black text-lg">🏠 1. البيت</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20البيت%20-%20نظافة%20او%20سباكة%20او%20كهرباء" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب خدمة البيت</a>
+  <div class="card">
+    <h3>📱 رصيد MTN - 5000 جنيه</h3>
+    <div class="price">5000 جنيه</div>
+    <button onclick="addToCart('رصيد MTN 5000',5000)">أضف للسلة</button>
+  </div>
+
+  <div class="card">
+    <h3>💡 كهرباء - 10000 جنيه</h3>
+    <div class="price">10000 جنيه</div>
+    <button onclick="addToCart('كهرباء 10000',10000)">أضف للسلة</button>
+  </div>
+
+  <div style="height:70px"></div>
 </div>
 
-<div class="card">
-<h3 class="font-black text-lg">🏗️ 2. العقار</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20العقار%20-%20بناء%20او%20تشطيب%20او%20ادارة" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب خدمة العقار</a>
-</div>
-
-<div class="card">
-<h3 class="font-black text-lg">🎉 3. المناسبات</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">طباخ في البيت، خضار طازة، تركيب واضاءة للصالة، كروت دعوة إلكترونية.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20المناسبات%20-%20طباخ%20او%20اضاءة%20او%20كروت" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب خدمة المناسبات</a>
-</div>
-
-<div class="card">
-<h3 class="font-black text-lg">🩺 4. الصحة والتعليم</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">تمريض منزلي، طباعة ملخصات وبحوث وسيرة ذاتية، تقديم للجامعات والوظائف، دروس تقوية.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20الصحة%20والتعليم" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب الخدمة</a>
-</div>
-
-<div class="card">
-<h3 class="font-black text-lg">📱 5. رقمي وموبايل</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20رقمية%20-%20صيانة%20او%20متجر%20او%20محاسبة" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب خدمة رقمية</a>
-</div>
-
-<div class="card">
-<h3 class="font-black text-lg">💼 6. التجارة</h3>
-<p class="text-gray-600 text-sm leading-6 mt-1">خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.</p>
-<a href="https://wa.me/249905662093?text=عايز%20خدمة%20التجارة%20-%20بنكك%20او%20ايجار%20او%20عدة" target="_blank" class="btn bg-green-600 text-white mt-3 w-full">اطلب خدمة التجارة</a>
-</div>
-
-</div>
-</section>
-
-<!-- الاشتراك -->
-<section id="subscribe" class="max-w-7xl mx-auto p-4">
-<div class="card border-2 border-orange-500 text-center bg-orange-50">
-<h2 class="text-2xl font-black">🔥 اشتراك شهري 70,000 فقط</h2>
-<p class="mt-2 font-bold">زيارة صيانة شاملة + خصم 20% على أي خدمة تانية</p>
-<p class="text-gray-600 text-sm mt-1">اشترك مرة وارتاح طول الشهر - سندك في كل حاجة</p>
-<a href="https://wa.me/249905662093?text=عايز%20اشترك%20في%20اشتراك%2070000%20-%20صيانة%20شاملة%20%2B%20خصم%2020%25" target="_blank" class="btn bg-orange-500 text-white mt-4">اشترك الآن - 70,000 ج</a>
-</div>
-</section>
-
-<!-- إعدادات -->
-<section id="settingsSec" class="max-w-7xl mx-auto p-4 admin-only">
-<div class="card">
-<h2 class="font-black text-xl">⚙️ إعدادات المحل - بتطلع في الفاتورة</h2>
-<input id="setShop" placeholder="اسم المحل">
-<input id="setAddr" placeholder="العنوان">
-<input id="setPhone" placeholder="تلفون المحل">
-<input id="setBank" placeholder="رقم بنكك">
-<input id="setLogo" placeholder="رابط الشعار">
-<button onclick="saveSettings()" class="btn bg-green-600 text-white w-full mt-3">حفظ إعدادات المحل</button>
-</div>
-</section>
-
-<!-- المحاسبة -->
-<section id="acc" class="max-w-7xl mx-auto p-4">
-<h2 class="text-2xl font-black mb-3">💰 النظام المحاسبي</h2>
-<div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">
-<div class="card text-center"><p>💵 مبيعات</p><b id="dSales">0</b></div>
-<div class="card text-center admin-only"><p>💸 مصاريف</p><b id="dExp">0</b></div>
-<div class="card text-center"><p>📦 مخزون</p><b id="dStock">0</b></div>
-<div class="card text-center admin-only"><p>🏦 صافي ربح</p><b id="dProfit">0</b></div>
-<div class="card text-center"><p>📥 ديون ليك</p><b id="dDebtIn">0</b></div>
-<div class="card text-center admin-only"><p>📤 ديون عليك</p><b id="dDebtOut">0</b></div>
-<div class="card text-center"><p>👥 عملاء</p><b id="dCust">0</b></div>
-<div class="card text-center admin-only"><p>🏦 خزينة / بنك</p><b id="dCash">0</b></div>
-</div>
-<div class="flex gap-2 flex-wrap mb-4">
-<button onclick="showTab('inv')" id="b-inv" class="tab-btn active btn bg-gray-200">🧾 فواتير</button>
-<button onclick="showTab('exp')" id="b-exp" class="tab-btn btn bg-gray-200 admin-only">💸 مصاريف</button>
-<button onclick="showTab('stock')" id="b-stock" class="tab-btn btn bg-gray-200">📦 مخزون + باركود</button>
-<button onclick="showTab('debt')" id="b-debt" class="tab-btn btn bg-gray-200">💳 ديون</button>
-<button onclick="showTab('cust')" id="b-cust" class="tab-btn btn bg-gray-200">👥 عملاء</button>
-<button onclick="showTab('sal')" id="b-sal" class="tab-btn btn bg-gray-200 admin-only">👨‍💼 رواتب</button>
-<button onclick="showTab('cash')" id="b-cash" class="tab-btn btn bg-gray-200 admin-only">🏦 خزينة</button>
-<button onclick="showTab('rep')" id="b-rep" class="tab-btn btn bg-gray-200 admin-only">📊 تقارير</button>
-</div>
-
-<div id="t-inv" class="card">
-<h3 class="font-black">فاتورة جديدة</h3>
-<input id="scanInput" placeholder="امسح الباركود هنا واضغط Enter" onkeydown="if(event.key==='Enter') scanBarcode()">
-<input id="iCust" placeholder="اسم العميل">
-<input id="iItem" placeholder="الخدمة / المنتج - مثال صيانة تكييف">
-<input id="iQty" type="number" value="1">
-<input id="iPrice" type="number" placeholder="السعر">
-<select id="iPay"><option>كاش</option><option>بنكك</option><option>آجل</option></select>
-<button onclick="addInv()" class="btn bg-green-600 text-white w-full mt-3">حفظ + طباعة + واتساب</button>
-<div id="l-inv" class="mt-4 space-y-2"></div>
-</div>
-<div id="t-exp" class="card hidden"><h3 class="font-black">مصروف / إيراد</h3><select id="eType"><option>مصروف</option><option>إيراد</option></select><input id="eName" placeholder="البيان"><input id="eAmt" type="number" placeholder="المبلغ"><button onclick="addExp()" class="btn bg-red-600 text-white w-full mt-3">حفظ</button><div id="l-exp" class="mt-4 space-y-2"></div></div>
-<div id="t-stock" class="card hidden"><h3 class="font-black">مخزون + باركود</h3><input id="sName" placeholder="اسم الصنف"><input id="sQty" type="number" placeholder="الكمية"><input id="sPrice" type="number" placeholder="سعر البيع"><input id="sCost" type="number" placeholder="سعر الشراء"><input id="sCode" placeholder="كود الباركود (فاضي = تلقائي)"><button onclick="addStock()" class="btn bg-blue-600 text-white w-full mt-3">حفظ + باركود</button><div id="l-stock" class="mt-4 space-y-3"></div></div>
-<div id="t-debt" class="card hidden"><h3 class="font-black">دين جديد</h3><input id="dName" placeholder="اسم الشخص"><input id="dPhone" placeholder="رقم واتساب الزول - 2499xxxx"><select id="dType"><option value="ليك">دين ليك</option><option value="عليك">دين عليك</option></select><input id="dAmt" type="number" placeholder="المبلغ"><input id="dDate" type="date"><button onclick="addDebt()" class="btn bg-orange-500 text-white w-full mt-3">حفظ الدين</button><div id="l-debt" class="mt-4 space-y-2"></div></div>
-<div id="t-cust" class="card hidden"><h3 class="font-black">عميل / مورد</h3><input id="cName" placeholder="الاسم"><input id="cPhone" placeholder="التلفون"><select id="cType"><option>عميل</option><option>مورد</option></select><button onclick="addCust()" class="btn bg-blue-600 text-white w-full mt-3">حفظ</button><div id="l-cust" class="mt-4 space-y-2"></div></div>
-<div id="t-sal" class="card hidden"><h3 class="font-black">راتب</h3><input id="saName" placeholder="اسم الموظف"><input id="saAmt" type="number" placeholder="الراتب"><select id="saStatus"><option>مدفوع</option><option>غير مدفوع</option></select><button onclick="addSal()" class="btn bg-purple-600 text-white w-full mt-3">حفظ</button><div id="l-sal" class="mt-4 space-y-2"></div></div>
-<div id="t-cash" class="card hidden"><h3 class="font-black">خزينة / بنك</h3><select id="caType"><option>إيداع خزينة</option><option>سحب خزينة</option><option>إيداع بنك</option><option>سحب بنك</option></select><input id="caAmt" type="number" placeholder="المبلغ"><input id="caNote" placeholder="البيان"><button onclick="addCash()" class="btn bg-teal-600 text-white w-full mt-3">حفظ</button><div class="grid grid-cols-2 gap-3 mt-4"><div class="bg-green-50 p-3 rounded text-center">خزينة<br><b id="cashBal">0</b></div><div class="bg-blue-50 p-3 rounded text-center">بنك<br><b id="bankBal">0</b></div></div><div id="l-cash" class="mt-4 space-y-2"></div></div>
-<div id="t-rep" class="card hidden"><h3 class="font-black">تقارير (مدير فقط)</h3><p id="repText" class="leading-8"></p><div class="flex gap-2 flex-wrap mt-3"><button onclick="window.print()" class="btn bg-gray-900 text-white">طباعة</button><button onclick="exportData()" class="btn bg-green-600 text-white">تصدير نسخة</button><button onclick="clearAll()" class="btn bg-red-100 text-red-700">مسح الكل</button></div><input type="file" id="importFile" class="hidden" onchange="importData(event)"><button onclick="document.getElementById('importFile').click()" class="btn bg-blue-100 mt-3">استيراد نسخة</button></div>
-</section>
-
-<section id="statement" class="max-w-7xl mx-auto p-4">
-<div class="card"><h2 class="font-black text-xl">📄 كشف حساب عميل</h2><select id="stmtCust" onchange="showStatement()"></select><div id="stmtResult" class="mt-4"></div><button onclick="printStatement()" class="btn bg-gray-900 text-white mt-3">طباعة كشف الحساب</button></div>
-</section>
-
-<section id="close" class="max-w-7xl mx-auto p-4 admin-only">
-<div class="card"><h2 class="font-black text-xl">🔒 قفل اليومية</h2><div id="closeResult" class="mt-4 leading-8"></div><input id="closeCash" type="number" placeholder="الكاش الفعلي في الخزينة"><button onclick="doClose()" class="btn bg-orange-500 text-white w-full mt-3">قفل اليوم</button><div id="closeHistory" class="mt-4 space-y-2"></div></div>
-</section>
-
-<div class="max-w-7xl mx-auto p-4">
-<div class="card text-center">
-<h2 class="font-black text-xl">سندكم - سندك في كل حاجة</h2>
-<p class="mt-2">سندكم لخدمات - لأي حاجة محتاجها في بيتك ومحلك وشغلك ✅<br>اتصل ونحن بنصلك لحد عندك.</p>
-<div class="flex gap-2 flex-wrap justify-center mt-3">
-<a href="https://wa.me/249905662093" target="_blank" class="btn bg-green-600 text-white">واتساب 0905662093</a>
-<a href="tel:+249905662093" class="btn bg-orange-500 text-white">اتصال 0905662093</a>
-<a href="https://www.facebook.com/61594656226081" target="_blank" class="btn bg-blue-600 text-white">فيسبوك سندكم</a>
-</div>
-</div>
-<p class="text-center text-gray-500 py-6">© 2026 سندكم لخدمات</p>
-</div>
-
-<div id="printArea" class="hidden"></div>
+<div id="cartBar" onclick="sendOrder()">🛒 عرض السلة وإرسال الطلب عبر واتساب</div>
 
 <script>
-let DB=JSON.parse(localStorage.getItem('sundkomPRO')||'{"inv":[],"exp":[],"stock":[],"debt":[],"cust":[],"sal":[],"cash":[],"closes":[]}');
-let SET=JSON.parse(localStorage.getItem('sundkomSET')||'{"shop":"سندكم لخدمات","addr":"الخرطوم - بنصلك لحد عندك","phone":"0905662093","bank":"","logo":""}');
-let ROLE=localStorage.getItem('sundkomROLE')||'cashier';
-let deferredPrompt=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();}else{alert('من المتصفح: اضغط ⋮ فوق > Add to Home Screen - ح يبقى أيقونة في تلفونك');}}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
-function save(){localStorage.setItem('sundkomPRO',JSON.stringify(DB));localStorage.setItem('sundkomSET',JSON.stringify(SET));localStorage.setItem('sundkomROLE',ROLE);render();}
-function unlockApp(){let p=document.getElementById('appPin').value;if(p==='1234'){ROLE='admin';sessionStorage.setItem('sundkomUnlocked','yes');localStorage.setItem('sundkomROLE',ROLE);document.getElementById('lockScreen').style.display='none';alert('مرحب بيك يا مدير 👑');location.reload();}else if(p==='0000'){ROLE='cashier';sessionStorage.setItem('sundkomUnlocked','yes');localStorage.setItem('sundkomROLE',ROLE);document.getElementById('lockScreen').style.display='none';alert('مرحب بيك يا كاشير 👋');location.reload();}else{alert('الرمز غلط! جرب 1234 للمدير أو 0000 للكاشير');}}
-function lockAgain(){sessionStorage.removeItem('sundkomUnlocked');location.reload();}
-if(sessionStorage.getItem('sundkomUnlocked')==='yes'){document.getElementById('lockScreen').style.display='none';}
-function switchRole(){lockAgain();}
-function openSettings(){document.getElementById('settingsSec').scrollIntoView({behavior:'smooth'});}
-function saveSettings(){SET.shop=setShop.value||SET.shop;SET.addr=setAddr.value||SET.addr;SET.phone=setPhone.value||SET.phone;SET.bank=setBank.value||SET.bank;SET.logo=setLogo.value||SET.logo;save();alert('تم حفظ إعدادات المحل - هسي بتطلع في كل فاتورة');}
-function cloudSync(){exportData();alert('تم تنزيل نسخة سحابية - ارفعها في Google Drive وافتحها من أي جهاز بالاستيراد');}
-function showTab(t){['inv','exp','stock','debt','cust','sal','cash','rep'].forEach(x=>{let el=document.getElementById('t-'+x);if(el)el.classList.add('hidden');let b=document.getElementById('b-'+x);if(b)b.classList.remove('active')});document.getElementById('t-'+t).classList.remove('hidden');document.getElementById('b-'+t).classList.add('active');}
-function addInv(){let c=iCust.value.trim(),it=iItem.value.trim(),q=+iQty.value||1,p=+iPrice.value;if(!c||!it||!p)return alert('اكمل البيانات');let total=q*p;DB.inv.push({c,it,q,p,total,pay:iPay.value,date:new Date().toLocaleDateString('ar'),ts:Date.now()});if(iPay.value!=='آجل')DB.cash.push({type:iPay.value=='بنكك'?'إيداع بنك':'إيداع خزينة',amt:total,note:'فاتورة '+c});else DB.debt.push({name:c,phone:'',type:'ليك',amt:total,date:new Date().toISOString().slice(0,10)});save();printInv(DB.inv[DB.inv.length-1]);iCust.value='';iItem.value='';iPrice.value='';}
-function printInv(x){document.getElementById('printArea').innerHTML=`<div style="padding:20px;font-family:Tahoma;text-align:center">${SET.logo?`<img src="${SET.logo}" style="width:80px;height:80px;object-fit:cover;border-radius:50%">`:''}<h2>${SET.shop} - فاتورة</h2><p>${SET.addr} | ${SET.phone}</p><p>بنكك: ${SET.bank||'-'}</p><p style="font-size:13px">سندكم لخدمات - لأي حاجة محتاجها في بيتك ومحلك وشغلك ✅</p><hr><p style="text-align:right">العميل: ${x.c}<br>الخدمة: ${x.it}<br>الكمية: ${x.q} × ${x.p} = ${x.total} جنيه<br>الدفع: ${x.pay} | ${x.date}</p><p>شكراً لتعاملك معنا ❤️ سندكم - سندك في كل حاجة</p></div>`;window.print();}
-function scanBarcode(){let code=scanInput.value.trim();let f=DB.stock.find(s=>String(s.code)===code);if(f){iItem.value=f.n;iPrice.value=f.price;alert('لقيت: '+f.n);}else alert('ما لقيت صنف');scanInput.value='';}
-function addExp(){if(ROLE!=='admin')return alert('دي للمدير بس');let t=eType.value,n=eName.value.trim(),a=+eAmt.value;if(!n||!a)return alert('اكمل');DB.exp.push({t,n,a});DB.cash.push({type:t=='مصروف'?'سحب خزينة':'إيداع خزينة',amt:a,note:n});save();eName.value='';eAmt.value='';}
-function addStock(){let n=sName.value.trim(),q=+sQty.value||0,a=+sPrice.value||0,c=+sCost.value||0;if(!n)return alert('اكتب الاسم');let code=sCode.value.trim()||('1'+Math.floor(1000+Math.random()*9000));DB.stock.push({n,q,price:
+let cart = [];
+let total = 0;
+
+function unlockApp(){
+  var code = document.getElementById('code').value;
+  if(code === '1234'){
+    document.getElementById('lock').style.display = 'none';
+  } else {
+    document.getElementById('msg').innerText = 'الرمز غير صحيح، جرب 1234';
+  }
+}
+
+function addToCart(name, price){
+  cart.push(name);
+  total += price;
+  var bar = document.getElementById('cartBar');
+  bar.style.display = 'block';
+  bar.innerText = '🛒 السلة: ' + cart.length + ' منتج - المجموع: ' + total + ' جنيه - اضغط للإرسال';
+  alert('تمت الإضافة: ' + name);
+}
+
+function sendOrder(){
+  if(cart.length === 0){ alert('السلة فاضية'); return; }
+  var text = 'مرحبا سندكم، عايز أطلب:%0A' + cart.join('%0A') + '%0Aالمجموع: ' + total + ' جنيه';
+  window.open('https://wa.me/249000000000?text=' + text, '_blank');
+}
+</script>
+</body>
+</html>
