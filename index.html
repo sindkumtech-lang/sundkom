@@ -1,207 +1,38 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>سندكم لخدمات | رصيد - كهرباء - انترنت</title>
-<style>
-*{box-sizing:border-box;font-family:sans-serif}
-body{margin:0;background:#f1f5f9;padding-bottom:90px}
-header{background:#0f766e;color:#fff;padding:16px;text-align:center;position:sticky;top:0;z-index:10}
-header b{font-size:22px}
-header p{margin:4px 0 0;font-size:13px;opacity:.9}
-.topbar{padding:12px;background:#fff;display:flex;gap:8px;position:sticky;top:68px;z-index:9;box-shadow:0 2px 5px rgba(0,0,0,.05)}
-.topbar input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px}
-.topbar button{padding:12px 14px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:bold}
-.menu{display:flex;gap:8px;overflow-x:auto;padding:12px;background:#fff;white-space:nowrap}
-.menu button{padding:9px 16px;border:1px solid #ddd;background:#fff;border-radius:20px;cursor:pointer}
-.menu button.active{background:#0f766e;color:#fff;border-color:#0f766e}
-.container{padding:12px}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px;display:flex;gap:12px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.emoji{font-size:38px;background:#f0fdfa;width:60px;height:60px;display:flex;align-items:center;justify-content:center;border-radius:12px}
-.info{flex:1}
-.info h3{margin:0;font-size:16px}
-.info p{margin:4px 0;color:#666;font-size:13px}
-.price{color:#0f766e;font-weight:bold;font-size:17px}
-.qty{display:flex;align-items:center;gap:6px;margin-top:8px}
-.qty button{width:32px;height:32px;border-radius:8px;border:1px solid #ddd;background:#fff;font-size:18px;cursor:pointer}
-.qty span{font-weight:bold;min-width:20px;text-align:center}
-.add{width:100%;padding:10px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:bold;margin-top:8px;cursor:pointer}
-#cartBar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:14px;text-align:center;font-weight:bold;z-index:20;display:none;cursor:pointer}
-#lock{position:fixed;inset:0;background:#0f766e;display:flex;align-items:center;justify-content:center;z-index:999}
-.lock-box{background:#fff;padding:25px;border-radius:16px;width:90%;max-width:360px;text-align:center}
-.lock-box input{width:100%;padding:13px;border:1px solid #ddd;border-radius:10px;text-align:center;font-size:18px}
-.lock-box button{width:100%;padding:13px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-weight:bold;margin-top:10px;font-size:16px}
-#msg{color:red;margin-top:10px}
-.footer{text-align:center;color:#888;font-size:13px;padding:20px}
-.footer a{color:#0f766e;font-weight:bold;text-decoration:none}
-</style>
-</head>
-<body>
-
-<div id="lock">
-  <div class="lock-box">
-    <h2>🛒 سندكم لخدمات</h2>
-    <p>مرحب بيك، أدخل رمز الدخول</p>
-    <input type="password" id="code" placeholder="الرمز هنا" inputmode="numeric">
-    <button onclick="unlockApp()">🔓 افتح التطبيق</button>
-    <div id="msg"></div>
-    <p style="font-size:13px;color:#888">الرمز: 1234</p>
-  </div>
-</div>
-
-<header>
-  <b>🛒 سندكم لخدمات</b>
-  <p>رصيد • كهرباء • انترنت • خدمات • سريع ومضمون</p>
-</header>
-
-<div class="topbar">
-  <input id="search" placeholder="🔍 ابحث هنا... مثلا: زين، كهرباء" oninput="render()">
-  <button onclick="showCart()">🛒 السلة (<span id="cartCount">0</span>)</button>
-</div>
-
-<div class="menu" id="menu">
-  <button class="active" onclick="setCat('الكل',this)">🏠 الكل</button>
-  <button onclick="setCat('زين',this)">📱 زين</button>
-  <button onclick="setCat('سوداني',this)">📱 سوداني</button>
-  <button onclick="setCat('MTN',this)">📱 MTN</button>
-  <button onclick="setCat('كهرباء',this)">💡 كهرباء</button>
-  <button onclick="setCat('انترنت',this)">🌐 انترنت</button>
-  <button onclick="setCat('تحويل',this)">💸 تحويل</button>
-  <button onclick="setCat('خدمات',this)">⚙️ خدمات</button>
-</div>
-
-<div class="container" id="list"></div>
-
-<div class="footer">
-  <p>عندك مشكلة في الطلب؟ راسلنا واتساب</p>
-  <a href="https://wa.me/249000000000">📲 واتساب سندكم</a><br><br>
-  <a href="admin.html">⚙️ دخول المدير</a>
-  <p>© 2026 سندكم لخدمات - أمدرمان</p>
-</div>
-
-<div id="cartBar" onclick="sendOrder()">🛒 اضغط لإرسال الطلب</div>
-
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم</title><style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f4f6f8}header{background:#0f766e;color:#fff;padding:12px;text-align:center}nav{display:flex;gap:6px;padding:8px;background:#fff;overflow:auto}button{border:0;background:#0f766e;color:#fff;padding:9px 12px;border-radius:8px}input,select{width:100%;padding:9px;margin:4px 0;border:1px solid #ddd;border-radius:8px}.card{background:#fff;margin:8px;padding:12px;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hide{display:none}.small{font-size:12px;color:#eee}</style></head><body>
+<header><b>سندكم لخدمات</b><div class="small">أمدرمان - سباكة - كهرباء - تكييف</div></header>
+<nav><button onclick="show('store')">المتجر</button><button onclick="show('admin')">اللوحة</button><button onclick="share()">مشاركة</button><button onclick="exportD()">تصدير</button><button onclick="importD()">استيراد</button></nav>
+<div id="store" class="card">
+<h3>المتجر</h3><input id="s" placeholder="ابحث..." oninput="renderStore()"><div id="storeList"></div>
+<h3>طلب جديد</h3><input id="cname" placeholder="اسم الزبون"><input id="cphone" placeholder="رقم الواتساب"><input id="caddr" placeholder="العنوان">
+<select id="citem"><option>سباكة - 15000</option><option>كهرباء - 20000</option><option>تكييف - 25000</option><option>نجارة - 18000</option></select>
+<button onclick="order()">اطلب الآن واتساب</button><div id="msg"></div>
+<h3>قيّمنا</h3><input id="rate" placeholder="اسمك + تقييمك"><button onclick="addRate()">أرسل</button><div id="rates"></div></div>
+<div id="admin" class="hide card">
+<div id="lock"><h3>لوحة الإدارة</h3><input id="pass" type="password" placeholder="الرمز 1234"><button onclick="unlock()">دخول</button></div>
+<div id="panel" class="hide">
+<div class="grid"><div class="card">💰 مبيعات<br><b id="tSales">0</b></div><div class="card">📦 مخزون<br><b id="tStock">0</b></div><div class="card">🧾 طلبات<br><b id="tOrders">0</b></div><div class="card">👥 عملاء<br><b id="tCust">0</b></div></div>
+<select id="type"><option>مبيعات</option><option>مشتريات</option><option>مصروفات</option><option>رواتب</option></select>
+<input id="item" placeholder="البيان"><input id="amount" type="number" placeholder="المبلغ"><input id="person" placeholder="العميل / المورد">
+<button onclick="add()">إضافة + حفظ</button>
+<h3>المخزون</h3><input id="pname" placeholder="اسم الصنف"><input id="pqty" type="number" placeholder="الكمية"><button onclick="addStock()">إضافة مخزون</button>
+<h3>الموظفين</h3><input id="emp" placeholder="اسم الموظف"><button onclick="addEmp()">إضافة</button>
+<h3>الكل</h3><input id="q" placeholder="بحث شامل" oninput="renderAll()"><div id="all"></div><div id="emps"></div>
+<button onclick="clearAll()" style="background:#dc2626">مسح الكل</button></div></div>
 <script>
-let currentCat = 'الكل';
-let cart = JSON.parse(localStorage.getItem('sundkom_cart')||'[]');
-
-// القائمة الشاملة لكل شي
-let products = [
-  {name:'رصيد زين 1000', price:1000, cat:'زين', emoji:'📱', desc:'رصيد زين فوري'},
-  {name:'رصيد زين 2000', price:2000, cat:'زين', emoji:'📱', desc:'رصيد زين فوري'},
-  {name:'رصيد زين 5000', price:5000, cat:'زين', emoji:'📱', desc:'رصيد زين فوري'},
-  {name:'رصيد زين 10000', price:10000, cat:'زين', emoji:'📱', desc:'رصيد زين فوري'},
-  {name:'رصيد زين 20000', price:20000, cat:'زين', emoji:'📱', desc:'رصيد زين فوري'},
-  {name:'باقة زين انترنت 5 قيقا', price:8000, cat:'زين', emoji:'🌐', desc:'باقة انترنت زين'},
-  {name:'باقة زين انترنت 10 قيقا', price:15000, cat:'زين', emoji:'🌐', desc:'باقة انترنت زين'},
-
-  {name:'رصيد سوداني 1000', price:1000, cat:'سوداني', emoji:'📱', desc:'رصيد سوداني فوري'},
-  {name:'رصيد سوداني 2000', price:2000, cat:'سوداني', emoji:'📱', desc:'رصيد سوداني فوري'},
-  {name:'رصيد سوداني 5000', price:5000, cat:'سوداني', emoji:'📱', desc:'رصيد سوداني فوري'},
-  {name:'رصيد سوداني 10000', price:10000, cat:'سوداني', emoji:'📱', desc:'رصيد سوداني فوري'},
-  {name:'باقة سوداني انترنت 5 قيقا', price:7500, cat:'سوداني', emoji:'🌐', desc:'باقة انترنت سوداني'},
-
-  {name:'رصيد MTN 1000', price:1000, cat:'MTN', emoji:'📱', desc:'رصيد MTN فوري'},
-  {name:'رصيد MTN 2000', price:2000, cat:'MTN', emoji:'📱', desc:'رصيد MTN فوري'},
-  {name:'رصيد MTN 5000', price:5000, cat:'MTN', emoji:'📱', desc:'رصيد MTN فوري'},
-  {name:'رصيد MTN 10000', price:10000, cat:'MTN', emoji:'📱', desc:'رصيد MTN فوري'},
-  {name:'باقة MTN انترنت 5 قيقا', price:7000, cat:'MTN', emoji:'🌐', desc:'باقة انترنت MTN'},
-
-  {name:'كهرباء 5000', price:5000, cat:'كهرباء', emoji:'💡', desc:'شحن كهرباء - ارسل رقم العداد'},
-  {name:'كهرباء 10000', price:10000, cat:'كهرباء', emoji:'💡', desc:'شحن كهرباء - ارسل رقم العداد'},
-  {name:'كهرباء 20000', price:20000, cat:'كهرباء', emoji:'💡', desc:'شحن كهرباء - ارسل رقم العداد'},
-  {name:'كهرباء 50000', price:50000, cat:'كهرباء', emoji:'💡', desc:'شحن كهرباء - ارسل رقم العداد'},
-
-  {name:'انترنت واي فاي 10000', price:10000, cat:'انترنت', emoji:'🌐', desc:'شحن انترنت'},
-  {name:'انترنت واي فاي 20000', price:20000, cat:'انترنت', emoji:'🌐', desc:'شحن انترنت'},
-
-  {name:'تحويل بنكك 10000', price:10000, cat:'تحويل', emoji:'💸', desc:'تحويل بنكك فوري'},
-  {name:'تحويل بنكك 20000', price:20000, cat:'تحويل', emoji:'💸', desc:'تحويل بنكك فوري'},
-  {name:'تحويل بنكك 50000', price:50000, cat:'تحويل', emoji:'💸', desc:'تحويل بنكك فوري'},
-  {name:'تحويل فوري', price:0, cat:'تحويل', emoji:'💸', desc:'اكتب المبلغ في الواتساب'},
-
-  {name:'شحن ببجي 60 شدة', price:6000, cat:'خدمات', emoji:'🎮', desc:'شحن العاب'},
-  {name:'شحن ببجي 325 شدة', price:25000, cat:'خدمات', emoji:'🎮', desc:'شحن العاب'},
-  {name:'اشتراك نتفليكس شهر', price:15000, cat:'خدمات', emoji:'🎬', desc:'اشتراكات'},
-  {name:'اشتراك شاهد شهر', price:10000, cat:'خدمات', emoji:'🎬', desc:'اشتراكات'},
-  {name:'طباعة وتصوير مستندات', price:1000, cat:'خدمات', emoji:'🖨️', desc:'خدمات مكتبية'},
-  {name:'استخراج مستندات', price:5000, cat:'خدمات', emoji:'📄', desc:'خدمات عامة'},
-];
-
-function unlockApp(){
-  if(document.getElementById('code').value==='1234'){
-    document.getElementById('lock').style.display='none';
-  } else {
-    document.getElementById('msg').innerText='الرمز غير صحيح، جرب 1234';
-  }
-}
-
-function setCat(cat,btn){
-  currentCat=cat;
-  document.querySelectorAll('.menu button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  render();
-}
-
-function render(){
-  let q = document.getElementById('search').value.trim();
-  let list = document.getElementById('list');
-  list.innerHTML='';
-  let filtered = products.filter(p=>{
-    let okCat = currentCat==='الكل' || p.cat===currentCat || (currentCat==='زين'&&p.name.includes('زين')) || (currentCat==='سوداني'&&p.name.includes('سوداني')) || (currentCat==='MTN'&&p.name.includes('MTN'));
-    let okSearch = !q || p.name.includes(q);
-    return okCat && okSearch;
-  });
-  if(filtered.length===0){ list.innerHTML='<p style="text-align:center;color:#888">لا توجد نتائج</p>'; return; }
-  filtered.forEach((p,i)=>{
-    list.innerHTML += `<div class="card">
-      <div class="emoji">${p.emoji}</div>
-      <div class="info">
-        <h3>${p.name}</h3>
-        <p>${p.desc} • ${p.cat}</p>
-        <div class="price">${p.price===0?'حسب المبلغ':p.price+' جنيه'}</div>
-        <button class="add" onclick="addToCart('${p.name}',${p.price})">➕ أضف للسلة</button>
-      </div>
-    </div>`;
-  });
-  updateCart();
-}
-
-function addToCart(name,price){
-  cart.push({name:name,price:price});
-  localStorage.setItem('sundkom_cart', JSON.stringify(cart));
-  updateCart();
-  alert('✅ تمت الإضافة: '+name);
-}
-
-function updateCart(){
-  let total = cart.reduce((s,x)=>s+x.price,0);
-  document.getElementById('cartCount').innerText = cart.length;
-  let bar = document.getElementById('cartBar');
-  if(cart.length>0){
-    bar.style.display='block';
-    bar.innerText = '🛒 السلة: '+cart.length+' منتج - المجموع: '+total+' جنيه - اضغط لإرسال الطلب';
-  } else { bar.style.display='none'; }
-}
-
-function showCart(){
-  if(cart.length===0){ alert('السلة فاضية'); return; }
-  let total = cart.reduce((s,x)=>s+x.price,0);
-  let txt = 'سلة سندكم:\n' + cart.map(c=>'- '+c.name+' : '+c.price).join('\n') + '\nالمجموع: '+total;
-  if(confirm(txt + '\n\nهل تريد إرسال الطلب؟')) sendOrder();
-}
-
-function sendOrder(){
-  if(cart.length===0){ alert('السلة فاضية'); return; }
-  let total = cart.reduce((s,x)=>s+x.price,0);
-  let msg = 'مرحبا سندكم، عايز أطلب:%0A' + cart.map(c=>'- '+c.name+' : '+c.price).join('%0A') + '%0Aالمجموع: '+total+' جنيه%0A%0Aاسمي: %0Aرقم العداد / الرقم: ';
-  // غير الرقم هنا برقمك
-  window.open('https://wa.me/249000000000?text='+msg, '_blank');
-  cart=[]; localStorage.removeItem('sundkom_cart'); updateCart();
-}
-
-render();
-</script>
-</body>
-</html>
+let D=JSON.parse(localStorage.getItem('sundkom')||'{"sales":[],"stock":[],"orders":[],"emps":[],"rates":[]}');
+function save(){localStorage.setItem('sundkom',JSON.stringify(D))}
+function show(id){document.getElementById('store').classList.toggle('hide',id!='store');document.getElementById('admin').classList.toggle('hide',id!='admin');renderAll();renderStore()}
+function unlock(){if(document.getElementById('pass').value=='1234'){document.getElementById('lock').classList.add('hide');document.getElementById('panel').classList.remove('hide');renderAll()}else alert('الرمز غلط')}
+function add(){let t=document.getElementById('type').value,i=document.getElementById('item').value,a=+document.getElementById('amount').value,p=document.getElementById('person').value;if(!i||!a)return alert('اكمل البيانات');D.sales.push({t,i,a,p,d:new Date().toLocaleString('ar-SD')});save();renderAll();alert('تم ✅')}
+function addStock(){let n=document.getElementById('pname').value,q=+document.getElementById('pqty').value;if(!n)return;D.stock.push({n,q});save();renderAll()}
+function addEmp(){let n=document.getElementById('emp').value;if(!n)return;D.emps.push(n);save();renderAll()}
+function addRate(){let r=document.getElementById('rate').value;if(!r)return;D.rates.push(r);save();renderStore()}
+function order(){let n=document.getElementById('cname').value,ph=document.getElementById('cphone').value,ad=document.getElementById('caddr').value,it=document.getElementById('citem').value;if(!n||!ph)return alert('اكتب اسمك ورقمك');D.orders.push({n,ph,ad,it,d:new Date().toLocaleString('ar-SD')});D.sales.push({t:'مبيعات',i:it,a:parseInt(it.match(/\d+/)[0]),p:n,d:new Date().toLocaleString('ar-SD')});save();document.getElementById('msg').innerHTML='تم استلام طلبك ✅';window.open('https://wa.me/249900000000?text='+encodeURIComponent('طلب جديد من سندكم:\nالاسم:'+n+'\nالطلب:'+it+'\nالعنوان:'+ad));renderAll()}
+function renderStore(){let f=(document.getElementById('s').value||'').toLowerCase();let items=[['سباكة',15000],['كهرباء',20000],['تكييف',25000],['نجارة',18000]].filter(x=>x[0].includes(f));document.getElementById('storeList').innerHTML=items.map(x=>`<div class="card"><b>${x[0]}</b> - ${x[1]} ج <button onclick="document.getElementById('citem').value='${x[0]} - ${x[1]}'">اطلب</button></div>`).join('');document.getElementById('rates').innerHTML=D.rates.map(r=>`<div>⭐ ${r}</div>`).join('')}
+function renderAll(){let q=(document.getElementById('q')?.value||'').toLowerCase();document.getElementById('tSales').innerText=D.sales.filter(x=>x.t=='مبيعات').reduce((s,x)=>s+x.a,0);document.getElementById('tStock').innerText=D.stock.reduce((s,x)=>s+x.q,0);document.getElementById('tOrders').innerText=D.orders.length;document.getElementById('tCust').innerText=new Set(D.sales.map(x=>x.p)).size;document.getElementById('all').innerHTML='<b>العمليات:</b>'+D.sales.filter(x=>(x.i+x.p).toLowerCase().includes(q)).map(x=>`<div>${x.d} - ${x.t} - ${x.i} - ${x.a} - ${x.p}</div>`).join('')+'<b>الطلبات:</b>'+D.orders.map(x=>`<div>${x.d} - ${x.n} - ${x.it}</div>`).join('')+'<b>المخزون:</b>'+D.stock.map(x=>`<div>${x.n} - ${x.q} ${x.q<5?'⚠️ قرب يخلص':''}</div>`).join('');document.getElementById('emps').innerHTML='الموظفين: '+D.emps.join(' , ')}
+function share(){navigator.clipboard.writeText(location.href);alert('تم نسخ الرابط')}
+function exportD(){let b=new Blob([JSON.stringify(D)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sundkom.json';a.click()}
+function importD(){let i=document.createElement('input');i.type='file';i.onchange=e=>{let r=new FileReader();r.onload=()=>{D=JSON.parse(r.result);save();renderAll();alert('تم الاستيراد ✅')};r.readAsText(e.target.files[0])};i.click()}
+function clearAll(){if(confirm('متأكد؟')){D={sales:[],stock:[],orders:[],emps:[],rates:[]};save();renderAll()}}
+renderStore();renderAll();
+</script></body></html>
