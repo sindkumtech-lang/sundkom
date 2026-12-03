@@ -1,38 +1,110 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم</title><style>*{box-sizing:border-box;font-family:system-ui}body{margin:0;background:#f4f6f8}header{background:#0f766e;color:#fff;padding:12px;text-align:center}nav{display:flex;gap:6px;padding:8px;background:#fff;overflow:auto}button{border:0;background:#0f766e;color:#fff;padding:9px 12px;border-radius:8px}input,select{width:100%;padding:9px;margin:4px 0;border:1px solid #ddd;border-radius:8px}.card{background:#fff;margin:8px;padding:12px;border-radius:12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hide{display:none}.small{font-size:12px;color:#eee}</style></head><body>
-<header><b>سندكم لخدمات</b><div class="small">أمدرمان - سباكة - كهرباء - تكييف</div></header>
-<nav><button onclick="show('store')">المتجر</button><button onclick="show('admin')">اللوحة</button><button onclick="share()">مشاركة</button><button onclick="exportD()">تصدير</button><button onclick="importD()">استيراد</button></nav>
-<div id="store" class="card">
-<h3>المتجر</h3><input id="s" placeholder="ابحث..." oninput="renderStore()"><div id="storeList"></div>
-<h3>طلب جديد</h3><input id="cname" placeholder="اسم الزبون"><input id="cphone" placeholder="رقم الواتساب"><input id="caddr" placeholder="العنوان">
-<select id="citem"><option>سباكة - 15000</option><option>كهرباء - 20000</option><option>تكييف - 25000</option><option>نجارة - 18000</option></select>
-<button onclick="order()">اطلب الآن واتساب</button><div id="msg"></div>
-<h3>قيّمنا</h3><input id="rate" placeholder="اسمك + تقييمك"><button onclick="addRate()">أرسل</button><div id="rates"></div></div>
-<div id="admin" class="hide card">
-<div id="lock"><h3>لوحة الإدارة</h3><input id="pass" type="password" placeholder="الرمز 1234"><button onclick="unlock()">دخول</button></div>
-<div id="panel" class="hide">
-<div class="grid"><div class="card">💰 مبيعات<br><b id="tSales">0</b></div><div class="card">📦 مخزون<br><b id="tStock">0</b></div><div class="card">🧾 طلبات<br><b id="tOrders">0</b></div><div class="card">👥 عملاء<br><b id="tCust">0</b></div></div>
-<select id="type"><option>مبيعات</option><option>مشتريات</option><option>مصروفات</option><option>رواتب</option></select>
-<input id="item" placeholder="البيان"><input id="amount" type="number" placeholder="المبلغ"><input id="person" placeholder="العميل / المورد">
-<button onclick="add()">إضافة + حفظ</button>
-<h3>المخزون</h3><input id="pname" placeholder="اسم الصنف"><input id="pqty" type="number" placeholder="الكمية"><button onclick="addStock()">إضافة مخزون</button>
-<h3>الموظفين</h3><input id="emp" placeholder="اسم الموظف"><button onclick="addEmp()">إضافة</button>
-<h3>الكل</h3><input id="q" placeholder="بحث شامل" oninput="renderAll()"><div id="all"></div><div id="emps"></div>
-<button onclick="clearAll()" style="background:#dc2626">مسح الكل</button></div></div>
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سندكم لخدمات | Sundkom</title>
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#f1f5f9;color:#111}
+header{background:#0f766e;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10}
+header h1{margin:0;font-size:24px} header p{margin:5px 0 0;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:78px;z-index:9}
+nav button{border:0;background:#e2e8f0;padding:10px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
+nav button.active{background:#0f766e;color:#fff}
+section{display:none;padding:15px;max-width:900px;margin:auto}
+section.active{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
+.card h3{margin:0 0 8px} .card p{color:#475569;line-height:1.7}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+input{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:10px}
+.add{background:#0f766e;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-weight:bold}
+.item{background:#f8fafc;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.del{background:#ef4444;color:#fff;border:0;padding:6px 10px;border-radius:8px}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+<header>
+<h1>🛠️ سندكم لخدمات</h1>
+<p>سندك في البيت والعقار والمناسبات والتجارة</p>
+</header>
+<nav>
+<button onclick="show('services',this)" class="active">🛠️ خدماتنا</button>
+<button onclick="show('customers',this)">👥 الزبائن</button>
+<button onclick="show('debts',this)">💰 ديون</button>
+<button onclick="show('stock',this)">📦 مخزون</button>
+<button onclick="show('settings',this)">⚙️ إعدادات</button>
+</nav>
+
+<section id="services" class="active">
+<div class="card"><h3>🏠 البيت</h3><p>نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة البيت">اطلب الآن ✅</a></div>
+<div class="card"><h3>🏗️ العقار</h3><p>بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة العقار">اطلب الآن ✅</a></div>
+<div class="card"><h3>🎉 المناسبات</h3><p>طباخ في البيت، خضار طازة، تركيب وإضاءة للصالة، كروت دعوة إلكترونية.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة المناسبات">اطلب الآن ✅</a></div>
+<div class="card"><h3>🩺 الصحة والتعليم</h3><p>تمريض منزلي، طباعة ملخصات وبحوث وسيرة ذاتية، تقديم للجامعات والوظائف، دروس تقوية.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة الصحة والتعليم">اطلب الآن ✅</a></div>
+<div class="card"><h3>📱 رقمي وموبايل</h3><p>صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة رقمي وموبايل">اطلب الآن ✅</a></div>
+<div class="card"><h3>💼 التجارة</h3><p>خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة التجارة">اطلب الآن ✅</a></div>
+</section>
+<section id="customers">
+<div class="card"><h3>👥 إضافة زبون</h3>
+<input id="cName" placeholder="اسم الزبون">
+<input id="cPhone" placeholder="رقم التلفون">
+<input id="cService" placeholder="الخدمة المطلوبة">
+<button class="add" onclick="addCustomer()">حفظ الزبون</button></div>
+<div id="customersList"></div>
+</section>
+
+<section id="debts">
+<div class="card"><h3>💰 إضافة دين</h3>
+<input id="dName" placeholder="اسم الزبون">
+<input id="dAmount" type="number" placeholder="المبلغ بالجنيه">
+<input id="dNote" placeholder="ملاحظة - مثلا: باقي صيانة">
+<button class="add" onclick="addDebt()">حفظ الدين</button></div>
+<div id="debtsList"></div>
+<div class="card"><b>إجمالي الديون: <span id="totalDebt">0</span> جنيه</b></div>
+</section>
+
+<section id="stock">
+<div class="card"><h3>📦 إضافة للمخزون</h3>
+<input id="sName" placeholder="اسم القطعة - مثلا: مفتاح كهرباء">
+<input id="sQty" type="number" placeholder="الكمية">
+<input id="sPrice" type="number" placeholder="سعر القطعة">
+<button class="add" onclick="addStock()">حفظ في المخزون</button></div>
+<div id="stockList"></div>
+</section>
+
+<section id="settings">
+<div class="card"><h3>⚙️ إعدادات سندكم</h3>
+<label>رقم الواتساب</label><input id="waNum" value="249905662093">
+<label>اسم المتجر</label><input value="سندكم لخدمات">
+<label>المكان</label><input value="الخرطوم - أم درمان">
+<button class="add" onclick="alert('تم حفظ الإعدادات ✅')">حفظ الإعدادات</button>
+<p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p></div>
+</section>
+
+<footer>سندكم لخدمات | sindkum.tech@gmail.com | 0905662093</footer>
+
 <script>
-let D=JSON.parse(localStorage.getItem('sundkom')||'{"sales":[],"stock":[],"orders":[],"emps":[],"rates":[]}');
-function save(){localStorage.setItem('sundkom',JSON.stringify(D))}
-function show(id){document.getElementById('store').classList.toggle('hide',id!='store');document.getElementById('admin').classList.toggle('hide',id!='admin');renderAll();renderStore()}
-function unlock(){if(document.getElementById('pass').value=='1234'){document.getElementById('lock').classList.add('hide');document.getElementById('panel').classList.remove('hide');renderAll()}else alert('الرمز غلط')}
-function add(){let t=document.getElementById('type').value,i=document.getElementById('item').value,a=+document.getElementById('amount').value,p=document.getElementById('person').value;if(!i||!a)return alert('اكمل البيانات');D.sales.push({t,i,a,p,d:new Date().toLocaleString('ar-SD')});save();renderAll();alert('تم ✅')}
-function addStock(){let n=document.getElementById('pname').value,q=+document.getElementById('pqty').value;if(!n)return;D.stock.push({n,q});save();renderAll()}
-function addEmp(){let n=document.getElementById('emp').value;if(!n)return;D.emps.push(n);save();renderAll()}
-function addRate(){let r=document.getElementById('rate').value;if(!r)return;D.rates.push(r);save();renderStore()}
-function order(){let n=document.getElementById('cname').value,ph=document.getElementById('cphone').value,ad=document.getElementById('caddr').value,it=document.getElementById('citem').value;if(!n||!ph)return alert('اكتب اسمك ورقمك');D.orders.push({n,ph,ad,it,d:new Date().toLocaleString('ar-SD')});D.sales.push({t:'مبيعات',i:it,a:parseInt(it.match(/\d+/)[0]),p:n,d:new Date().toLocaleString('ar-SD')});save();document.getElementById('msg').innerHTML='تم استلام طلبك ✅';window.open('https://wa.me/249900000000?text='+encodeURIComponent('طلب جديد من سندكم:\nالاسم:'+n+'\nالطلب:'+it+'\nالعنوان:'+ad));renderAll()}
-function renderStore(){let f=(document.getElementById('s').value||'').toLowerCase();let items=[['سباكة',15000],['كهرباء',20000],['تكييف',25000],['نجارة',18000]].filter(x=>x[0].includes(f));document.getElementById('storeList').innerHTML=items.map(x=>`<div class="card"><b>${x[0]}</b> - ${x[1]} ج <button onclick="document.getElementById('citem').value='${x[0]} - ${x[1]}'">اطلب</button></div>`).join('');document.getElementById('rates').innerHTML=D.rates.map(r=>`<div>⭐ ${r}</div>`).join('')}
-function renderAll(){let q=(document.getElementById('q')?.value||'').toLowerCase();document.getElementById('tSales').innerText=D.sales.filter(x=>x.t=='مبيعات').reduce((s,x)=>s+x.a,0);document.getElementById('tStock').innerText=D.stock.reduce((s,x)=>s+x.q,0);document.getElementById('tOrders').innerText=D.orders.length;document.getElementById('tCust').innerText=new Set(D.sales.map(x=>x.p)).size;document.getElementById('all').innerHTML='<b>العمليات:</b>'+D.sales.filter(x=>(x.i+x.p).toLowerCase().includes(q)).map(x=>`<div>${x.d} - ${x.t} - ${x.i} - ${x.a} - ${x.p}</div>`).join('')+'<b>الطلبات:</b>'+D.orders.map(x=>`<div>${x.d} - ${x.n} - ${x.it}</div>`).join('')+'<b>المخزون:</b>'+D.stock.map(x=>`<div>${x.n} - ${x.q} ${x.q<5?'⚠️ قرب يخلص':''}</div>`).join('');document.getElementById('emps').innerHTML='الموظفين: '+D.emps.join(' , ')}
-function share(){navigator.clipboard.writeText(location.href);alert('تم نسخ الرابط')}
-function exportD(){let b=new Blob([JSON.stringify(D)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='sundkom.json';a.click()}
-function importD(){let i=document.createElement('input');i.type='file';i.onchange=e=>{let r=new FileReader();r.onload=()=>{D=JSON.parse(r.result);save();renderAll();alert('تم الاستيراد ✅')};r.readAsText(e.target.files[0])};i.click()}
-function clearAll(){if(confirm('متأكد؟')){D={sales:[],stock:[],orders:[],emps:[],rates:[]};save();renderAll()}}
-renderStore();renderAll();
-</script></body></html>
+function show(id,btn){
+document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+}
+let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let debts=JSON.parse(localStorage.getItem('debts')||'[]');
+let stock=JSON.parse(localStorage.getItem('stock')||'[]');
+function render(){
+document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="del('customers',${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
+document.getElementById('debtsList').innerHTML=debts.map((d,i)=>`<div class="item"><span>💰 ${d.name} - ${d.amount} ج<br><small>${d.note}</small></span><button class="del" onclick="del('debts',${i})">تم السداد ✅</button></div>`).join('')||'<p>لا توجد ديون</p>';
+document.getElementById('totalDebt').innerText=debts.reduce((a,b)=>a+Number(b.amount||0),0);
+document.getElementById('stockList').innerHTML=stock.map((s,i)=>`<div class="item"><span>📦 ${s.name} - الكمية: ${s.qty} - السعر: ${s.price} ج</span><button class="del" onclick="del('stock',${i})">حذف</button></div>`).join('')||'<p>المخزون فارغ</p>';
+}
+function addCustomer(){let n=cName.value,p=cPhone.value,s=cService.value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));cName.value=cPhone.value=cService.value='';render();}
+function addDebt(){let n=dName.value,a=dAmount.value,nt=dNote.value;if(!n||!a)return alert('اكتب الاسم والمبلغ');debts.push({name:n,amount:a,note:nt});localStorage.setItem('debts',JSON.stringify(debts));dName.value=dAmount.value=dNote.value='';render();}
+function addStock(){let n=sName.value,q=sQty.value,p=sPrice.value;if(!n)return alert('اكتب اسم القطعة');stock.push({name:n,qty:q,price:p});localStorage.setItem('stock',JSON.stringify(stock));sName.value=sQty.value=sPrice.value='';render();}
+function del(key,i){let arr=key=='customers'?customers:key=='debts'?debts:stock;arr.splice(i,1);localStorage.setItem(key,JSON.stringify(arr));render();}
+render();
+</script>
+</body>
+  </html>
