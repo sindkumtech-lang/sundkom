@@ -10,7 +10,54 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="سندكم">
 <link rel="manifest" href="./manifest.json">
-<link rel="icon" href="data:image/svg+xml,[STRIPPED]
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E🛠️%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E🛠️%3C/text%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;font-family:system-ui,Tahoma}
+body{margin:0;background:#f1f5f9;color:#111}
+header{background:#0f766e;color:#fff;padding:18px;text-align:center;position:sticky;top:0;z-index:10;cursor:pointer}
+header h1{margin:0;font-size:24px} header p{margin:5px 0 0;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:78px;z-index:9}
+nav button{border:0;background:#e2e8f0;padding:10px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
+nav button.active{background:#0f766e;color:#fff}
+#adminNavBtn{display:none;background:#f59e0b;color:#fff}
+#visitorNavBtn{display:none;background:#0ea5e9;color:#fff}
+section{display:none;padding:15px;max-width:900px;margin:auto}
+section.active{display:block}
+.card{background:#fff;border-radius:14px;padding:16px;margin-bottom:14px;box-shadow:0 2px 8px #0001}
+.card h3{margin:0 0 8px} .card p{color:#475569;line-height:1.7}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:bold;margin-top:8px}
+input{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radius:10px}
+.add{background:#0f766e;color:#fff;border:0;padding:11px;border-radius:10px;width:100%;font-weight:bold}
+.item{background:#f8fafc;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
+.del{background:#ef4444;color:#fff;border:0;padding:6px 10px;border-radius:8px}
+footer{text-align:center;padding:20px;color:#64748b}
+#installBtn{display:none;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;font-weight:bold;margin:10px 0;font-size:16px}
+.adminBox{background:#fef3c7;border:2px solid #f59e0b}
+.adminLink{display:block;background:#f8fafc;padding:12px;border-radius:10px;margin:8px 0;text-decoration:none;color:#0f766e;font-weight:bold}
+</style>
+</head>
+<body>
+<header onclick="unlockAdmin()">
+<h1>🛠️ سندكم لخدمات</h1>
+<p>سندك في البيت والعقار والمناسبات والتجارة</p>
+</header>
+<nav>
+<button onclick="show('services',this)" class="active">🛠️ خدماتنا</button>
+<button id="customerNavBtn" onclick="show('customers',this)">👥 الزبائن</button>
+<button id="settingsNavBtn" onclick="show('settings',this)">⚙️ إعدادات</button>
+<button id="adminNavBtn" onclick="show('adminPanel',this)">🔐 خاص بسندكم</button>
+<button id="visitorNavBtn" onclick="viewAsVisitor()">👁️ كما يظهر للآخرين</button>
+</nav>
+<section id="services" class="active">
+<button id="installBtn" onclick="installApp()">📱 ثبت تطبيق سندكم في تلفونك</button>
+<div class="card"><h3>🏠 البيت</h3><p>نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA">اطلب الآن ✅</a></div>
+<div class="card"><h3>🏗️ العقار</h3><p>بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1">اطلب الآن ✅</a></div>
+<div class="card"><h3>🎉 المناسبات</h3><p>طباخ في البيت، خضار طازة، تركيب وإضاءة للصالة، كروت دعوة إلكترونية.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA">اطلب الآن ✅</a></div>
+<div class="card"><h3>🩺 الصحة والتعليم</h3><p>تمريض منزلي، طباعة ملخصات وبحوث وسيرة ذاتية، تقديم للجامعات والوظائف، دروس تقوية.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85">اطلب الآن ✅</a></div>
+<div class="card"><h3>📱 رقمي وموبايل</h3><p>صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9">اطلب الآن ✅</a></div>
+<div class="card"><h3>💼 التجارة</h3><p>خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9">اطلب الآن ✅</a></div>
+</section>
 <section id="customers">
 <div class="card"><h3>👥 إضافة زبون</h3>
 <input id="cName" placeholder="اسم الزبون">
@@ -22,15 +69,16 @@
 
 <section id="settings">
 <div class="card"><h3>⚙️ إعدادات سندكم</h3>
-<label>رقم الواتساب</label><input id="waNum" value="249905662093">
-<label>اسم المتجر</label><input value="سندكم لخدمات">
-<label>المكان</label><input value="الخرطوم - أم درمان">
-<p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p></div>
+<label>رقم الواتساب</label><input id="waNum" value="249905662093" readonly>
+<label>اسم المتجر</label><input value="سندكم لخدمات" readonly>
+<label>المكان</label><input value="الخرطوم - أم درمان" readonly>
+<p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p>
+<a class="btn" href="https://www.facebook.com/61594656226081" target="_blank" style="background:#1877F2">صفحتنا في فيسبوك 📘</a>
+</div>
 </section>
 
 <section id="adminPanel">
 <div class="card adminBox"><h3>🔐 خاص بسندكم - لوحة المدير</h3><p>دي صفحتك الخاصة، ما بتظهر لأي زائر.</p></div>
-
 <div class="card"><h3>🔗 روابط الصفحات والحسابات</h3>
 <a class="adminLink" href="https://www.facebook.com/61594656226081" target="_blank">📘 صفحة فيسبوك - سندكم لخدمات</a>
 <a class="adminLink" href="https://sindkumtech-lang.github.io/sundkom/" target="_blank">🌐 الموقع الرسمي</a>
@@ -38,12 +86,10 @@
 <a class="adminLink" href="mailto:sindkum.tech@gmail.com">📧 إيميل سندكم - sindkum.tech@gmail.com</a>
 <a class="adminLink" href="https://wa.me/249905662093" target="_blank">💬 واتساب سندكم</a>
 </div>
-
 <div class="card"><h3>👤 صفحة مدير سندكم</h3>
 <a class="adminLink" href="https://www.facebook.com/61594656226081" target="_blank">👤 حساب المدير - فيسبوك</a>
 <a class="adminLink" href="https://wa.me/249905662093" target="_blank">📞 مدير سندكم - واتساب</a>
 </div>
-
 <div class="card"><h3>📞 أرقام الهواتف والحسابات</h3>
 <p><b>واتساب / مكالمات:</b> 0905662093</p>
 <p><b>رقم دولي:</b> +249905662093</p>
@@ -51,19 +97,16 @@
 <p><b>بنكك:</b> أضف رقم حسابك هنا</p>
 <button class="add" onclick="alert('أضف أرقامك الجديدة هنا')">➕ إضافة رقم جديد</button>
 </div>
-
 <div class="card"><h3>💡 إضافات وأفكار جديدة</h3>
 <input id="newIdea" placeholder="اكتب فكرة جديدة... مثال: توصيل خضار">
 <button class="add" onclick="addIdea()">💾 حفظ الفكرة</button>
 <div id="ideasList"></div>
 </div>
-
 <div class="card"><h3>🚀 مشاريع جديدة</h3>
 <input id="newProject" placeholder="اكتب اسم مشروع جديد... مثال: تطبيق توصيل">
 <button class="add" onclick="addProject()">💾 حفظ المشروع</button>
 <div id="projectsList"></div>
 </div>
-
 <div class="card"><h3>⭐ إضافات مستقبلية مقترحة</h3>
 <p>✅ متجر إلكتروني داخل الموقع</p>
 <p>✅ نظام حجوزات بالتقويم</p>
@@ -82,29 +125,42 @@ document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 if(btn) btn.classList.add('active');
 }
-let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let customers=[];
+try{customers=JSON.parse(localStorage.getItem('customers')||'[]');}catch(e){customers=[];}
 function render(){
-document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
+document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service||''}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
 }
-function addCustomer(){let n=document.getElementById('cName').value,p=document.getElementById('cPhone').value,s=document.getElementById('cService').value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));document.getElementById('cName').value='';document.getElementById('cPhone').value='';document.getElementById('cService').value='';render();}
+function addCustomer(){
+let n=document.getElementById('cName').value.trim();
+let p=document.getElementById('cPhone').value.trim();
+let s=document.getElementById('cService').value.trim();
+if(!n)return alert('اكتب الاسم');
+customers.push({name:n,phone:p,service:s});
+localStorage.setItem('customers',JSON.stringify(customers));
+document.getElementById('cName').value='';
+document.getElementById('cPhone').value='';
+document.getElementById('cService').value='';
+render();
+}
 function delCustomer(i){customers.splice(i,1);localStorage.setItem('customers',JSON.stringify(customers));render();}
 render();
 
-let ideas=JSON.parse(localStorage.getItem('ideas')||'[]');
+let ideas=[];
+try{ideas=JSON.parse(localStorage.getItem('ideas')||'[]');}catch(e){ideas=[];}
 function renderIdeas(){document.getElementById('ideasList').innerHTML=ideas.map((x,i)=>`<div class="item"><span>💡 ${x}</span><button class="del" onclick="delIdea(${i})">حذف</button></div>`).join('')||'<p>لا توجد أفكار بعد</p>';}
-function addIdea(){let v=document.getElementById('newIdea').value;if(!v)return alert('اكتب الفكرة');ideas.push(v);localStorage.setItem('ideas',JSON.stringify(ideas));document.getElementById('newIdea').value='';renderIdeas();}
+function addIdea(){let v=document.getElementById('newIdea').value.trim();if(!v)return alert('اكتب الفكرة');ideas.push(v);localStorage.setItem('ideas',JSON.stringify(ideas));document.getElementById('newIdea').value='';renderIdeas();}
 function delIdea(i){ideas.splice(i,1);localStorage.setItem('ideas',JSON.stringify(ideas));renderIdeas();}
 renderIdeas();
 
-let projects=JSON.parse(localStorage.getItem('projects')||'[]');
+let projects=[];
+try{projects=JSON.parse(localStorage.getItem('projects')||'[]');}catch(e){projects=[];}
 function renderProjects(){document.getElementById('projectsList').innerHTML=projects.map((x,i)=>`<div class="item"><span>🚀 ${x}</span><button class="del" onclick="delProject(${i})">حذف</button></div>`).join('')||'<p>لا توجد مشاريع بعد</p>';}
-function addProject(){let v=document.getElementById('newProject').value;if(!v)return alert('اكتب المشروع');projects.push(v);localStorage.setItem('projects',JSON.stringify(projects));document.getElementById('newProject').value='';renderProjects();}
+function addProject(){let v=document.getElementById('newProject').value.trim();if(!v)return alert('اكتب المشروع');projects.push(v);localStorage.setItem('projects',JSON.stringify(projects));document.getElementById('newProject').value='';renderProjects();}
 function delProject(i){projects.splice(i,1);localStorage.setItem('projects',JSON.stringify(projects));renderProjects();}
 renderProjects();
 
 let tapCount=0;
 let isAdmin=false;
-let isVisitorMode=false;
 function unlockAdmin(){
 tapCount++;
 if(tapCount>=5){
@@ -112,7 +168,6 @@ tapCount=0;
 let pin=prompt('اكتب الرقم السري للدخول لخاص بسندكم:');
 if(pin==='0905'){
 isAdmin=true;
-isVisitorMode=false;
 document.getElementById('adminNavBtn').style.display='inline-block';
 document.getElementById('visitorNavBtn').style.display='inline-block';
 document.getElementById('adminNavBtn').click();
@@ -121,26 +176,24 @@ alert('مرحب بيك يا مدير سندكم 🔐');
 }
 }
 function viewAsVisitor(){
-isVisitorMode=true;
 document.getElementById('adminNavBtn').style.display='none';
 document.getElementById('visitorNavBtn').style.display='none';
-document.getElementById('adminPanel').classList.remove('active');
 document.getElementById('customerNavBtn').style.display='none';
 document.getElementById('settingsNavBtn').style.display='none';
 show('services',document.querySelector('nav button'));
 alert('انت هسي شايف الموقع زي الزائر بالضبط 👁️ - دوس على الشعار 5 مرات عشان ترجع مدير');
 }
-function backToAdmin(){
-isVisitorMode=false;
-document.getElementById('customerNavBtn').style.display='inline-block';
-document.getElementById('settingsNavBtn').style.display='inline-block';
-if(isAdmin){document.getElementById('adminNavBtn').style.display='inline-block';document.getElementById('visitorNavBtn').style.display='inline-block';}
-}
-
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});}else{alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');}}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+function installApp(){
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});
+}else{
+alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');
+}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
 </script>
 </body>
 </html>
