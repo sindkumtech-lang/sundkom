@@ -32,8 +32,6 @@ footer{text-align:center;padding:20px;color:#64748b}
 <nav>
 <button onclick="show('services',this)" class="active">🛠️ خدماتنا</button>
 <button onclick="show('customers',this)">👥 الزبائن</button>
-<button onclick="show('debts',this)">💰 ديون</button>
-<button onclick="show('stock',this)">📦 مخزون</button>
 <button onclick="show('settings',this)">⚙️ إعدادات</button>
 </nav>
 
@@ -54,25 +52,6 @@ footer{text-align:center;padding:20px;color:#64748b}
 <div id="customersList"></div>
 </section>
 
-<section id="debts">
-<div class="card"><h3>💰 إضافة دين</h3>
-<input id="dName" placeholder="اسم الزبون">
-<input id="dAmount" type="number" placeholder="المبلغ بالجنيه">
-<input id="dNote" placeholder="ملاحظة - مثلا: باقي صيانة">
-<button class="add" onclick="addDebt()">حفظ الدين</button></div>
-<div id="debtsList"></div>
-<div class="card"><b>إجمالي الديون: <span id="totalDebt">0</span> جنيه</b></div>
-</section>
-
-<section id="stock">
-<div class="card"><h3>📦 إضافة للمخزون</h3>
-<input id="sName" placeholder="اسم القطعة - مثلا: مفتاح كهرباء">
-<input id="sQty" type="number" placeholder="الكمية">
-<input id="sPrice" type="number" placeholder="سعر القطعة">
-<button class="add" onclick="addStock()">حفظ في المخزون</button></div>
-<div id="stockList"></div>
-</section>
-
 <section id="settings">
 <div class="card"><h3>⚙️ إعدادات سندكم</h3>
 <label>رقم الواتساب</label><input id="waNum" value="249905662093">
@@ -91,19 +70,12 @@ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
 btn.classList.add('active');
 }
 let customers=JSON.parse(localStorage.getItem('customers')||'[]');
-let debts=JSON.parse(localStorage.getItem('debts')||'[]');
-let stock=JSON.parse(localStorage.getItem('stock')||'[]');
 function render(){
-document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="del('customers',${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
-document.getElementById('debtsList').innerHTML=debts.map((d,i)=>`<div class="item"><span>💰 ${d.name} - ${d.amount} ج<br><small>${d.note}</small></span><button class="del" onclick="del('debts',${i})">تم السداد ✅</button></div>`).join('')||'<p>لا توجد ديون</p>';
-document.getElementById('totalDebt').innerText=debts.reduce((a,b)=>a+Number(b.amount||0),0);
-document.getElementById('stockList').innerHTML=stock.map((s,i)=>`<div class="item"><span>📦 ${s.name} - الكمية: ${s.qty} - السعر: ${s.price} ج</span><button class="del" onclick="del('stock',${i})">حذف</button></div>`).join('')||'<p>المخزون فارغ</p>';
+document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
 }
 function addCustomer(){let n=cName.value,p=cPhone.value,s=cService.value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));cName.value=cPhone.value=cService.value='';render();}
-function addDebt(){let n=dName.value,a=dAmount.value,nt=dNote.value;if(!n||!a)return alert('اكتب الاسم والمبلغ');debts.push({name:n,amount:a,note:nt});localStorage.setItem('debts',JSON.stringify(debts));dName.value=dAmount.value=dNote.value='';render();}
-function addStock(){let n=sName.value,q=sQty.value,p=sPrice.value;if(!n)return alert('اكتب اسم القطعة');stock.push({name:n,qty:q,price:p});localStorage.setItem('stock',JSON.stringify(stock));sName.value=sQty.value=sPrice.value='';render();}
-function del(key,i){let arr=key=='customers'?customers:key=='debts'?debts:stock;arr.splice(i,1);localStorage.setItem(key,JSON.stringify(arr));render();}
+function delCustomer(i){customers.splice(i,1);localStorage.setItem('customers',JSON.stringify(customers));render();}
 render();
 </script>
 </body>
-  </html>
+                                                                              </html>
