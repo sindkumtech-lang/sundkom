@@ -9,9 +9,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="سندكم">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
-<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E🛠️%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230f766e'/%3E%3Ctext x='50' y='68' font-size='55' text-anchor='middle' fill='white'%3E🛠️%3C/text%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;font-family:system-ui,Tahoma}
 body{margin:0;background:#f1f5f9;color:#111}
@@ -43,15 +43,14 @@ footer{text-align:center;padding:20px;color:#64748b}
 <button onclick="show('customers',this)">👥 الزبائن</button>
 <button onclick="show('settings',this)">⚙️ إعدادات</button>
 </nav>
-
 <section id="services" class="active">
 <button id="installBtn" onclick="installApp()">📱 ثبت تطبيق سندكم في تلفونك</button>
-<div class="card"><h3>🏠 البيت</h3><p>نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة البيت">اطلب الآن ✅</a></div>
-<div class="card"><h3>🏗️ العقار</h3><p>بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة العقار">اطلب الآن ✅</a></div>
-<div class="card"><h3>🎉 المناسبات</h3><p>طباخ في البيت، خضار طازة، تركيب وإضاءة للصالة، كروت دعوة إلكترونية.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة المناسبات">اطلب الآن ✅</a></div>
-<div class="card"><h3>🩺 الصحة والتعليم</h3><p>تمريض منزلي، طباعة ملخصات وبحوث وسيرة ذاتية، تقديم للجامعات والوظائف، دروس تقوية.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة الصحة والتعليم">اطلب الآن ✅</a></div>
-<div class="card"><h3>📱 رقمي وموبايل</h3><p>صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة رقمي وموبايل">اطلب الآن ✅</a></div>
-<div class="card"><h3>💼 التجارة</h3><p>خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة التجارة">اطلب الآن ✅</a></div>
+<div class="card"><h3>🏠 البيت</h3><p>نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%A8%D9%8A%D8%AA">اطلب الآن ✅</a></div>
+<div class="card"><h3>🏗️ العقار</h3><p>بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1">اطلب الآن ✅</a></div>
+<div class="card"><h3>🎉 المناسبات</h3><p>طباخ في البيت، خضار طازة، تركيب وإضاءة للصالة، كروت دعوة إلكترونية.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D9%85%D9%86%D8%A7%D8%B3%D8%A8%D8%A7%D8%AA">اطلب الآن ✅</a></div>
+<div class="card"><h3>🩺 الصحة والتعليم</h3><p>تمريض منزلي، طباعة ملخصات وبحوث وسيرة ذاتية، تقديم للجامعات والوظائف، دروس تقوية.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%B5%D8%AD%D8%A9%20%D9%88%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85">اطلب الآن ✅</a></div>
+<div class="card"><h3>📱 رقمي وموبايل</h3><p>صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%B1%D9%82%D9%85%D9%8A%D8%A9">اطلب الآن ✅</a></div>
+<div class="card"><h3>💼 التجارة</h3><p>خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.</p><a class="btn" href="https://wa.me/249905662093?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%B3%D9%86%D8%AF%D9%83%D9%85%20%D8%AF%D8%A7%D9%8A%D8%B1%20%D8%AE%D8%AF%D9%85%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D8%A9">اطلب الآن ✅</a></div>
 </section>
 <section id="customers">
 <div class="card"><h3>👥 إضافة زبون</h3>
@@ -64,12 +63,14 @@ footer{text-align:center;padding:20px;color:#64748b}
 
 <section id="settings">
 <div class="card"><h3>⚙️ إعدادات سندكم</h3>
-<label>رقم الواتساب</label><input id="waNum" value="249905662093">
-<label>اسم المتجر</label><input value="سندكم لخدمات">
-<label>المكان</label><input value="الخرطوم - أم درمان">
-<p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p></div>
+<label>رقم الواتساب</label><input id="waNum" value="249905662093" readonly>
+<label>اسم المتجر</label><input value="سندكم لخدمات" readonly>
+<label>المكان</label><input value="الخرطوم - أم درمان" readonly>
+<p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p>
+<a class="btn" href="https://www.facebook.com/61594656226081" target="_blank" style="background:#1877F2">صفحتنا في فيسبوك 📘</a>
+</div>
 </section>
-
+  
 <footer>سندكم لخدمات | sindkum.tech@gmail.com | 0905662093</footer>
 
 <script>
@@ -79,18 +80,36 @@ document.getElementById(id).classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
 btn.classList.add('active');
 }
-let customers=JSON.parse(localStorage.getItem('customers')||'[]');
+let customers=[];
+try{customers=JSON.parse(localStorage.getItem('customers')||'[]');}catch(e){customers=[];}
 function render(){
-document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
+document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service||''}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';
 }
-function addCustomer(){let n=cName.value,p=cPhone.value,s=cService.value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));cName.value=cPhone.value=cService.value='';render();}
+function addCustomer(){
+let n=document.getElementById('cName').value.trim();
+let p=document.getElementById('cPhone').value.trim();
+let s=document.getElementById('cService').value.trim();
+if(!n)return alert('اكتب الاسم');
+customers.push({name:n,phone:p,service:s});
+localStorage.setItem('customers',JSON.stringify(customers));
+document.getElementById('cName').value='';
+document.getElementById('cPhone').value='';
+document.getElementById('cService').value='';
+render();
+}
 function delCustomer(i){customers.splice(i,1);localStorage.setItem('customers',JSON.stringify(customers));render();}
 render();
-// PWA Install
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
-function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});}else{alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');}}
-if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+function installApp(){
+if(deferredPrompt){
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});
+}else{
+alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');
+}
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});}
 </script>
 </body>
-  </html>
+</html>
