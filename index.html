@@ -4,6 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>سندكم لخدمات | Sundkom</title>
+<meta name="theme-color" content="#0f766e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="سندكم">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛠️</text></svg>">
 <style>
 *{box-sizing:border-box;font-family:system-ui,Tahoma}
 body{margin:0;background:#f1f5f9;color:#111}
@@ -22,6 +30,7 @@ input{width:100%;padding:11px;margin:6px 0;border:1px solid #cbd5e1;border-radiu
 .item{background:#f8fafc;padding:10px;border-radius:10px;margin:8px 0;display:flex;justify-content:space-between;align-items:center}
 .del{background:#ef4444;color:#fff;border:0;padding:6px 10px;border-radius:8px}
 footer{text-align:center;padding:20px;color:#64748b}
+#installBtn{display:none;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:12px;width:100%;font-weight:bold;margin:10px 0;font-size:16px}
 </style>
 </head>
 <body>
@@ -36,6 +45,7 @@ footer{text-align:center;padding:20px;color:#64748b}
 </nav>
 
 <section id="services" class="active">
+<button id="installBtn" onclick="installApp()">📱 ثبت تطبيق سندكم في تلفونك</button>
 <div class="card"><h3>🏠 البيت</h3><p>نظافة، سباكة، كهرباء، تكييف، صيانة غسالات وثلاجات وأفران وخلاطات، كاميرات وإنتركم وقفل ذكي.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة البيت">اطلب الآن ✅</a></div>
 <div class="card"><h3>🏗️ العقار</h3><p>بناء من الصفر، ترميم، تشطيب، بياض ونقاشة، سيراميك، جبص وديكور، إدارة عقار وتقرير فيديو شهري للمغتربين.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة العقار">اطلب الآن ✅</a></div>
 <div class="card"><h3>🎉 المناسبات</h3><p>طباخ في البيت، خضار طازة، تركيب وإضاءة للصالة، كروت دعوة إلكترونية.</p><a class="btn" href="https://wa.me/249905662093?text=داير خدمة المناسبات">اطلب الآن ✅</a></div>
@@ -76,6 +86,11 @@ document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div cl
 function addCustomer(){let n=cName.value,p=cPhone.value,s=cService.value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));cName.value=cPhone.value=cService.value='';render();}
 function delCustomer(i){customers.splice(i,1);localStorage.setItem('customers',JSON.stringify(customers));render();}
 render();
+// PWA Install
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});}else{alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
 </script>
 </body>
-                                                                              </html>
+  </html>
