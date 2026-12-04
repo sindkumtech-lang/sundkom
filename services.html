@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الخدمات - سندكم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
+header{background:#0f766e;color:#fff;padding:16px;text-align:center}
+header a{color:#fff;font-weight:bold;text-decoration:none}
+main{padding:12px;max-width:800px;margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.svc{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
+.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0">🛠️ خدمات سندكم</h1><p><a href="index.html">⬅️ الرئيسية</a> | <a href="admin.html">👑 المدير</a></p></header>
+<main>
+<div class="grid">
+<div class="svc" onclick="go('سباكة')"><div style="font-size:32px">🚰</div><b>سباكة</b><br><small>تصليح مواسير - حمامات</small></div>
+<div class="svc" onclick="go('كهرباء')"><div style="font-size:32px">⚡</div><b>كهرباء</b><br><small>تمديدات - صيانة</small></div>
+<div class="svc" onclick="go('توصيل')"><div style="font-size:32px">🛵</div><b>توصيل</b><br><small>توصيل سريع الخرطوم</small></div>
+<div class="svc" onclick="go('صيانة')"><div style="font-size:32px">🔧</div><b>صيانة</b><br><small>صيانة عامة</small></div>
+<div class="svc" onclick="go('بناء')"><div style="font-size:32px">🏗️</div><b>بناء</b><br><small>بناء وتشطيب</small></div>
+<div class="svc" onclick="go('نظافة')"><div style="font-size:32px">🧹</div><b>نظافة</b><br><small>نظافة منازل ومكاتب</small></div>
+</div>
+<div style="background:#fff;border-radius:14px;padding:14px;margin-top:12px;text-align:center">
+<h3>📞 0905662093 - 0900766688</h3>
+<button class="add" style="background:#25D366" onclick="window.open('https://wa.me/249905662093?text='+encodeURIComponent('سلام عليكم، سندكم 👋'),' _blank')">💬 واتساب سندكم</button>
+</div>
+</main>
+<script>
+function go(s){window.open('https://wa.me/249905662093?text='+encodeURIComponent('سلام عليكم، داير خدمة: '+s),'_blank')}
+</script>
+</body>
+</html>
