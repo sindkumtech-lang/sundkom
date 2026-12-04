@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المدير - سندكم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
+header{background:#0f172a;color:#fff;padding:16px;text-align:center}
+main{padding:12px;max-width:800px;margin:auto}
+.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
+.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
+a{color:#0f766e;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0">👑 المدير - سندكم</h1><p style="margin:4px 0 0"><a href="index.html" style="color:#fff">⬅️ الرجوع للرئيسية</a></p></header>
+<main>
+<div class="card"><h3 style="margin:0">🔐 دخول المدير - بكلمة السر القديمة</h3><p style="font-size:13px;color:#64748b">ما في 1234 هنا - القديمة فقط هي الشغالة</p>
+<input id="adminPassFull" type="password" placeholder="كلمة السر القديمة">
+<button class="add" style="background:#0f172a" onclick="let saved=localStorage.getItem('sundkom_admin_pass');let entered=document.getElementById('adminPassFull').value;if(!saved){localStorage.setItem('sundkom_admin_pass',entered);document.getElementById('adminPanelFull').style.display='block';alert('تم حفظ كلمة سرك القديمة ✅')}else if(entered===saved){document.getElementById('adminPanelFull').style.display='block';alert('أهلا بيك يا مدير ✅')}else alert('كلمة السر غلط')">🔓 دخول المدير</button>
+</div>
+
+<div id="adminPanelFull" style="display:none">
+<div class="card"><h3 style="margin:0">📊 داشبورد</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
+<div style="background:#dcfce7;padding:12px;border-radius:12px">💰 الدخل<br><b id="admIncome" style="font-size:20px">0</b></div>
+<div style="background:#fee2e2;padding:12px;border-radius:12px">🛠️ المصاريف<br><b id="admExp" style="font-size:20px">0</b></div>
+<div style="background:#dbeafe;padding:12px;border-radius:12px">✅ الربح<br><b id="admProfit" style="font-size:20px">0</b></div>
+<div style="background:#fef3c7;padding:12px;border-radius:12px">📦 الطلبات<br><b id="admOrders" style="font-size:20px">0</b></div>
+</div>
+<button class="add" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let inc=0,exp=0;a.forEach(x=>{if(x.t=='مصروف'||x.t=='راتب')exp+=x.amt;else inc+=x.amt;});document.getElementById('admIncome').innerText=inc.toLocaleString();document.getElementById('admExp').innerText=exp.toLocaleString();document.getElementById('admProfit').innerText=(inc-exp).toLocaleString();document.getElementById('admOrders').innerText=o.length;alert('تم تحديث الداشبورد ✅')">🔄 تحديث الداشبورد</button>
+<button class="add" style="background:#25D366" onclick="window.open('https://wa.me/249905662093?text='+encodeURIComponent('تقرير سندكم 📊\nالدخل: '+document.getElementById('admIncome').innerText+'\nالربح: '+document.getElementById('admProfit').innerText),'_blank')">📤 إرسال تقرير واتساب</button>
+</div>
+
+<div class="card"><h3 style="margin:0">📦 الطلبات</h3>
+<input id="admOName" placeholder="اسم الزبون"><input id="admOPhone" placeholder="تلفون"><input id="admOService" placeholder="الخدمة"><input id="admOPrice" type="number" placeholder="السعر">
+<select id="admOStatus"><option>🆕 جديد</option><option>⏳ قيد التنفيذ</option><option>✅ تم</option><option>❌ ملغي</option></select>
+<button class="add" onclick="let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let n=document.getElementById('admOName').value;let p=Number(document.getElementById('admOPrice').value||0);if(!n||!p)return alert('اكتب الاسم والسعر');o.unshift({n:n,ph:document.getElementById('admOPhone').value,s:document.getElementById('admOService').value,p:p,st:document.getElementById('admOStatus').value});localStorage.setItem('v2_orders',JSON.stringify(o));['admOName','admOPhone','admOService','admOPrice'].forEach(id=>document.getElementById(id).value='');document.getElementById('admOrderShow').click();alert('تم ✅')">➕ إضافة طلب</button>
+<input id="admSearch" placeholder="🔍 ابحث بالاسم أو التلفون" oninput="document.getElementById('admOrderShow').click()">
+<button id="admOrderShow" class="add" style="background:#0f172a" onclick="let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let q=(document.getElementById('admSearch').value||'').toLowerCase();let h='';o.forEach(x=>{if(q&&!(x.n.toLowerCase().includes(q)||x.ph.includes(q)))return;h+='<div style=background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px><b>👤 '+x.n+'</b> - '+x.st+'<br>📞 '+x.ph+' | 🛠️ '+x.s+' | 💰 '+x.p.toLocaleString()+'</div>'});document.getElementById('admOrderList').innerHTML=h||'لا توجد طلبات';">📦 عرض الطلبات</button>
+<div id="admOrderList"></div>
+</div>
+
+<div class="card"><h3 style="margin:0">💰 الحسابات</h3>
+<select id="admAType"><option value="دخل">💰 دخل</option><option value="مصروف">🛠️ مصروف</option><option value="بنكك">🏦 بنكك</option><option value="كاش">💵 كاش</option><option value="راتب">👷 راتب صنايعي</option></select>
+<input id="admAAmt" type="number" placeholder="المبلغ"><input id="admADesc" placeholder="البيان">
+<button class="add" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let amt=Number(document.getElementById('admAAmt').value||0);if(!amt)return alert('اكتب المبلغ');a.push({t:document.getElementById('admAType').value,amt:amt,d:document.getElementById('admADesc').value||'بدون بيان'});localStorage.setItem('sundkom_acc',JSON.stringify(a));document.getElementById('admAAmt').value='';document.getElementById('admADesc').value='';document.getElementById('admAccShow').click();alert('تم ✅')">➕ إضافة عملية</button>
+<button id="admAccShow" class="add" style="background:#0f172a" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let inc=0,exp=0,h='';a.forEach(x=>{if(x.t=='مصروف'||x.t=='راتب')exp+=x.amt;else inc+=x.amt;h+='<div style=display:flex;justify-content:space-between;background:#f8fafc;padding:8px;border-radius:8px;margin-top:6px><span>'+x.t+' - '+x.d+'</span><b>'+x.amt.toLocaleString()+'</b></div>'});document.getElementById('admAccSum').innerHTML='الدخل: <b>'+inc.toLocaleString()+'</b> | المصاريف: <b>'+exp.toLocaleString()+'</b><br><b>الربح: '+(inc-exp).toLocaleString()+'</b>';document.getElementById('admAccList').innerHTML=h||'لا توجد عمليات';">📊 عرض الحسابات</button>
+<div id="admAccSum" style="background:#f1f5f9;padding:12px;border-radius:10px;margin-top:10px"></div><div id="admAccList"></div>
+</div>
+
+<div class="card"><h3 style="margin:0">👥 العملاء والديون</h3>
+<input id="admDName" placeholder="اسم الزبون المدين"><input id="admDAmt" type="number" placeholder="مبلغ الدين">
+<button class="add" style="background:#f59e0b" onclick="let d=JSON.parse(localStorage.getItem('sundkom_debt')||'[]');let n=document.getElementById('admDName').value;let amt=Number(document.getElementById('admDAmt').value||0);if(!n||!amt)return alert('اكتب الاسم والمبلغ');d.push({n:n,amt:amt});localStorage.setItem('sundkom_debt',JSON.stringify(d));document.getElementById('admDName').value='';document.getElementById('admDAmt').value='';document.getElementById('admCustShow').click();alert('تم ✅')">➕ تسجيل دين</button>
+<button id="admCustShow" class="add" style="background:#0f172a" onclick="let d=JSON.parse(localStorage.getItem('sundkom_debt')||'[]');let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let tot=0,h='<b>📒 الديون:</b>';d.forEach(x=>{tot+=x.amt;h+='<div style=background:#fef3c7;padding:8px;border-radius:8px;margin-top:6px>👤 '+x.n+' - <b>'+x.amt.toLocaleString()+'</b></div>'});h+='<div><b>إجمالي الديون: '+tot.toLocaleString()+'</b></div><hr><b>👥 عملاء: '+o.length+'</b>';o.forEach(x=>{h+='<div style=background:#f8fafc;padding:8px;border-radius:8px;margin-top:6px>👤 '+x.n+' - '+x.ph+'</div>'});document.getElementById('admCustList').innerHTML=h;">👁️ عرض العملاء والديون</button>
+<div id="admCustList"></div>
+</div>
+
+<div class="card"><h3 style="margin:0">⚙️ التحكم</h3>
+<input id="admSiteName" value="سندكم لخدمات"><input id="admWa" value="249905662093"><input id="admColor" type="color" value="#0f766e"><input id="admAd" placeholder="إعلان أعلى الموقع">
+<button class="add" onclick="let s={name:document.getElementById('admSiteName').value,wa:document.getElementById('admWa').value,color:document.getElementById('admColor').value,ad:document.getElementById('admAd').value};localStorage.setItem('sundkom_settings',JSON.stringify(s));document.getElementById('admPreview').innerHTML='<div style=background:'+s.color+';color:#fff;padding:12px;border-radius:10px;text-align:center><b>'+s.name+'</b><br>'+s.ad+'</div>';alert('تم حفظ الإعدادات ✅')">💾 حفظ الإعدادات</button>
+<div id="admPreview" style="margin-top:10px"></div>
+</div>
+
+<div class="card"><h3 style="margin:0">💻 محرر الكود - إضافة بدون حذف</h3>
+<textarea id="customCodeInput" rows="5" placeholder="الصق الكود الجديد هنا..."></textarea>
+<button class="add" style="background:#0f172a" onclick="let cur=localStorage.getItem('sundkom_custom')||'';let nw=document.getElementById('customCodeInput').value;localStorage.setItem('sundkom_custom',cur+'\n'+nw);document.getElementById('customCodeOutput').innerHTML=cur+'\n'+nw;alert('تمت الإضافة بدون حذف القديم ✅')">➕ إضافة الكود بدون حذف القديم</button>
+<div id="customCodeOutput"></div>
+</div>
+
+<div class="card"><p>🌐 sindkumtech-lang.github.io/sundkom/<br>📘 facebook.com/61594656226081<br>💬 0905662093 - 0900766688</p><button class="add" style="background:#ef4444" onclick="if(confirm('تمسح كل البيانات؟')){localStorage.removeItem('sundkom_acc');localStorage.removeItem('v2_orders');localStorage.removeItem('sundkom_debt');alert('تم المسح')}">🗑️ مسح كل البيانات</button></div>
+</div>
+</main>
+</body>
+</html>
