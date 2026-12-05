@@ -22,7 +22,6 @@ nav{background:#fff;display:flex;gap:6px;padding:8px;overflow-x:auto;position:st
 nav button{border:0;background:#e2e8f0;padding:9px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
 nav button.active{background:var(--main);color:#fff}
 #adminNavBtn,#visitorNavBtn{display:none}
-/* تعديل مهم: اخفاء الزبائن والاعدادات عن الزبون */
 #customerNavBtn,#settingsNavBtn{display:none}
 main{padding:12px;max-width:800px;margin:auto}
 section{display:none}
@@ -49,11 +48,9 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
 <p id="siteSub">حياة أسهل - خدماتك كلها في مكان واحد</p>
 <p style="font-size:12px;opacity:.7;margin-top:6px">دوس 5 مرات هنا للدخول كمدير 🔐</p>
 </header>
-
 <nav>
 <button class="active" onclick="show('services',this)">🏠 الخدمات</button>
 <span id="dynamicNav" style="display:flex;gap:6px"></span>
-<!-- هسي الزبائن والاعدادات مخفيين - بيظهروا للمدير فقط -->
 <button id="customerNavBtn" onclick="show('customers',this)">👥 الزبائن</button>
 <button id="settingsNavBtn" onclick="show('settings',this)">⚙️ الإعدادات</button>
 <button id="adminNavBtn" onclick="show('adminPanel',this)">🔐 خاص بسندكم</button>
@@ -73,94 +70,73 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
 <button class="add" onclick="addCustomer()">حفظ الزبون</button></div>
 <div id="customersList"></div>
 </section>
-
 <section id="settings">
 <div class="card"><h3>⚙️ إعدادات سندكم</h3>
 <label>رقم الواتساب</label><input id="waNum" value="249905662093">
 <label>اسم المتجر</label><input value="سندكم لخدمات">
 <label>المكان</label><input value="الخرطوم - أم درمان">
 <p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p></div>
-  </section>
-  <section id="adminPanel">
+</section>
+<section id="adminPanel">
 <div class="card adminBox"><h3>🔐 خاص بسندكم - لوحة تحكم المدير الكاملة</h3><p>من هنا بتعدل أي شي في موقعك من غير ترجع للكود.</p></div>
-
 <div class="card"><h3>🎛️ 1 - تعديل بيانات الموقع الأساسية</h3>
 <label>اسم الموقع في الأعلى</label><input id="editSiteName" value="سندكم لخدمات">
 <label>الجملة تحت الاسم</label><input id="editSiteSub" value="حياة أسهل - خدماتك كلها في مكان واحد">
 <label>رقم الواتساب (من غير +)</label><input id="editWa" value="249905662093">
 <label>نص الفوتر</label><input id="editFooter" value="سندكم لخدمات | sindkum.tech@gmail.com | 0905662093">
 <label>لون الموقع الرئيسي</label><input id="editColor" type="color" value="#0f766e">
-<button class="add" onclick="saveSiteSettings()">💾 حفظ بيانات الموقع</button>
-</div>
-
+<button class="add" onclick="saveSiteSettings()">💾 حفظ بيانات الموقع</button></div>
 <div class="card"><h3>🛠️ 2 - تعديل / إضافة / حذف خدمات الزوار</h3>
 <p style="font-size:13px;color:#64748b">الخدمات دي هي البتظهر للزوار في الصفحة الرئيسية.</p>
-<div id="adminServicesList"></div>
-<hr>
+<div id="adminServicesList"></div><hr>
 <label>عنوان خدمة جديدة</label><input id="newServiceTitle" placeholder="مثال: 🍔 توصيل أكل">
 <label>وصف الخدمة</label><input id="newServiceDesc" placeholder="اكتب وصف الخدمة...">
-<button class="add" onclick="addNewService()">➕ إضافة الخدمة للزوار</button>
-</div>
-
+<button class="add" onclick="addNewService()">➕ إضافة الخدمة للزوار</button></div>
 <div class="card"><h3>📂 3 - إضافة قائمة جديدة للزوار</h3>
 <p style="font-size:13px;color:#64748b">مثال: قائمة عروض، أسعار، متجر</p>
 <label>اسم القائمة</label><input id="newMenuName" placeholder="مثال: 🔥 عروض اليوم">
 <label>محتوى القائمة</label><input id="newMenuContent" placeholder="اكتب محتوى القائمة...">
 <button class="add" onclick="addNewMenu()">➕ إضافة القائمة</button>
-<div id="adminMenusList"></div>
-</div>
-
+<div id="adminMenusList"></div></div>
 <div class="card"><h3>🔗 روابط الصفحات والحسابات</h3>
 <a class="adminLink" href="https://www.facebook.com/61594656226081" target="_blank">📘 صفحة فيسبوك - سندكم لخدمات</a>
 <a class="adminLink" href="https://sindkumtech-lang.github.io/sundkom/" target="_blank">🌐 الموقع الرسمي</a>
 <a class="adminLink" href="https://github.com/sindkumtech-lang/sundkom" target="_blank">💻 حساب GitHub - ملفات الموقع</a>
 <a class="adminLink" href="mailto:sindkum.tech@gmail.com">📧 إيميل سندكم</a>
-<a class="adminLink" href="https://wa.me/249905662093" target="_blank">💬 واتساب سندكم</a>
-</div>
-
+<a class="adminLink" href="https://wa.me/249905662093" target="_blank">💬 واتساب سندكم</a></div>
 <div class="card"><h3>👤 صفحة مدير سندكم</h3>
 <a class="adminLink" href="https://www.facebook.com/61594656226081" target="_blank">👤 حساب المدير - فيسبوك</a>
-<a class="adminLink" href="https://wa.me/249905662093" target="_blank">📞 مدير سندكم - واتساب</a>
-</div>
-
+<a class="adminLink" href="https://wa.me/249905662093" target="_blank">📞 مدير سندكم - واتساب</a></div>
 <div class="card"><h3>📞 أرقام الهواتف والحسابات</h3>
 <p><b>واتساب / مكالمات:</b> 0905662093</p>
 <p><b>رقم دولي:</b> +249905662093</p>
 <p><b>إيميل:</b> sindkum.tech@gmail.com</p>
 <p><b>بنكك:</b> أضف رقم حسابك هنا</p>
-<button class="add" onclick="alert('أضف أرقامك الجديدة هنا')">➕ إضافة رقم جديد</button>
-</div>
-
+<button class="add" onclick="alert('أضف أرقامك الجديدة هنا')">➕ إضافة رقم جديد</button></div>
 <div class="card"><h3>💡 إضافات وأفكار جديدة</h3>
 <input id="newIdea" placeholder="اكتب فكرة جديدة... مثال: توصيل خضار">
 <button class="add" onclick="addIdea()">💾 حفظ الفكرة</button>
-<div id="ideasList"></div>
-</div>
-
+<div id="ideasList"></div></div>
 <div class="card"><h3>🚀 مشاريع جديدة</h3>
 <input id="newProject" placeholder="اكتب اسم مشروع جديد... مثال: تطبيق توصيل">
 <button class="add" onclick="addProject()">💾 حفظ المشروع</button>
-<div id="projectsList"></div>
-</div>
-
+<div id="projectsList"></div></div>
 <div class="card"><h3>💻 4 - محرر الكود البرمجي - للمدير فقط</h3>
 <p style="font-size:13px;color:#64748b">اكتب أي كود هنا، وحيشتغل في الموقع طوالي.</p>
 <label>اكتب الكود هنا</label>
 <textarea id="customCodeInput" placeholder="مثال: عرض اليوم خصم 20%" style="height:130px"></textarea>
 <button class="add" onclick="saveCustomCode()">💾 حفظ وتشغيل الكود</button>
-<button class="add" style="background:#ef4444" onclick="clearCustomCode()">🗑️ حذف الكود الإضافي</button>
-</div>
-
+<button class="add" style="background:#ef4444" onclick="clearCustomCode()">🗑️ حذف الكود الإضافي</button></div>
 <div class="card"><h3>💾 5 - نسخة احتياطية / إعادة ضبط</h3>
 <button class="add" onclick="exportBackup()">📤 تصدير نسخة احتياطية</button>
-<button class="add" onclick="resetSite()">🔄 إعادة الموقع للوضع الأصلي</button>
-</div>
+<button class="add" onclick="resetSite()">🔄 إعادة الموقع للوضع الأصلي</button></div>
 </section>
 </main>
 <footer id="siteFooter">سندكم لخدمات | sindkum.tech@gmail.com | 0905662093</footer>
 <div id="customCodeOutput"></div>
 <button id="installBtn" onclick="installApp()">📲 ثبّت تطبيق سندكم</button>
 <script>
+localStorage.removeItem('sundkom_admin_pass');
 let siteData=JSON.parse(localStorage.getItem('sundkom_site')||'null')||{
 siteName:'سندكم لخدمات',siteSub:'حياة أسهل - خدماتك كلها في مكان واحد',wa:'249905662093',footer:'سندكم لخدمات | sindkum.tech@gmail.com | 0905662093',color:'#0f766e',
 services:[
@@ -171,42 +147,13 @@ services:[
 {title:'📱 رقمي وموبايل',desc:'صيانة موبايل وكمبيوتر، استرجاع ملفات، صفحة فيسبوك ولوغو وبوسترات، متجر إلكتروني، برنامج محاسبة للمتاجر.'},
 {title:'💼 التجارة',desc:'خدمات بنكك، بيع وإيجار بيوت ودكاكين، تأجير عدة وسقالات، ديكور محل وتصميم إعلانات.'}
 ],
-menus:[],
-customCode:''
-};
+menus:[],customCode:''};
 function saveSite(){localStorage.setItem('sundkom_site',JSON.stringify(siteData));}
-function applySite(){
-document.getElementById('siteName').textContent=siteData.siteName;
-document.getElementById('siteSub').textContent=siteData.siteSub;
-document.getElementById('siteFooter').textContent=siteData.footer;
-document.getElementById('editSiteName').value=siteData.siteName;
-document.getElementById('editSiteSub').value=siteData.siteSub;
-document.getElementById('editWa').value=siteData.wa;
-document.getElementById('editFooter').value=siteData.footer;
-document.getElementById('editColor').value=siteData.color;
-document.documentElement.style.setProperty('--main',siteData.color);
-renderServices();renderMenus();renderAdminServices();renderAdminMenus();
-document.getElementById('customCodeOutput').innerHTML=siteData.customCode||'';
-document.getElementById('customCodeInput').value=siteData.customCode||'';
-}
-function renderServices(){
-document.getElementById('servicesList').innerHTML=siteData.services.map(s=>`<div class="card"><h3>${s.title}</h3><p>${s.desc}</p><a class="btn" href="https://wa.me/${siteData.wa}?text=${encodeURIComponent('داير خدمة '+s.title)}">اطلب الآن ✅</a></div>`).join('');
-}
-function renderMenus(){
-let nav=document.getElementById('dynamicNav');
-let container=document.getElementById('dynamicSections');
-nav.innerHTML='';container.innerHTML='';
-siteData.menus.forEach((m,i)=>{
-let btn=document.createElement('button');btn.textContent=m.name;btn.onclick=()=>show('dyn'+i,btn);nav.appendChild(btn);
-let sec=document.createElement('section');sec.id='dyn'+i;sec.innerHTML=`<div class="card"><h3>${m.name}</h3><p>${m.content}</p><a class="btn" href="https://wa.me/${siteData.wa}">اطلب عبر واتساب ✅</a></div>`;container.appendChild(sec);
-});
-}
-function renderAdminServices(){
-document.getElementById('adminServicesList').innerHTML=siteData.services.map((s,i)=>`<div class="item"><span><b>${s.title}</b><br><small>${s.desc}</small></span><button class="del" onclick="deleteService(${i})">حذف</button></div>`).join('');
-}
-function renderAdminMenus(){
-document.getElementById('adminMenusList').innerHTML=siteData.menus.map((m,i)=>`<div class="item"><span><b>${m.name}</b></span><button class="del" onclick="deleteMenu(${i})">حذف</button></div>`).join('')||'<p>لا توجد قوائم إضافية</p>';
-}
+function applySite(){document.getElementById('siteName').textContent=siteData.siteName;document.getElementById('siteSub').textContent=siteData.siteSub;document.getElementById('siteFooter').textContent=siteData.footer;document.getElementById('editSiteName').value=siteData.siteName;document.getElementById('editSiteSub').value=siteData.siteSub;document.getElementById('editWa').value=siteData.wa;document.getElementById('editFooter').value=siteData.footer;document.getElementById('editColor').value=siteData.color;document.documentElement.style.setProperty('--main',siteData.color);renderServices();renderMenus();renderAdminServices();renderAdminMenus();document.getElementById('customCodeOutput').innerHTML=siteData.customCode||'';document.getElementById('customCodeInput').value=siteData.customCode||'';}
+function renderServices(){document.getElementById('servicesList').innerHTML=siteData.services.map(s=>`<div class="card"><h3>${s.title}</h3><p>${s.desc}</p><a class="btn" href="https://wa.me/${siteData.wa}?text=${encodeURIComponent('داير خدمة '+s.title)}">اطلب الآن ✅</a></div>`).join('');}
+function renderMenus(){let nav=document.getElementById('dynamicNav');let container=document.getElementById('dynamicSections');nav.innerHTML='';container.innerHTML='';siteData.menus.forEach((m,i)=>{let btn=document.createElement('button');btn.textContent=m.name;btn.onclick=()=>show('dyn'+i,btn);nav.appendChild(btn);let sec=document.createElement('section');sec.id='dyn'+i;sec.innerHTML=`<div class="card"><h3>${m.name}</h3><p>${m.content}</p><a class="btn" href="https://wa.me/${siteData.wa}">اطلب عبر واتساب ✅</a></div>`;container.appendChild(sec);});}
+function renderAdminServices(){document.getElementById('adminServicesList').innerHTML=siteData.services.map((s,i)=>`<div class="item"><span><b>${s.title}</b><br><small>${s.desc}</small></span><button class="del" onclick="deleteService(${i})">حذف</button></div>`).join('');}
+function renderAdminMenus(){document.getElementById('adminMenusList').innerHTML=siteData.menus.map((m,i)=>`<div class="item"><span><b>${m.name}</b></span><button class="del" onclick="deleteMenu(${i})">حذف</button></div>`).join('')||'<p>لا توجد قوائم إضافية</p>';}
 function saveSiteSettings(){siteData.siteName=document.getElementById('editSiteName').value;siteData.siteSub=document.getElementById('editSiteSub').value;siteData.wa=document.getElementById('editWa').value;siteData.footer=document.getElementById('editFooter').value;siteData.color=document.getElementById('editColor').value;saveSite();applySite();alert('تم حفظ بيانات الموقع ✅');}
 function addNewService(){let t=document.getElementById('newServiceTitle').value,d=document.getElementById('newServiceDesc').value;if(!t||!d)return alert('اكتب العنوان والوصف');siteData.services.push({title:t,desc:d});saveSite();applySite();document.getElementById('newServiceTitle').value='';document.getElementById('newServiceDesc').value='';alert('تمت إضافة الخدمة للزوار ✅');}
 function deleteService(i){if(confirm('تحذف الخدمة دي؟')){siteData.services.splice(i,1);saveSite();applySite();}}
@@ -216,16 +163,7 @@ function saveCustomCode(){siteData.customCode=document.getElementById('customCod
 function clearCustomCode(){siteData.customCode='';saveSite();applySite();alert('تم حذف الكود الإضافي');}
 function exportBackup(){prompt('انسخ النسخة الاحتياطية دي واحفظها:',JSON.stringify(siteData));}
 function resetSite(){if(confirm('ترجع الموقع للوضع الأصلي وتحذف كل تعديلاتك؟')){localStorage.removeItem('sundkom_site');location.reload();}}
-function show(id,btn){
-// حماية: الزبائن والاعدادات ولوحة المدير للمدير فقط
-if((id==='customers'||id==='settings'||id==='adminPanel') && !isAdmin){
-alert('القسم ده للمدير فقط 🔐'); return;
-}
-document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
-let el=document.getElementById(id);if(el)el.classList.add('active');
-document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
-if(btn)btn.classList.add('active');
-}
+function show(id,btn){if((id==='customers'||id==='settings'||id==='adminPanel') && !isAdmin){alert('القسم ده للمدير فقط 🔐');return;}document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));let el=document.getElementById(id);if(el)el.classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');}
 let customers=JSON.parse(localStorage.getItem('customers')||'[]');
 function render(){document.getElementById('customersList').innerHTML=customers.map((c,i)=>`<div class="item"><span>👤 ${c.name} - ${c.phone}<br><small>${c.service}</small></span><button class="del" onclick="delCustomer(${i})">حذف</button></div>`).join('')||'<p>لا يوجد زبائن بعد</p>';}
 function addCustomer(){let n=document.getElementById('cName').value,p=document.getElementById('cPhone').value,s=document.getElementById('cService').value;if(!n)return alert('اكتب الاسم');customers.push({name:n,phone:p,service:s});localStorage.setItem('customers',JSON.stringify(customers));document.getElementById('cName').value='';document.getElementById('cPhone').value='';document.getElementById('cService').value='';render();}
@@ -242,8 +180,8 @@ function addProject(){let v=document.getElementById('newProject').value;if(!v)re
 function delProject(i){projects.splice(i,1);localStorage.setItem('projects',JSON.stringify(projects));renderProjects();}
 renderProjects();
 let tapCount=0;let isAdmin=false;
-function unlockAdmin(){tapCount++;if(tapCount>=5){tapCount=0;let pin=prompt('اكتب الرقم السري للدخول لخاص بسندكم:');if(pin==='0905'){isAdmin=true;document.getElementById('adminNavBtn').style.display='inline-block';document.getElementById('visitorNavBtn').style.display='inline-block';document.getElementById('customerNavBtn').style.display='inline-block';document.getElementById('settingsNavBtn').style.display='inline-block';document.getElementById('adminNavBtn').click();alert('مرحب بيك يا مدير سندكم 🔐');}else{alert('الرقم السري غلط');}}}
-function viewAsVisitor(){isAdmin=false;document.getElementById('adminNavBtn').style.display='none';document.getElementById('visitorNavBtn').style.display='none';document.getElementById('adminPanel').classList.remove('active');document.getElementById('customerNavBtn').style.display='none';document.getElementById('settingsNavBtn').style.display='none';show('services',document.querySelector('nav button'));alert('انت هسي شايف الموقع زي الزائر بالضبط 👁️ - دوس على الشعار 5 مرات عشان ترجع مدير');}
+function unlockAdmin(){tapCount++;if(tapCount>=5){tapCount=0;let pin=prompt('اكتب الرقم السري للدخول لخاص بسندكم:');if(pin==='0905'){isAdmin=true;document.getElementById('adminNavBtn').style.display='inline-block';document.getElementById('visitorNavBtn').style.display='inline-block';document.getElementById('customerNavBtn').style.display='inline-block';document.getElementById('settingsNavBtn').style.display='inline-block';document.getElementById('adminNavBtn').click();alert('مرحب بيك يا مدير سندكم 🔐');}else{alert('الرقم السري غلط - 0905 فقط');}}}
+function viewAsVisitor(){isAdmin=false;document.getElementById('adminNavBtn').style.display='none';document.getElementById('visitorNavBtn').style.display='none';document.getElementById('adminPanel').classList.remove('active');document.getElementById('customerNavBtn').style.display='none';document.getElementById('settingsNavBtn').style.display='none';show('services',document.querySelector('nav button'));alert('انت هسي شايف الموقع زي الزائر بالضبط 👁️');}
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});}else{alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');}}
