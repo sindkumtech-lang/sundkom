@@ -22,6 +22,8 @@ nav{background:#fff;display:flex;gap:6px;padding:8px;overflow-x:auto;position:st
 nav button{border:0;background:#e2e8f0;padding:9px 14px;border-radius:20px;white-space:nowrap;cursor:pointer;font-weight:bold}
 nav button.active{background:var(--main);color:#fff}
 #adminNavBtn,#visitorNavBtn{display:none}
+/* تعديل مهم: اخفاء الزبائن والاعدادات عن الزبون */
+#customerNavBtn,#settingsNavBtn{display:none}
 main{padding:12px;max-width:800px;margin:auto}
 section{display:none}
 section.active{display:block}
@@ -51,12 +53,12 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
 <nav>
 <button class="active" onclick="show('services',this)">🏠 الخدمات</button>
 <span id="dynamicNav" style="display:flex;gap:6px"></span>
+<!-- هسي الزبائن والاعدادات مخفيين - بيظهروا للمدير فقط -->
 <button id="customerNavBtn" onclick="show('customers',this)">👥 الزبائن</button>
 <button id="settingsNavBtn" onclick="show('settings',this)">⚙️ الإعدادات</button>
 <button id="adminNavBtn" onclick="show('adminPanel',this)">🔐 خاص بسندكم</button>
 <button id="visitorNavBtn" onclick="viewAsVisitor()">👁️ كما يظهر للآخرين</button>
 </nav>
-
 <main>
 <section id="services" class="active">
 <div class="card" style="text-align:center"><h3>أهلاً بيك في سندكم 👋</h3><p>اختار الخدمة، ودوس اطلب الآن، وحنرد عليك في الواتساب طوالي.</p><a class="btn" href="https://wa.me/249905662093">💬 اطلب عبر واتساب</a></div>
@@ -78,9 +80,8 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
 <label>اسم المتجر</label><input value="سندكم لخدمات">
 <label>المكان</label><input value="الخرطوم - أم درمان">
 <p style="color:#64748b;font-size:13px">البيانات دي بتتحفظ في تلفونك بس.</p></div>
-</section>
-
-<section id="adminPanel">
+  </section>
+  <section id="adminPanel">
 <div class="card adminBox"><h3>🔐 خاص بسندكم - لوحة تحكم المدير الكاملة</h3><p>من هنا بتعدل أي شي في موقعك من غير ترجع للكود.</p></div>
 
 <div class="card"><h3>🎛️ 1 - تعديل بيانات الموقع الأساسية</h3>
@@ -159,7 +160,6 @@ hr{border:0;border-top:1px solid #e2e8f0;margin:14px 0}
 <footer id="siteFooter">سندكم لخدمات | sindkum.tech@gmail.com | 0905662093</footer>
 <div id="customCodeOutput"></div>
 <button id="installBtn" onclick="installApp()">📲 ثبّت تطبيق سندكم</button>
-
 <script>
 let siteData=JSON.parse(localStorage.getItem('sundkom_site')||'null')||{
 siteName:'سندكم لخدمات',siteSub:'حياة أسهل - خدماتك كلها في مكان واحد',wa:'249905662093',footer:'سندكم لخدمات | sindkum.tech@gmail.com | 0905662093',color:'#0f766e',
@@ -217,6 +217,10 @@ function clearCustomCode(){siteData.customCode='';saveSite();applySite();alert('
 function exportBackup(){prompt('انسخ النسخة الاحتياطية دي واحفظها:',JSON.stringify(siteData));}
 function resetSite(){if(confirm('ترجع الموقع للوضع الأصلي وتحذف كل تعديلاتك؟')){localStorage.removeItem('sundkom_site');location.reload();}}
 function show(id,btn){
+// حماية: الزبائن والاعدادات ولوحة المدير للمدير فقط
+if((id==='customers'||id==='settings'||id==='adminPanel') && !isAdmin){
+alert('القسم ده للمدير فقط 🔐'); return;
+}
 document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
 let el=document.getElementById(id);if(el)el.classList.add('active');
 document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
@@ -238,8 +242,8 @@ function addProject(){let v=document.getElementById('newProject').value;if(!v)re
 function delProject(i){projects.splice(i,1);localStorage.setItem('projects',JSON.stringify(projects));renderProjects();}
 renderProjects();
 let tapCount=0;let isAdmin=false;
-function unlockAdmin(){tapCount++;if(tapCount>=5){tapCount=0;let pin=prompt('اكتب الرقم السري للدخول لخاص بسندكم:');if(pin==='0905'){isAdmin=true;document.getElementById('adminNavBtn').style.display='inline-block';document.getElementById('visitorNavBtn').style.display='inline-block';document.getElementById('adminNavBtn').click();alert('مرحب بيك يا مدير سندكم 🔐');}else{alert('الرقم السري غلط');}}}
-function viewAsVisitor(){document.getElementById('adminNavBtn').style.display='none';document.getElementById('visitorNavBtn').style.display='none';document.getElementById('adminPanel').classList.remove('active');document.getElementById('customerNavBtn').style.display='none';document.getElementById('settingsNavBtn').style.display='none';show('services',document.querySelector('nav button'));alert('انت هسي شايف الموقع زي الزائر بالضبط 👁️ - دوس على الشعار 5 مرات عشان ترجع مدير');}
+function unlockAdmin(){tapCount++;if(tapCount>=5){tapCount=0;let pin=prompt('اكتب الرقم السري للدخول لخاص بسندكم:');if(pin==='0905'){isAdmin=true;document.getElementById('adminNavBtn').style.display='inline-block';document.getElementById('visitorNavBtn').style.display='inline-block';document.getElementById('customerNavBtn').style.display='inline-block';document.getElementById('settingsNavBtn').style.display='inline-block';document.getElementById('adminNavBtn').click();alert('مرحب بيك يا مدير سندكم 🔐');}else{alert('الرقم السري غلط');}}}
+function viewAsVisitor(){isAdmin=false;document.getElementById('adminNavBtn').style.display='none';document.getElementById('visitorNavBtn').style.display='none';document.getElementById('adminPanel').classList.remove('active');document.getElementById('customerNavBtn').style.display='none';document.getElementById('settingsNavBtn').style.display='none';show('services',document.querySelector('nav button'));alert('انت هسي شايف الموقع زي الزائر بالضبط 👁️ - دوس على الشعار 5 مرات عشان ترجع مدير');}
 let deferredPrompt;
 window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').style.display='block';});
 function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').style.display='none';});}else{alert('من قائمة المتصفح اختار: إضافة للشاشة الرئيسية / Add to Home Screen');}}
