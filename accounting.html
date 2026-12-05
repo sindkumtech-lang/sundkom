@@ -6,117 +6,138 @@
 <title>المحاسبة الكاملة - سندكم</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
-header{background:#0f172a;color:#fff;padding:14px;text-align:center}
+header{background:#0f172a;color:#fff;padding:16px;text-align:center}
 header a{color:#fff;text-decoration:none;font-weight:bold}
-nav{display:flex;gap:6px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:9}
-nav button{white-space:nowrap;border:0;background:#e2e8f0;padding:10px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-nav button.active{background:#0f766e;color:#fff}
-main{padding:12px;max-width:900px;margin:auto}
+main{padding:12px;max-width:800px;margin:auto}
 .card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
-.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:8px;cursor:pointer}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px}
-.btn{border:0;padding:7px 10px;border-radius:8px;cursor:pointer;font-weight:bold;white-space:nowrap}
-.edit<nav>
-<button class="active" onclick="show('dash',this)">📊 داشبورد</button>
-<button onclick="show('acc',this)">📒 الحسابات</button>
-<button onclick="show('journal',this)">📝 القيود</button>
-<button onclick="show('ledger',this)">📖 الأستاذ</button>
-<button onclick="show('trial',this)">⚖️ الميزان</button>
-<button onclick="show('reports',this)">📈 التقارير</button>
-<button onclick="show('cash',this)">💵 خزينة</button>
-<button onclick="show('debt',this)">👥 ديون ورواتب</button>
-<button onclick="show('invoice',this)">🧾 فواتير</button>
-<button onclick="show('stock',this)">📦 مخزون</button>
-<button onclick="show('customers',this)">👥 كشف عميل</button>
-<button onclick="show('close',this)">🔒 إقفال</button>
-<button onclick="show('backup',this)">💾 نسخ</button>
-<button onclick="show('supplier',this)">🏭 موردين</button>
-<button onclick="show('tax',this)">🧾 ضرائب</button>
-<button onclick="show('alerts',this)">🚨 تنبيهات</button>
-<button onclick="show('profit',this)">📊 ربح الخدمات</button>
-</nav>
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
+.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
+.del{background:#ef4444;color:#fff;border:0;padding:7px 12px;border-radius:8px;cursor:pointer}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px}
+.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.box{padding:14px;border-radius:12px;text-align:center}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0">📒 المحاسبة الكاملة - سندكم</h1><p style="margin:6px 0 0"><a href="Admin.html">⬅️ الرجوع للمدير</a> | <a href="index.html">🏠 الرئيسية</a></p></header>
 <main>
-<section id="dash"><div class="card"><h3 style="margin:0">📊 داشبورد</h3><div class="kpi" style="margin-top:10px"><div style="background:#dcfce7">💰 الدخل<br><b id="kInc" style="font-size:22px">0</b></div><div style="background:#fee2e2">🛠️ المصاريف<br><b id="kExp" style="font-size:22px">0</b></div><div style="background:#dbeafe">✅ الربح<br><b id="kProfit" style="font-size:22px">0</b></div><div style="background:#fef3c7">📒 الديون<br><b id="kDebt" style="font-size:22px">0</b></div><div style="background:#e0e7ff">💵 الكاش<br><b id="kCash" style="font-size:22px">0</b></div><div style="background:#ccfbf1">🏦 بنكك<br><b id="kBank" style="font-size:22px">0</b></div></div><button class="add" onclick="refreshAll()">🔄 تحديث</button><button class="add" style="background:#25D366" onclick="let t='تقرير سندكم 📊\nالدخل: '+document.getElementById('kInc').innerText+'\nالمصاريف: '+document.getElementById('kExp').innerText+'\nالربح: '+document.getElementById('kProfit').innerText;window.open('https://wa.me/249905662093?text='+encodeURIComponent(t),'_blank')">📤 واتساب</button></div></section>
-<section id="acc" style="display:none"><div class="card"><h3 style="margin:0">📒 دليل الحسابات</h3><input id="accName" placeholder="اسم الحساب"><select id="accType"><option value="دخل">💰 دخل</option><option value="مصروف">🛠️ مصروف</option><option value="أصل">🏦 أصل</option><option value="خصم">📒 خصم</option><option value="رأس مال">👑 رأس مال</option></select><input id="accOpen" type="number" placeholder="رصيد افتتاحي"><button class="add" onclick="addAcc()">➕ إضافة حساب</button><div id="accList"></div></div></section>
-<section id="journal" style="display:none"><div class="card"><h3 style="margin:0">📝 القيود اليومية</h3><select id="jAcc"></select><select id="jType"><option value="مدين">⬆️ مدين - دخل</option><option value="دائن">⬇️ دائن - صرف</option></select><input id="jAmt" type="number" placeholder="المبلغ"><input id="jDesc" placeholder="البيان"><select id="jPay"><option>💵 كاش</option><option>🏦 بنكك</option><option>📒 آجل</option></select><button class="add" onclick="addJournal()">➕ إضافة قيد</button><input id="jSearch" placeholder="🔍 بحث" oninput="renderJournal()"><div id="jList"></div></div></section>
-<section id="ledger" style="display:none"><div class="card"><h3 style="margin:0">📖 الأستاذ</h3><select id="ledFilter" onchange="renderLedger()"></select><div id="ledList"></div></div></section>
-<section id="trial" style="display:none"><div class="card"><h3 style="margin:0">⚖️ ميزان المراجعة</h3><button class="add" onclick="renderTrial()">🔄 عرض</button><div id="trialList"></div></div></section>
-<section id="reports" style="display:none"><div class="card"><h3 style="margin:0">📈 التقارير</h3><button class="add" onclick="renderReports('income')">📊 قائمة الدخل</button><button class="add" style="background:#0f172a" onclick="renderReports('balance')">🏦 الميزانية</button><button class="add" style="background:#f59e0b" onclick="renderReports('cashflow')">💵 التدفق النقدي</button><div id="repList"></div></div></section>
-  <section id="cash" style="display:none"><div class="card"><h3 style="margin:0">💵 خزينة وبنك</h3><input id="cashFrom" placeholder="من - كاش / بنكك"><input id="cashTo" placeholder="إلى"><input id="cashAmt" type="number" placeholder="المبلغ"><button class="add" onclick="addTransfer()">🔄 تحويل</button><div id="cashList"></div></div></section>
-<section id="debt" style="display:none"><div class="card"><h3 style="margin:0">👥 الديون</h3><input id="dName" placeholder="اسم الزبون"><input id="dAmt" type="number" placeholder="المبلغ"><select id="dType"><option value="له">📒 لينا</option><option value="علينا">📒 علينا</option></select><button class="add" style="background:#f59e0b" onclick="addDebt()">➕ إضافة دين</button><div id="debtList"></div></div><div class="card"><h3 style="margin:0">👷 الرواتب</h3><input id="sName" placeholder="اسم الصنايعي"><input id="sAmt" type="number" placeholder="الراتب"><input id="sWork" placeholder="الشغل"><button class="add" onclick="addSalary()">➕ إضافة راتب</button><div id="salList"></div></div></section>
-<section id="invoice" style="display:none"><div class="card"><h3 style="margin:0">🧾 الفواتير</h3><input id="invCust" placeholder="اسم الزبون"><input id="invService" placeholder="الخدمة"><input id="invAmt" type="number" placeholder="المبلغ"><input id="invDisc" type="number" placeholder="الخصم"><input id="invPaid" type="number" placeholder="المدفوع"><button class="add" onclick="addInv()">➕ إصدار فاتورة</button><div id="invList"></div></div></section>
-<section id="stock" style="display:none"><div class="card"><h3 style="margin:0">📦 المخزون</h3><input id="stName" placeholder="اسم المادة"><input id="stQty" type="number" placeholder="الكمية"><input id="stPrice" type="number" placeholder="سعر الوحدة"><input id="stMin" type="number" placeholder="الحد الأدنى"><button class="add" onclick="addStock()">➕ إضافة</button><input id="stSearch" placeholder="🔍 بحث" oninput="renderStock()"><div id="stockList"></div></div></section>
-<section id="customers" style="display:none"><div class="card"><h3 style="margin:0">👥 كشف عميل</h3><input id="cuSearch" placeholder="اكتب اسم الزبون" oninput="renderCustomers()"><div id="custLedger"></div></div></section>
-<section id="close" style="display:none"><div class="card"><h3 style="margin:0">🔒 الإقفال الشهري</h3><input id="closeMonth" placeholder="الشهر - ديسمبر 2026"><button class="add" onclick="doClose()">🔒 إقفال الشهر</button><button class="add" style="background:#0f172a" onclick="renderClose()">📋 عرض الإقفالات</button><div id="closeList"></div></div></section>
-<section id="backup" style="display:none"><div class="card"><h3 style="margin:0">💾 نسخ احتياطي</h3><button class="add" onclick="exportData()">📤 تحميل نسخة</button><textarea id="backupText" rows="4" placeholder="الصق النسخة هنا"></textarea><button class="add" style="background:#f59e0b" onclick="importData()">📥 استرجاع</button><button class="add" style="background:#ef4444" onclick="if(confirm('تمسح كل المحاسبة؟')){['ac_accounts','ac_journal','ac_debt','ac_salary','ac_cash','ac_inv','ac_stock','ac_sup','ac_tax','ac_close'].forEach(k=>localStorage.removeItem(k));alert('تم');location.reload()}">🗑️ مسح الكل</button></div></section>
-<section id="supplier" style="display:none"><div class="card"><h3 style="margin:0">🏭 الموردين</h3><input id="supName" placeholder="اسم المورد"><input id="supPhone" placeholder="تلفون"><input id="supItem" placeholder="بيورد شنو؟"><input id="supAmt" type="number" placeholder="علينا كم؟"><button class="add" onclick="addSup()">➕ إضافة مورد</button><input id="supSearch" placeholder="🔍 بحث" oninput="renderSup()"><div id="supList"></div></div></section>
-<section id="tax" style="display:none"><div class="card"><h3 style="margin:0">🧾 ضرائب وزكاة</h3><label>نسبة الضريبة %</label><input id="taxRate" type="number" value="5"><label>نسبة الزكاة %</label><input id="zakatRate" type="number" value="2.5"><button class="add" onclick="calcTax()">🧮 احسب</button><div id="taxResult" style="background:#fef3c7;padding:12px;border-radius:10px;margin-top:10px"></div><hr><input id="taxDesc" placeholder="البيان"><input id="taxAmt" type="number" placeholder="المبلغ المدفوع"><button class="add" style="background:#f59e0b" onclick="addTaxPaid()">➕ تسجيل دفع</button><div id="taxList"></div></div></section>
-<section id="alerts" style="display:none"><div class="card"><h3 style="margin:0">🚨 تنبيهات</h3><button class="add" style="background:#ef4444" onclick="renderAlerts()">🔄 فحص الآن</button><div id="alertList"></div></div></section>
-<section id="profit" style="display:none"><div class="card"><h3 style="margin:0">📊 ربح كل خدمة</h3><button class="add" onclick="renderProfitByService()">📊 عرض</button><div id="profitList"></div></div><div class="card"><h3 style="margin:0">👷 راتب مفصل</h3><input id="salDetailName" placeholder="اسم الصنايعي"><input id="salDays" type="number" placeholder="عدد الأيام"><input id="salDayPrice" type="number" placeholder="سعر اليوم"><input id="salBonus" type="number" placeholder="حافز"><input id="salDeduct" type="number" placeholder="خصم / سلفة"><button class="add" onclick="calcSalaryDetail()">🧮 احسب الراتب</button><div id="salDetailResult" style="background:#dcfce7;padding:12px;border-radius:10px;margin-top:10px"></div></div></section>
-</main>
+<div class="card">
+<h3 style="margin:0">📊 ملخص المحاسبة - بيتحسب تلقائياً</h3>
+<div class="sum" style="margin-top:10px">
+<div class="box" style="background:#dcfce7"><small>💰 إجمالي الدخل</small><div id="sumIn" style="font-size:22px;font-weight:bold">0</div></div>
+<div class="box" style="background:#fee2e2"><small>🛠️ إجمالي المصاريف</small><div id="sumOut" style="font-size:22px;font-weight:bold">0</div></div>
+<div class="box" style="background:#dbeafe"><small>🏦 بنكك</small><div id="sumBank" style="font-size:20px;font-weight:bold">0</div></div>
+<div class="box" style="background:#fef3c7"><small>💵 كاش</small><div id="sumCash" style="font-size:20px;font-weight:bold">0</div></div>
 </div>
+<div id="sumProfit" style="background:#0f172a;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-top:10px;font-size:18px;font-weight:bold">الربح: 0</div>
+<div id="sumDebt" style="background:#fef3c7;padding:12px;border-radius:10px;text-align:center;margin-top:10px;font-weight:bold">إجمالي الديون: 0</div>
+</div>
+<div class="card">
+<h3 style="margin:0">➕ إضافة عملية جديدة</h3>
+<label style="font-weight:bold;font-size:14px;display:block;margin-top:10px">نوع العملية</label>
+<select id="accType">
+<option value="دخل">💰 دخل</option>
+<option value="مصروف">🛠️ مصروف</option>
+<option value="بنكك">🏦 بنكك - دخل</option>
+<option value="كاش">💵 كاش - دخل</option>
+<option value="راتب">👷 راتب صنايعي - مصروف</option>
+</select>
+<input id="accAmt" type="number" placeholder="المبلغ - مثال: 50000">
+<input id="accDesc" placeholder="البيان - مثال: توصيل طلب - محمد">
+<button class="add" onclick="addAcc()">➕ إضافة العملية</button>
+</div>
+
+<div class="card">
+<h3 style="margin:0">📒 الديون - تسجيل دين جديد</h3>
+<input id="debtName" placeholder="اسم الزبون المدين">
+<input id="debtAmt" type="number" placeholder="مبلغ الدين">
+<button class="add" style="background:#f59e0b" onclick="addDebt()">➕ تسجيل دين</button>
+<div id="debtList"></div>
+</div>
+
+<div class="card">
+<h3 style="margin:0">🔍 بحث + كل العمليات</h3>
+<input id="accSearch" placeholder="🔍 ابحث بالبيان..." oninput="renderAll()">
+<div id="accList"></div>
+<button class="add" style="background:#0f172a" onclick="exportAcc()">📤 تصدير نسخة احتياطية</button>
+<button class="add" style="background:#ef4444" onclick="if(confirm('تمسح كل المحاسبة؟')){localStorage.removeItem('sundkom_acc');localStorage.removeItem('sundkom_debt');renderAll();}">🗑️ مسح كل المحاسبة</button>
+</div>
+  </main>
   <script>
-localStorage.removeItem('sundkom_admin_pass');
-function checkAccPass(){let e=document.getElementById('accPass').value;if(e==='0905'){document.getElementById('lockScreen').style.display='none';document.getElementById('accContent').style.display='block';refreshAll();alert('أهلا بيك يا مدير ✅');}else alert('كلمة السر غلط - 0905 فقط');}
-function get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}}
-function set(k,v){localStorage.setItem(k,JSON.stringify(v))}
-function show(id,btn){document.querySelectorAll('#accContent section').forEach(s=>s.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');if(id=='dash')refreshAll();if(id=='acc')renderAcc();if(id=='journal')renderJournal();if(id=='ledger')renderLedger();if(id=='trial')renderTrial();if(id=='cash')renderCash();if(id=='debt'){renderDebt();renderSalary()}if(id=='invoice')renderInv();if(id=='stock')renderStock();if(id=='close')renderClose();if(id=='supplier')renderSup();if(id=='tax')renderTax();if(id=='alerts')renderAlerts();if(id=='profit')renderProfitByService()}
-function addAcc(){let n=document.getElementById('accName').value;let t=document.getElementById('accType').value;let o=Number(document.getElementById('accOpen').value||0);if(!n)return alert('اكتب اسم الحساب');let a=get('ac_accounts',[]);a.push({id:Date.now(),n:n,t:t,open:o});set('ac_accounts',a);document.getElementById('accName').value='';document.getElementById('accOpen').value='';renderAcc()}
-function renderAcc(){let a=get('ac_accounts',[]);let h='';a.forEach(x=>{h+='<div class=row><span><b>'+x.n+'</b> - '+x.t+' - '+x.open.toLocaleString()+'</span><span><button class=btn edit onclick=editAcc('+x.id+')>✏️</button> <button class=btn del onclick=delAcc('+x.id+')>🗑️</button></span></div>'});document.getElementById('accList').innerHTML=h||'لا توجد حسابات';let opt='';a.forEach(x=>{opt+='<option value="'+x.n+'">'+x.n+' - '+x.t+'</option>'});document.getElementById('jAcc').innerHTML=opt||'<option>أضف حساب أولا</option>';document.getElementById('ledFilter').innerHTML='<option value="">كل الحسابات</option>'+opt}
-function editAcc(id){let a=get('ac_accounts',[]);let x=a.find(v=>v.id==id);let n=prompt('عدل الاسم',x.n);if(n==null)return;let o=prompt('عدل الرصيد',x.open);x.n=n;x.open=Number(o||0);set('ac_accounts',a);renderAcc()}
-function delAcc(id){if(!confirm('تمسح؟'))return;set('ac_accounts',get('ac_accounts',[]).filter(v=>v.id!=id));renderAcc()}
-function addJournal(){let acc=document.getElementById('jAcc').value;let ty=document.getElementById('jType').value;let amt=Number(document.getElementById('jAmt').value||0);let d=document.getElementById('jDesc').value;let pay=document.getElementById('jPay').value;if(!acc||!amt)return alert('اختر الحساب والمبلغ');let j=get('ac_journal',[]);j.unshift({id:Date.now(),acc:acc,ty:ty,amt:amt,d:d,pay:pay,date:new Date().toLocaleDateString('ar-SD')});set('ac_journal',j);document.getElementById('jAmt').value='';document.getElementById('jDesc').value='';renderJournal();refreshAll()}
-function renderJournal(){let j=get('ac_journal',[]);let q=(document.getElementById('jSearch').value||'').toLowerCase();let h='<table><tr><th>التاريخ</th><th>الحساب</th><th>النوع</th><th>المبلغ</th><th>البيان</th><th>تحكم</th></tr>';j.forEach(x=>{if(q&&!(x.d.toLowerCase().includes(q)||x.acc.toLowerCase().includes(q)))return;h+='<tr><td>'+x.date+'</td><td>'+x.acc+'</td><td>'+x.ty+'</td><td>'+x.amt.toLocaleString()+'</td><td>'+x.d+'</td><td><button class=btn edit onclick=editJ('+x.id+')>✏️</button> <button class=btn del onclick=delJ('+x.id+')>🗑️</button></td></tr>'});h+='</table>';document.getElementById('jList').innerHTML=h}
-function editJ(id){let j=get('ac_journal',[]);let x=j.find(v=>v.id==id);let amt=prompt('عدل المبلغ',x.amt);if(amt==null)return;let d=prompt('عدل البيان',x.d);x.amt=Number(amt||0);x.d=d;set('ac_journal',j);renderJournal();refreshAll()}
-function delJ(id){if(!confirm('تمسح القيد؟'))return;set('ac_journal',get('ac_journal',[]).filter(v=>v.id!=id));renderJournal();refreshAll()}
-function calcBalances(){let accs=get('ac_accounts',[]);let j=get('ac_journal',[]);let bal={};accs.forEach(a=>{bal[a.n]={type:a.t,open:a.open,dr:0,cr:0}});j.forEach(x=>{if(!bal[x.acc])bal[x.acc]={type:'دخل',open:0,dr:0,cr:0};if(x.ty=='مدين')bal[x.acc].dr+=x.amt;else bal[x.acc].cr+=x.amt});return bal}
-function renderLedger(){let bal=calcBalances();let f=document.getElementById('ledFilter').value;let h='';Object.keys(bal).forEach(k=>{if(f&&k!=f)return;let b=bal[k];let net=b.open+b.dr-b.cr;h+='<div class=card><b>'+k+'</b> - '+b.type+'<br>افتتاحي: '+b.open.toLocaleString()+' | مدين: '+b.dr.toLocaleString()+' | دائن: '+b.cr.toLocaleString()+' | <b>الرصيد: '+net.toLocaleString()+'</b></div>'});document.getElementById('ledList').innerHTML=h||'لا توجد حسابات'}
-function renderTrial(){let bal=calcBalances();let h='<table><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr>';let td=0,tc=0;Object.keys(bal).forEach(k=>{let b=bal[k];let dr=b.open+b.dr,cr=b.cr;td+=dr;tc+=cr;h+='<tr><td>'+k+'</td><td>'+dr.toLocaleString()+'</td><td>'+cr.toLocaleString()+'</td><td>'+(dr-cr).toLocaleString()+'</td></tr>'});h+='<tr><th>الإجمالي</th><th>'+td.toLocaleString()+'</th><th>'+tc.toLocaleString()+'</th><th>'+(td-tc).toLocaleString()+'</th></tr></table>';document.getElementById('trialList').innerHTML=h}
-function renderReports(type){let bal=calcBalances();let inc=0,exp=0,assets=0,liab=0;Object.keys(bal).forEach(k=>{let net=bal[k].open+bal[k].dr-bal[k].cr;if(bal[k].type=='دخل')inc+=net;if(bal[k].type=='مصروف')exp+=net;if(bal[k].type=='أصل')assets+=net;if(bal[k].type=='خصم')liab+=net});let h='';if(type=='income')h='<div class=card>الدخل: <b>'+inc.toLocaleString()+'</b><br>المصاريف: <b>'+exp.toLocaleString()+'</b><br><b>الربح: '+(inc-exp).toLocaleString()+'</b></div>';if(type=='balance')h='<div class=card>الأصول: <b>'+assets.toLocaleString()+'</b><br>الخصوم: <b>'+liab.toLocaleString()+'</b></div>';if(type=='cashflow')h='<div class=card>صافي التدفق: <b>'+(inc-exp).toLocaleString()+'</b></div>';document.getElementById('repList').innerHTML=h}
-function refreshAll(){renderAcc();let bal=calcBalances();let inc=0,exp=0;Object.keys(bal).forEach(k=>{let net=bal[k].open+bal[k].dr-bal[k].cr;if(bal[k].type=='دخل')inc+=net;if(bal[k].type=='مصروف')exp+=net});let debts=get('ac_debt',[]);let dTot=0;debts.forEach(x=>{if(x.st!='مدفوع')dTot+=x.amt});document.getElementById('kInc').innerText=inc.toLocaleString();document.getElementById('kExp').innerText=exp.toLocaleString();document.getElementById('kProfit').innerText=(inc-exp).toLocaleString();document.getElementById('kDebt').innerText=dTot.toLocaleString();document.getElementById('kCash').innerText='-';document.getElementById('kBank').innerText='-'}
-function addTransfer(){let f=document.getElementById('cashFrom').value;let t=document.getElementById('cashTo').value;let amt=Number(document.getElementById('cashAmt').value||0);if(!f||!t||!amt)return alert('اكتب من / إلى / المبلغ');let c=get('ac_cash',[]);c.unshift({id:Date.now(),from:f,to:t,amt:amt});set('ac_cash',c);renderCash()}
-function renderCash(){let c=get('ac_cash',[]);let h='';c.forEach(x=>{h+='<div class=row><span>'+x.from+' ➡️ '+x.to+' - <b>'+x.amt.toLocaleString()+'</b></span><button class=btn del onclick=delCash('+x.id+')>🗑️</button></div>'});document.getElementById('cashList').innerHTML=h||'لا توجد تحويلات'}
-function delCash(id){if(!confirm('تمسح؟'))return;set('ac_cash',get('ac_cash',[]).filter(v=>v.id!=id));renderCash()}
-                      function addDebt(){let n=document.getElementById('dName').value;let amt=Number(document.getElementById('dAmt').value||0);let ty=document.getElementById('dType').value;if(!n||!amt)return alert('اكتب الاسم والمبلغ');let d=get('ac_debt',[]);d.unshift({id:Date.now(),n:n,amt:amt,ty:ty,st:'معلق'});set('ac_debt',d);document.getElementById('dName').value='';document.getElementById('dAmt').value='';renderDebt()}
-function renderDebt(){let d=get('ac_debt',[]);let h='';d.forEach(x=>{h+='<div class=row><span><b>'+x.n+'</b> - '+x.ty+' - '+x.amt.toLocaleString()+' - '+x.st+'</span><span><button class=btn edit onclick=editDebt('+x.id+')>✏️</button> <button class=btn pay onclick=payDebt('+x.id+')>✅</button> <button class=btn del onclick=delDebt('+x.id+')>🗑️</button></span></div>'});document.getElementById('debtList').innerHTML=h||'لا توجد ديون'}
-function editDebt(id){let d=get('ac_debt',[]);let x=d.find(v=>v.id==id);let amt=prompt('عدل المبلغ',x.amt);if(amt==null)return;x.amt=Number(amt||0);set('ac_debt',d);renderDebt()}
-function payDebt(id){let d=get('ac_debt',[]);let x=d.find(v=>v.id==id);x.st='مدفوع';set('ac_debt',d);renderDebt();refreshAll()}
-function delDebt(id){if(!confirm('تمسح؟'))return;set('ac_debt',get('ac_debt',[]).filter(v=>v.id!=id));renderDebt()}
-function addSalary(){let n=document.getElementById('sName').value;let amt=Number(document.getElementById('sAmt').value||0);let w=document.getElementById('sWork').value;if(!n||!amt)return alert('اكتب الاسم والراتب');let s=get('ac_salary',[]);s.unshift({id:Date.now(),n:n,amt:amt,w:w,st:'معلق'});set('ac_salary',s);document.getElementById('sName').value='';document.getElementById('sAmt').value='';document.getElementById('sWork').value='';renderSalary()}
-function renderSalary(){let s=get('ac_salary',[]);let h='';s.forEach(x=>{h+='<div class=row><span><b>'+x.n+'</b> - '+x.w+' - '+x.amt.toLocaleString()+' - '+x.st+'</span><span><button class=btn edit onclick=editSal('+x.id+')>✏️</button> <button class=btn pay onclick=paySal('+x.id+')>✅</button> <button class=btn del onclick=delSal('+x.id+')>🗑️</button></span></div>'});document.getElementById('salList').innerHTML=h||'لا توجد رواتب'}
-function editSal(id){let s=get('ac_salary',[]);let x=s.find(v=>v.id==id);let amt=prompt('عدل الراتب',x.amt);if(amt==null)return;x.amt=Number(amt||0);set('ac_salary',s);renderSalary()}
-function paySal(id){let s=get('ac_salary',[]);let x=s.find(v=>v.id==id);x.st='مدفوع';set('ac_salary',s);renderSalary()}
-function delSal(id){if(!confirm('تمسح؟'))return;set('ac_salary',get('ac_salary',[]).filter(v=>v.id!=id));renderSalary()}
-function addInv(){let c=document.getElementById('invCust').value;let s=document.getElementById('invService').value;let amt=Number(document.getElementById('invAmt').value||0);let disc=Number(document.getElementById('invDisc').value||0);let paid=Number(document.getElementById('invPaid').value||0);if(!c||!amt)return alert('اكتب الزبون والمبلغ');let inv=get('ac_inv',[]);let total=amt-disc;inv.unshift({id:Date.now(),c:c,s:s,amt:amt,disc:disc,total:total,paid:paid,remain:total-paid,date:new Date().toLocaleDateString('ar-SD')});set('ac_inv',inv);let j=get('ac_journal',[]);j.unshift({id:Date.now()+1,acc:'إيراد '+s,ty:'مدين',amt:total,d:'فاتورة '+c,pay:'📒 آجل',date:new Date().toLocaleDateString('ar-SD')});set('ac_journal',j);['invCust','invService','invAmt','invDisc','invPaid'].forEach(id=>document.getElementById(id).value='');renderInv()}
-function renderInv(){let inv=get('ac_inv',[]);let h='';inv.forEach(x=>{h+='<div class=row><span><b>🧾 #'+x.id+'</b> - '+x.c+'<br>'+x.s+' - الإجمالي: '+x.total.toLocaleString()+' | مدفوع: '+x.paid.toLocaleString()+' | <b>متبقي: '+x.remain.toLocaleString()+'</b></span><span><button class=btn edit onclick=editInv('+x.id+')>✏️</button> <button class=btn pay onclick=payInv('+x.id+')>✅</button> <button class=btn onclick=printInv('+x.id+')>🖨️</button> <button class=btn del onclick=delInv('+x.id+')>🗑️</button></span></div>'});document.getElementById('invList').innerHTML=h||'لا توجد فواتير'}
-function editInv(id){let inv=get('ac_inv',[]);let x=inv.find(v=>v.id==id);let paid=prompt('عدل المدفوع',x.paid);if(paid==null)return;x.paid=Number(paid||0);x.remain=x.total-x.paid;set('ac_inv',inv);renderInv()}
-function payInv(id){let inv=get('ac_inv',[]);let x=inv.find(v=>v.id==id);x.paid=x.total;x.remain=0;set('ac_inv',inv);renderInv()}
-function delInv(id){if(!confirm('تمسح الفاتورة؟'))return;set('ac_inv',get('ac_inv',[]).filter(v=>v.id!=id));renderInv()}
-function printInv(id){let inv=get('ac_inv',[]);let x=inv.find(v=>v.id==id);let w=window.open('','','width=400,height=500');w.document.write('<div style=direction:rtl;font-family:system-ui;text-align:center><h2>🧾 سندكم</h2><p>فاتورة #'+x.id+' - '+x.date+'</p><hr><p>الزبون: <b>'+x.c+'</b><br>الخدمة: '+x.s+'<br>المبلغ: '+x.amt.toLocaleString()+'<br>الخصم: '+x.disc.toLocaleString()+'<br><b>الإجمالي: '+x.total.toLocaleString()+'</b><br>المدفوع: '+x.paid.toLocaleString()+'<br><b>المتبقي: '+x.remain.toLocaleString()+'</b></p><hr><p>0905662093</p></div>');w.print()}
-function addStock(){let n=document.getElementById('stName').value;let q=Number(document.getElementById('stQty').value||0);let p=Number(document.getElementById('stPrice').value||0);let m=Number(document.getElementById('stMin').value||0);if(!n||!q)return alert('اكتب المادة والكمية');let s=get('ac_stock',[]);s.unshift({id:Date.now(),n:n,q:q,p:p,m:m});set('ac_stock',s);['stName','stQty','stPrice','stMin'].forEach(id=>document.getElementById(id).value='');renderStock()}
-function renderStock(){let s=get('ac_stock',[]);let q=(document.getElementById('stSearch').value||'').toLowerCase();let h='';s.forEach(x=>{if(q&&!x.n.toLowerCase().includes(q))return;let warn=x.q<=x.m?'⚠️ <b style=color:red>ناقص</b>':'';h+='<div class=row><span><b>'+x.n+'</b><br>الكمية: '+x.q+' | السعر: '+x.p.toLocaleString()+' | القيمة: '+(x.q*x.p).toLocaleString()+' '+warn+'</span><span><button class=btn edit onclick=editStock('+x.id+')>✏️</button> <button class=btn pay onclick=useStock('+x.id+')>➖ صرف</button> <button class=btn del onclick=delStock('+x.id+')>🗑️</button></span></div>'});document.getElementById('stockList').innerHTML=h||'المخزون فاضي'}
-function editStock(id){let s=get('ac_stock',[]);let x=s.find(v=>v.id==id);let q=prompt('عدل الكمية',x.q);if(q==null)return;x.q=Number(q||0);set('ac_stock',s);renderStock()}
-function useStock(id){let s=get('ac_stock',[]);let x=s.find(v=>v.id==id);let u=Number(prompt('كم صرفت؟','1')||0);x.q=Math.max(0,x.q-u);set('ac_stock',s);renderStock()}
-function delStock(id){if(!confirm('تمسح؟'))return;set('ac_stock',get('ac_stock',[]).filter(v=>v.id!=id));renderStock()}
-function renderCustomers(){let name=(document.getElementById('cuSearch').value||'').toLowerCase();if(!name){document.getElementById('custLedger').innerHTML='اكتب اسم الزبون';return}let inv=get('ac_inv',[]).filter(v=>v.c.toLowerCase().includes(name));let debt=get('ac_debt',[]).filter(v=>v.n.toLowerCase().includes(name));let h='<h3>👤 كشف: '+document.getElementById('cuSearch').value+'</h3>';let tot=0,paid=0;inv.forEach(x=>{tot+=x.total;paid+=x.paid;h+='<div class=row><span>🧾 '+x.s+' - '+x.total.toLocaleString()+' | مدفوع '+x.paid.toLocaleString()+'</span></div>'});debt.forEach(x=>{h+='<div class=row><span>📒 دين: '+x.amt.toLocaleString()+' - '+x.st+'</span></div>'});h+='<div class=card><b>الإجمالي: '+tot.toLocaleString()+' | المدفوع: '+paid.toLocaleString()+' | المتبقي: '+(tot-paid).toLocaleString()+'</b></div>';document.getElementById('custLedger').innerHTML=h}
-function doClose(){let m=document.getElementById('closeMonth').value||'شهر';let bal=calcBalances();let inc=0,exp=0;Object.keys(bal).forEach(k=>{let net=bal[k].open+bal[k].dr-bal[k].cr;if(bal[k].type=='دخل')inc+=net;if(bal[k].type=='مصروف')exp+=net});let c=get('ac_close',[]);c.unshift({id:Date.now(),month:m,inc:inc,exp:exp,profit:inc-exp,date:new Date().toLocaleDateString('ar-SD')});set('ac_close',c);renderClose();alert('تم إقفال '+m+' ✅ الربح: '+(inc-exp).toLocaleString())}
-function renderClose(){let c=get('ac_close',[]);let h='';c.forEach(x=>{h+='<div class=row><span><b>'+x.month+'</b> - '+x.date+'<br>الدخل: '+x.inc.toLocaleString()+' | المصاريف: '+x.exp.toLocaleString()+' | <b>الربح: '+x.profit.toLocaleString()+'</b></span><span><button class=btn del onclick=delClose('+x.id+')>🗑️</button></span></div>'});document.getElementById('closeList').innerHTML=h||'لا توجد إقفالات'}
-function delClose(id){if(!confirm('تمسح؟'))return;set('ac_close',get('ac_close',[]).filter(v=>v.id!=id));renderClose()}
-function exportData(){let data={};['ac_accounts','ac_journal','ac_debt','ac_salary','ac_cash','ac_inv','ac_stock','ac_close','ac_sup','ac_tax'].forEach(k=>{data[k]=localStorage.getItem(k)});let blob=new Blob([JSON.stringify(data)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='sundkom-backup.json';a.click()}
-function importData(){try{let data=JSON.parse(document.getElementById('backupText').value);Object.keys(data).forEach(k=>{if(data[k])localStorage.setItem(k,data[k])});alert('تم الاسترجاع ✅');location.reload()}catch(e){alert('النسخة ما صحيحة')}}
-  function addSup(){let n=document.getElementById('supName').value;let ph=document.getElementById('supPhone').value;let it=document.getElementById('supItem').value;let amt=Number(document.getElementById('supAmt').value||0);if(!n)return alert('اكتب اسم المورد');let s=get('ac_sup',[]);s.unshift({id:Date.now(),n:n,ph:ph,it:it,amt:amt,st:amt>0?'علينا':'خالص'});set('ac_sup',s);['supName','supPhone','supItem','supAmt'].forEach(id=>document.getElementById(id).value='');renderSup()}
-function renderSup(){let s=get('ac_sup',[]);let q=(document.getElementById('supSearch').value||'').toLowerCase();let h='';s.forEach(x=>{if(q&&!x.n.toLowerCase().includes(q))return;h+='<div class=row><span><b>🏭 '+x.n+'</b> - '+x.ph+'<br>بيورد: '+x.it+' | علينا: <b>'+x.amt.toLocaleString()+'</b></span><span><button class=btn edit onclick=editSup('+x.id+')>✏️</button> <button class=btn pay onclick=paySup('+x.id+')>✅</button> <button class=btn del onclick=delSup('+x.id+')>🗑️</button></span></div>'});document.getElementById('supList').innerHTML=h||'لا توجد موردين'}
-function editSup(id){let s=get('ac_sup',[]);let x=s.find(v=>v.id==id);let amt=prompt('عدل المبلغ',x.amt);if(amt==null)return;x.amt=Number(amt||0);x.st=x.amt>0?'علينا':'خالص';set('ac_sup',s);renderSup()}
-function paySup(id){let s=get('ac_sup',[]);let x=s.find(v=>v.id==id);x.amt=0;x.st='خالص';set('ac_sup',s);renderSup()}
-function delSup(id){if(!confirm('تمسح؟'))return;set('ac_sup',get('ac_sup',[]).filter(v=>v.id!=id));renderSup()}
-function calcTax(){let bal=calcBalances();let inc=0,exp=0;Object.keys(bal).forEach(k=>{let net=bal[k].open+bal[k].dr-bal[k].cr;if(bal[k].type=='دخل')inc+=net;if(bal[k].type=='مصروف')exp+=net});let profit=inc-exp;let tr=Number(document.getElementById('taxRate').value||0);let zr=Number(document.getElementById('zakatRate').value||0);let tax=profit*tr/100;let zakat=profit*zr/100;document.getElementById('taxResult').innerHTML='الربح: <b>'+profit.toLocaleString()+'</b><br>الضريبة: <b>'+tax.toLocaleString()+'</b><br>الزكاة: <b>'+zakat.toLocaleString()+'</b><br><b>الصافي: '+(profit-tax-zakat).toLocaleString()+'</b>'}
-function addTaxPaid(){let d=document.getElementById('taxDesc').value;let amt=Number(document.getElementById('taxAmt').value||0);if(!d||!amt)return alert('اكتب البيان والمبلغ');let t=get('ac_tax',[]);t.unshift({id:Date.now(),d:d,amt:amt});set('ac_tax',t);document.getElementById('taxDesc').value='';document.getElementById('taxAmt').value='';renderTax()}
-function renderTax(){let t=get('ac_tax',[]);let h='';let tot=0;t.forEach(x=>{tot+=x.amt;h+='<div class=row><span>'+x.d+' - <b>'+x.amt.toLocaleString()+'</b></span><button class=btn del onclick=delTax('+x.id+')>🗑️</button></div>'});document.getElementById('taxList').innerHTML='<b>إجمالي المدفوع: '+tot.toLocaleString()+'</b>'+h}
-function delTax(id){if(!confirm('تمسح؟'))return;set('ac_tax',get('ac_tax',[]).filter(v=>v.id!=id));renderTax()}
-function renderAlerts(){let h='';get('ac_inv',[]).forEach(x=>{if(x.remain>0)h+='<div style=background:#fee2e2;padding:10px;border-radius:10px;margin-top:8px>🚨 دين: <b>'+x.c+'</b> - متبقي '+x.remain.toLocaleString()+'</div>'});get('ac_stock',[]).forEach(x=>{if(x.q<=x.m)h+='<div style=background:#fef3c7;padding:10px;border-radius:10px;margin-top:8px>⚠️ مخزون ناقص: <b>'+x.n+'</b></div>'});get('ac_salary',[]).forEach(x=>{if(x.st=='معلق')h+='<div style=background:#dbeafe;padding:10px;border-radius:10px;margin-top:8px>👷 راتب معلق: <b>'+x.n+'</b></div>'});get('ac_sup',[]).forEach(x=>{if(x.amt>0)h+='<div style=background:#e0e7ff;padding:10px;border-radius:10px;margin-top:8px>🏭 علينا لمورد: <b>'+x.n+'</b> - '+x.amt.toLocaleString()+'</div>'});document.getElementById('alertList').innerHTML=h||'<div style=background:#dcfce7;padding:12px;border-radius:10px>✅ ما في تنبيهات</div>'}
-function renderProfitByService(){let inv=get('ac_inv',[]);let map={};inv.forEach(x=>{if(!map[x.s])map[x.s]={tot:0,paid:0,count:0};map[x.s].tot+=x.total;map[x.s].paid+=x.paid;map[x.s].count++});let h='<table><tr><th>الخدمة</th><th>عدد</th><th>الإجمالي</th><th>المدفوع</th><th>المتبقي</th></tr>';Object.keys(map).forEach(k=>{let m=map[k];h+='<tr><td><b>'+k+'</b></td><td>'+m.count+'</td><td>'+m.tot.toLocaleString()+'</td><td>'+m.paid.toLocaleString()+'</td><td>'+(m.tot-m.paid).toLocaleString()+'</td></tr>'});h+='</table>';if(Object.keys(map).length==0)h='لا توجد فواتير';document.getElementById('profitList').innerHTML=h}
-function calcSalaryDetail(){let n=document.getElementById('salDetailName').value;let days=Number(document.getElementById('salDays').value||0);let price=Number(document.getElementById('salDayPrice').value||0);let bonus=Number(document.getElementById('salBonus').value||0);let deduct=Number(document.getElementById('salDeduct').value||0);let gross=days*price;let net=gross+bonus-deduct;document.getElementById('salDetailResult').innerHTML='الصنايعي: <b>'+n+'</b><br>الأساسي: '+gross.toLocaleString()+'<br>الحافز: '+bonus.toLocaleString()+' | الخصم: '+deduct.toLocaleString()+'<br><b>الصافي: '+net.toLocaleString()+'</b>';let s=get('ac_salary',[]);s.unshift({id:Date.now(),n:n,amt:net,w:days+' يوم',st:'معلق'});set('ac_salary',s)}
+function getL(k,d){ try{ return JSON.parse(localStorage.getItem(k)) || d }catch(e){ return d } }
+function setL(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
+
+function addAcc(){
+  let amt = Number(document.getElementById('accAmt').value || 0);
+  let desc = document.getElementById('accDesc').value.trim();
+  let type = document.getElementById('accType').value;
+  if(!amt) return alert('اكتب المبلغ');
+  if(!desc) desc = 'بدون بيان';
+  let arr = getL('sundkom_acc', []);
+  arr.push({t:type, amt:amt, d:desc, date:new Date().toLocaleString('ar-SD')});
+  setL('sundkom_acc', arr);
+  document.getElementById('accAmt').value='';
+  document.getElementById('accDesc').value='';
+  renderAll();
+  alert('تمت الإضافة ✅');
+}
+
+function addDebt(){
+  let n = document.getElementById('debtName').value.trim();
+  let amt = Number(document.getElementById('debtAmt').value || 0);
+  if(!n || !amt) return alert('اكتب الاسم والمبلغ');
+  let arr = getL('sundkom_debt', []);
+  arr.push({n:n, amt:amt});
+  setL('sundkom_debt', arr);
+  document.getElementById('debtName').value='';
+  document.getElementById('debtAmt').value='';
+  renderAll();
+  alert('تم تسجيل الدين ✅');
+}
+
+function delAcc(i){
+  if(!confirm('تحذف العملية دي؟')) return;
+  let arr = getL('sundkom_acc', []);
+  arr.splice(i,1); setL('sundkom_acc', arr); renderAll();
+}
+function delDebt(i){
+  if(!confirm('تحذف الدين ده؟')) return;
+  let arr = getL('sundkom_debt', []);
+  arr.splice(i,1); setL('sundkom_debt', arr); renderAll();
+}
+
+function renderAll(){
+  let acc = getL('sundkom_acc', []);
+  let debt = getL('sundkom_debt', []);
+  let q = (document.getElementById('accSearch')?.value || '').toLowerCase();
+  let inc=0, out=0, bank=0, cash=0;
+  let html='';
+  acc.forEach((x,i)=>{
+    // الحساب الصحيح
+    if(x.t==='دخل' || x.t==='بنكك' || x.t==='كاش') inc += x.amt;
+    if(x.t==='مصروف' || x.t==='راتب') out += x.amt;
+    if(x.t==='بنكك') bank += x.amt;
+    if(x.t==='كاش') cash += x.amt;
+    if(q && !x.d.toLowerCase().includes(q) && !x.t.includes(q)) return;
+    html += '<div class=item><span><b>'+x.t+'</b> - '+x.d+'<br><small style="color:#94a3b8">'+(x.date||'')+'</small></span><span><b>'+x.amt.toLocaleString()+'</b> <button class=del onclick="delAcc('+i+')">🗑️</button></span></div>';
+  });
+  let debtTotal=0, debtHtml='';
+  debt.forEach((x,i)=>{ debtTotal+=x.amt; debtHtml += '<div class=item><span>👤 '+x.n+' - <b>'+x.amt.toLocaleString()+'</b></span><button class=del onclick="delDebt('+i+')">🗑️</button></div>'; });
+  document.getElementById('sumIn').textContent = inc.toLocaleString();
+  document.getElementById('sumOut').textContent = out.toLocaleString();
+  document.getElementById('sumBank').textContent = bank.toLocaleString();
+  document.getElementById('sumCash').textContent = cash.toLocaleString();
+  document.getElementById('sumProfit').textContent = 'الربح: ' + (inc - out).toLocaleString();
+  document.getElementById('sumDebt').textContent = 'إجمالي الديون: ' + debtTotal.toLocaleString();
+  document.getElementById('accList').innerHTML = html || 'لا توجد عمليات بعد - أضف أول عملية فوق';
+  document.getElementById('debtList').innerHTML = debtHtml || 'لا توجد ديون';
+}
+function exportAcc(){
+  let all = {acc: localStorage.getItem('sundkom_acc'), debt: localStorage.getItem('sundkom_debt')};
+  prompt('انسخ النسخة دي واحفظها:', JSON.stringify(all));
+}
+// تشغيل أول ما تفتح الصفحة
+renderAll();
 </script>
 </body>
 </html>
