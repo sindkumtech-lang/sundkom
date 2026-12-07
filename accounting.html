@@ -2,142 +2,216 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المحاسبة الكاملة - سندكم</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>برنامج المحاسبة المتكامل</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
-header{background:#0f172a;color:#fff;padding:16px;text-align:center}
-header a{color:#fff;text-decoration:none;font-weight:bold}
-main{padding:12px;max-width:800px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
-input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
-.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
-.del{background:#ef4444;color:#fff;border:0;padding:7px 12px;border-radius:8px;cursor:pointer}
-.item{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px}
-.sum{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.box{padding:14px;border-radius:12px;text-align:center}
+  *{box-sizing:border-box;font-family:Tahoma,Arial}
+  body{background:#f1f3f5;margin:0;padding:15px}
+  h1{text-align:center;color:#1a3a5f;margin:5px 0 15px}
+  .tabs{display:flex;gap:5px;flex-wrap:wrap;justify-content:center;margin-bottom:15px}
+  .tabs button{padding:10px 15px;border:0;border-radius:8px;background:#fff;cursor:pointer;font-weight:bold}
+  .tabs button.active{background:#1a3a5f;color:#fff}
+  .card{background:#fff;border-radius:12px;padding:15px;margin-bottom:15px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+  input,select{width:100%;padding:10px;border:1px solid #ddd;border-radius:8px;margin:5px 0}
+  button.btn{background:#1a3a5f;color:#fff;border:0;padding:11px;border-radius:8px;width:100%;font-weight:bold;cursor:pointer}
+  button.btn2{background:#0a9d5c}
+  button.del{background:#e63946;color:#fff;border:0;padding:5px 10px;border-radius:6px;cursor:pointer}
+  table{width:100%;border-collapse:collapse;margin-top:10px;font-size:14px}
+  th,td{border:1px solid #eee;padding:8px;text-align:center}
+  th{background:#eef2f7}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .warn{color:#e63946;font-weight:bold;text-align:center}
+  @media(max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<header><h1 style="margin:0">📒 المحاسبة الكاملة - سندكم</h1><p style="margin:6px 0 0"><a href="Admin.html">⬅️ الرجوع للمدير</a> | <a href="index.html">🏠 الرئيسية</a></p></header>
-<main>
-<div class="card">
-<h3 style="margin:0">📊 ملخص المحاسبة - بيتحسب تلقائياً</h3>
-<div class="sum" style="margin-top:10px">
-<div class="box" style="background:#dcfce7"><small>💰 إجمالي الدخل</small><div id="sumIn" style="font-size:22px;font-weight:bold">0</div></div>
-<div class="box" style="background:#fee2e2"><small>🛠️ إجمالي المصاريف</small><div id="sumOut" style="font-size:22px;font-weight:bold">0</div></div>
-<div class="box" style="background:#dbeafe"><small>🏦 بنكك</small><div id="sumBank" style="font-size:20px;font-weight:bold">0</div></div>
-<div class="box" style="background:#fef3c7"><small>💵 كاش</small><div id="sumCash" style="font-size:20px;font-weight:bold">0</div></div>
+<h1>💰 برنامج المحاسبة المتكامل</h1>
+<div class="tabs">
+  <button onclick="show('accounts')" id="t-accounts" class="active">شجرة الحسابات</button>
+  <button onclick="show('entry')" id="t-entry">قيد يومية</button>
+  <button onclick="show('ledger')" id="t-ledger">دفتر الأستاذ</button>
+  <button onclick="show('trial')" id="t-trial">ميزان المراجعة</button>
+  <button onclick="show('reports')" id="t-reports">التقارير</button>
 </div>
-<div id="sumProfit" style="background:#0f172a;color:#fff;padding:14px;border-radius:12px;text-align:center;margin-top:10px;font-size:18px;font-weight:bold">الربح: 0</div>
-<div id="sumDebt" style="background:#fef3c7;padding:12px;border-radius:10px;text-align:center;margin-top:10px;font-weight:bold">إجمالي الديون: 0</div>
-</div>
-<div class="card">
-<h3 style="margin:0">➕ إضافة عملية جديدة</h3>
-<label style="font-weight:bold;font-size:14px;display:block;margin-top:10px">نوع العملية</label>
-<select id="accType">
-<option value="دخل">💰 دخل</option>
-<option value="مصروف">🛠️ مصروف</option>
-<option value="بنكك">🏦 بنكك - دخل</option>
-<option value="كاش">💵 كاش - دخل</option>
-<option value="راتب">👷 راتب صنايعي - مصروف</option>
-</select>
-<input id="accAmt" type="number" placeholder="المبلغ - مثال: 50000">
-<input id="accDesc" placeholder="البيان - مثال: توصيل طلب - محمد">
-<button class="add" onclick="addAcc()">➕ إضافة العملية</button>
+<!-- شجرة الحسابات -->
+<div id="accounts" class="card">
+  <h3>إضافة حساب جديد</h3>
+  <div class="grid">
+    <input id="accName" placeholder="اسم الحساب - مثال: الصندوق">
+    <select id="accType">
+      <option value="أصول">أصول</option>
+      <option value="خصوم">خصوم</option>
+      <option value="إيرادات">إيرادات</option>
+      <option value="مصروفات">مصروفات</option>
+      <option value="حقوق ملكية">حقوق ملكية</option>
+    </select>
+  </div>
+  <button class="btn" onclick="addAccount()">+ إضافة حساب</button>
+  <table><thead><tr><th>الحساب</th><th>النوع</th><th>الرصيد</th><th>حذف</th></tr></thead><tbody id="accList"></tbody></table>
 </div>
 
-<div class="card">
-<h3 style="margin:0">📒 الديون - تسجيل دين جديد</h3>
-<input id="debtName" placeholder="اسم الزبون المدين">
-<input id="debtAmt" type="number" placeholder="مبلغ الدين">
-<button class="add" style="background:#f59e0b" onclick="addDebt()">➕ تسجيل دين</button>
-<div id="debtList"></div>
+<!-- القيد اليومية -->
+<div id="entry" class="card" style="display:none">
+  <h3>قيد يومية جديد</h3>
+  <input type="date" id="entryDate">
+  <input id="entryDesc" placeholder="البيان - مثال: بيع بضاعة نقدا">
+  <div class="grid">
+    <select id="debitAcc"></select>
+    <input id="debitAmt" type="number" placeholder="مبلغ المدين">
+  </div>
+  <div class="grid">
+    <select id="creditAcc"></select>
+    <input id="creditAmt" type="number" placeholder="مبلغ الدائن">
+  </div>
+  <button class="btn btn2" onclick="addEntry()">حفظ القيد</button>
+  <table><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>المبلغ</th><th>حذف</th></tr></thead><tbody id="entryList"></tbody></table>
+                                                                          </div>
+                                                                          <!-- دفتر الأستاذ -->
+<div id="ledger" class="card" style="display:none">
+  <h3>دفتر الأستاذ</h3>
+  <select id="ledgerSelect" onchange="renderLedger()"></select>
+  <table><thead><tr><th>التاريخ</th><th>البيان</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody id="ledgerList"></tbody></table>
 </div>
 
-<div class="card">
-<h3 style="margin:0">🔍 بحث + كل العمليات</h3>
-<input id="accSearch" placeholder="🔍 ابحث بالبيان..." oninput="renderAll()">
-<div id="accList"></div>
-<button class="add" style="background:#0f172a" onclick="exportAcc()">📤 تصدير نسخة احتياطية</button>
-<button class="add" style="background:#ef4444" onclick="if(confirm('تمسح كل المحاسبة؟')){localStorage.removeItem('sundkom_acc');localStorage.removeItem('sundkom_debt');renderAll();}">🗑️ مسح كل المحاسبة</button>
+<!-- ميزان المراجعة -->
+<div id="trial" class="card" style="display:none">
+  <h3>ميزان المراجعة</h3>
+  <table><thead><tr><th>الحساب</th><th>مدين</th><th>دائن</th><th>الرصيد</th></tr></thead><tbody id="trialList"></tbody></table>
+  <p id="trialTotal" style="text-align:center;font-weight:bold"></p>
 </div>
-  </main>
-  <script>
-function getL(k,d){ try{ return JSON.parse(localStorage.getItem(k)) || d }catch(e){ return d } }
-function setL(k,v){ localStorage.setItem(k, JSON.stringify(v)) }
 
-function addAcc(){
-  let amt = Number(document.getElementById('accAmt').value || 0);
-  let desc = document.getElementById('accDesc').value.trim();
-  let type = document.getElementById('accType').value;
-  if(!amt) return alert('اكتب المبلغ');
-  if(!desc) desc = 'بدون بيان';
-  let arr = getL('sundkom_acc', []);
-  arr.push({t:type, amt:amt, d:desc, date:new Date().toLocaleString('ar-SD')});
-  setL('sundkom_acc', arr);
-  document.getElementById('accAmt').value='';
-  document.getElementById('accDesc').value='';
-  renderAll();
-  alert('تمت الإضافة ✅');
+<!-- التقارير النهائية -->
+<div id="reports" class="card" style="display:none">
+  <h3>قائمة الدخل</h3>
+  <p id="incomeReport"></p>
+  <h3>الميزانية العمومية</h3>
+  <p id="balanceReport"></p>
+  <button class="btn" onclick="clearAll()" style="background:#e63946">مسح كل البيانات</button>
+    </div>
+    <script>
+let accounts = JSON.parse(localStorage.getItem('accs') || '[]');
+let entries = JSON.parse(localStorage.getItem('ents') || '[]');
+
+if(accounts.length===0){
+  accounts=[
+    {name:'الصندوق',type:'أصول'},
+    {name:'البنك',type:'أصول'},
+    {name:'المبيعات',type:'إيرادات'},
+    {name:'المشتريات',type:'مصروفات'},
+    {name:'الإيجار',type:'مصروفات'},
+    {name:'رأس المال',type:'حقوق ملكية'},
+  ]; save();
 }
 
-function addDebt(){
-  let n = document.getElementById('debtName').value.trim();
-  let amt = Number(document.getElementById('debtAmt').value || 0);
-  if(!n || !amt) return alert('اكتب الاسم والمبلغ');
-  let arr = getL('sundkom_debt', []);
-  arr.push({n:n, amt:amt});
-  setL('sundkom_debt', arr);
-  document.getElementById('debtName').value='';
-  document.getElementById('debtAmt').value='';
-  renderAll();
-  alert('تم تسجيل الدين ✅');
+function save(){ 
+  localStorage.setItem('accs',JSON.stringify(accounts)); 
+  localStorage.setItem('ents',JSON.stringify(entries)); 
+  render(); 
 }
 
-function delAcc(i){
-  if(!confirm('تحذف العملية دي؟')) return;
-  let arr = getL('sundkom_acc', []);
-  arr.splice(i,1); setL('sundkom_acc', arr); renderAll();
-}
-function delDebt(i){
-  if(!confirm('تحذف الدين ده؟')) return;
-  let arr = getL('sundkom_debt', []);
-  arr.splice(i,1); setL('sundkom_debt', arr); renderAll();
-}
-
-function renderAll(){
-  let acc = getL('sundkom_acc', []);
-  let debt = getL('sundkom_debt', []);
-  let q = (document.getElementById('accSearch')?.value || '').toLowerCase();
-  let inc=0, out=0, bank=0, cash=0;
-  let html='';
-  acc.forEach((x,i)=>{
-    // الحساب الصحيح
-    if(x.t==='دخل' || x.t==='بنكك' || x.t==='كاش') inc += x.amt;
-    if(x.t==='مصروف' || x.t==='راتب') out += x.amt;
-    if(x.t==='بنكك') bank += x.amt;
-    if(x.t==='كاش') cash += x.amt;
-    if(q && !x.d.toLowerCase().includes(q) && !x.t.includes(q)) return;
-    html += '<div class=item><span><b>'+x.t+'</b> - '+x.d+'<br><small style="color:#94a3b8">'+(x.date||'')+'</small></span><span><b>'+x.amt.toLocaleString()+'</b> <button class=del onclick="delAcc('+i+')">🗑️</button></span></div>';
+function show(id){
+  ['accounts','entry','ledger','trial','reports'].forEach(x=>{
+    document.getElementById(x).style.display = x===id?'block':'none';
+    document.getElementById('t-'+x).classList.toggle('active', x===id);
   });
-  let debtTotal=0, debtHtml='';
-  debt.forEach((x,i)=>{ debtTotal+=x.amt; debtHtml += '<div class=item><span>👤 '+x.n+' - <b>'+x.amt.toLocaleString()+'</b></span><button class=del onclick="delDebt('+i+')">🗑️</button></div>'; });
-  document.getElementById('sumIn').textContent = inc.toLocaleString();
-  document.getElementById('sumOut').textContent = out.toLocaleString();
-  document.getElementById('sumBank').textContent = bank.toLocaleString();
-  document.getElementById('sumCash').textContent = cash.toLocaleString();
-  document.getElementById('sumProfit').textContent = 'الربح: ' + (inc - out).toLocaleString();
-  document.getElementById('sumDebt').textContent = 'إجمالي الديون: ' + debtTotal.toLocaleString();
-  document.getElementById('accList').innerHTML = html || 'لا توجد عمليات بعد - أضف أول عملية فوق';
-  document.getElementById('debtList').innerHTML = debtHtml || 'لا توجد ديون';
+  if(id==='trial') renderTrial();
+  if(id==='reports') renderReports();
+  if(id==='ledger') renderLedger();
 }
-function exportAcc(){
-  let all = {acc: localStorage.getItem('sundkom_acc'), debt: localStorage.getItem('sundkom_debt')};
-  prompt('انسخ النسخة دي واحفظها:', JSON.stringify(all));
+
+function addAccount(){
+  let n=document.getElementById('accName').value.trim();
+  let t=document.getElementById('accType').value;
+  if(!n) return alert('اكتب اسم الحساب');
+  accounts.push({name:n,type:t});
+  document.getElementById('accName').value=''; save();
 }
-// تشغيل أول ما تفتح الصفحة
-renderAll();
+
+function addEntry(){
+  let d=document.getElementById('entryDate').value || new Date().toISOString().slice(0,10);
+  let desc=document.getElementById('entryDesc').value.trim();
+  let da=document.getElementById('debitAcc').value;
+  let ca=document.getElementById('creditAcc').value;
+  let amt=parseFloat(document.getElementById('debitAmt').value);
+  let amt2=parseFloat(document.getElementById('creditAmt').value);
+  if(!desc||!da||!ca||!amt) return alert('كمل كل البيانات');
+  if(amt!==amt2) return alert('القيد ما متوازن - المدين لازم يساوي الدائن');
+  if(da===ca) return alert('الحساب المدين ما يكون نفس الدائن');
+  entries.push({date:d,desc,debit:da,credit:ca,amount:amt});
+  document.getElementById('entryDesc').value=''; 
+  document.getElementById('debitAmt').value=''; 
+  document.getElementById('creditAmt').value='';
+  save(); alert('تم حفظ القيد');
+}
+
+function getBalance(name){
+  let deb=0, cred=0;
+  entries.forEach(e=>{ if(e.debit===name) deb+=e.amount; if(e.credit===name) cred+=e.amount; });
+  return {deb,cred,bal:deb-cred};
+}
+
+function render(){
+  let accHTML='', opt='';
+  accounts.forEach((a,i)=>{
+    let b=getBalance(a.name);
+    accHTML+=`<tr><td>${a.name}</td><td>${a.type}</td><td>${b.bal}</td><td><button class="del" onclick="delAcc(${i})">x</button></td></tr>`;
+    opt+=`<option value="${a.name}">${a.name}</option>`;
+  });
+  document.getElementById('accList').innerHTML=accHTML;
+  document.getElementById('debitAcc').innerHTML=opt;
+  document.getElementById('creditAcc').innerHTML=opt;
+  document.getElementById('ledgerSelect').innerHTML=opt;
+  let eHTML='';
+  entries.forEach((e,i)=>{ eHTML+=`<tr><td>${e.date}</td><td>${e.desc}</td><td>${e.debit}</td><td>${e.credit}</td><td>${e.amount}</td><td><button class="del" onclick="delEntry(${i})">x</button></td></tr>`; });
+  document.getElementById('entryList').innerHTML=eHTML;
+  renderTrial(); renderReports();
+}
+
+function renderLedger(){
+  let name=document.getElementById('ledgerSelect').value;
+  let rows='', bal=0;
+  entries.filter(e=>e.debit===name||e.credit===name).forEach(e=>{
+    let d = e.debit===name? e.amount:0;
+    let c = e.credit===name? e.amount:0;
+    bal+=d-c;
+    rows+=`<tr><td>${e.date}</td><td>${e.desc}</td><td>${d||''}</td><td>${c||''}</td><td>${bal}</td></tr>`;
+  });
+  document.getElementById('ledgerList').innerHTML=rows||'<tr><td colspan="5">لا توجد حركات</td></tr>';
+}
+
+function renderTrial(){
+  let td=0,tc=0, html='';
+  accounts.forEach(a=>{
+    let b=getBalance(a.name);
+    if(b.deb===0 && b.cred===0) return;
+    td+=b.deb; tc+=b.cred;
+    html+=`<tr><td>${a.name}</td><td>${b.deb}</td><td>${b.cred}</td><td>${b.bal}</td></tr>`;
+  });
+  document.getElementById('trialList').innerHTML=html;
+  document.getElementById('trialTotal').innerText=`إجمالي المدين: ${td} | إجمالي الدائن: ${tc} | ${td===tc?'✅ متوازن':'❌ غير متوازن'}`;
+}
+
+function renderReports(){
+  let rev=0, exp=0, assets=0, liab=0, equity=0;
+  accounts.forEach(a=>{
+    let b=getBalance(a.name);
+    if(a.type==='إيرادات') rev+=-b.bal;
+    if(a.type==='مصروفات') exp+=b.bal;
+    if(a.type==='أصول') assets+=b.bal;
+    if(a.type==='خصوم') liab+=-b.bal;
+    if(a.type==='حقوق ملكية') equity+=-b.bal;
+  });
+  let profit=rev-exp;
+  document.getElementById('incomeReport').innerHTML=`إجمالي الإيرادات: ${rev}<br>إجمالي المصروفات: ${exp}<br><b>صافي الربح: ${profit}</b>`;
+  document.getElementById('balanceReport').innerHTML=`إجمالي الأصول: ${assets}<br>إجمالي الخصوم: ${liab}<br>حقوق الملكية: ${equity}<br>الربح: ${profit}<br><b>الخصوم + الملكية + الربح = ${liab+equity+profit}</b>`;
+}
+
+function delAcc(i){ if(confirm('حذف الحساب؟')){ accounts.splice(i,1); save(); } }
+function delEntry(i){ if(confirm('حذف القيد؟')){ entries.splice(i,1); save(); } }
+function clearAll(){ if(confirm('متأكد تمسح كل شي؟')){ localStorage.clear(); location.reload(); } }
+
+document.getElementById('entryDate').value=new Date().toISOString().slice(0,10);
+render();
 </script>
 </body>
 </html>
