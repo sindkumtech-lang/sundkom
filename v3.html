@@ -1,0 +1,66 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المحاسب المتكامل V3</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#f1f5f9;margin:0;padding:10px}header{background:#0f766e;color:#fff;padding:14px;border-radius:12px;display:flex;justify-content:space-between}header h2{margin:0;font-size:18px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{border:0;padding:9px 12px;border-radius:20px;background:#fff;cursor:pointer;font-weight:700}.tabs button.active{background:#0f766e;color:#fff}.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px}.hidden{display:none}input,select{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:8px}button.btn{background:#0f766e;color:#fff;border:0;padding:10px;border-radius:8px;cursor:pointer;font-weight:700;width:100%}canvas{width:100%;height:140px;background:#f8fafc;border-radius:10px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#ecfdf5;padding:12px;border-radius:10px;text-align:center}.stat b{font-size:20px;display:block}</style></head>
+<body>
+<header><h2>🏢 المحاسب المتكامل V3</h2><span id="userLbl">مدير | 2026</span></header>
+<div style="background:#fff;padding:10px;border-radius:10px;margin-top:10px"><b>🔐 دخول:</b> كلمة السر <b>0905</b> <input id="pass" type="password" placeholder="اكتب كلمة السر"><button class="btn" onclick="login()">دخول</button><span id="loginMsg"></span></div>
+<div class="tabs">
+<button onclick="show('dash')">📊 لوحة تحكم</button><button onclick="show('acc')">🌳 حسابات</button><button onclick="show('jour')">📒 قيود</button><button onclick="show('inv')">🧾 فواتير ومخزون</button><button onclick="show('cust')">👥 عملاء</button><button onclick="show('pay')">💰 رواتب</button><button onclick="show('assets')">🚗 أصول</button><button onclick="show('budget')">🎯 موازنة</button><button onclick="show('reports')">📈 تقارير</button><button onclick="show('settings')">⚙️ إعدادات</button>
+</div>
+<div id="dash" class="card"><h3>لوحة تحكم</h3><div class="grid"><div class="stat">صندوق اليوم<b id="sCash">0</b></div><div class="stat">ربح اليوم<b id="sProfit">0</b></div><div class="stat">ديون الزبائن<b id="sDebt">0</b></div><div class="stat">مصروفات<b id="sExp">0</b></div></div><canvas id="chart"></canvas><div id="auditBox"></div></div>
+<div id="acc" class="card hidden"><h3>شجرة الحسابات</h3><input id="accName" placeholder="اسم الحساب"><select id="accType"><option>أصول</option><option>خصوم</option><option>إيرادات</option><option>مصروفات</option><option>حقوق ملكية</option></select><select id="accCurr"><option>جنيه SDG</option><option>دولار USD</option></select><button class="btn" onclick="addAcc()">+ إضافة حساب</button><div id="accList"></div></div>
+
+<div id="jour" class="card hidden"><h3>قيود يومية - مركبة + متسلسلة</h3><input id="jDesc" placeholder="البيان"><input id="jDate" type="date"><select id="jFrom"></select><select id="jTo"></select><input id="jAmt" type="number" placeholder="المبلغ"><input id="jFile" type="file" accept="image/*"><input id="jCenter" placeholder="مركز تكلفة - فرع الخرطوم"><button class="btn" onclick="addJournal()">حفظ القيد</button><button class="btn" style="background:#64748b" onclick="repeatJournal()">🔁 تكرار آخر قيد</button><input id="jSearch" placeholder="بحث في القيود..." oninput="render()"><div id="jList"></div></div>
+
+<div id="inv" class="card hidden"><h3>فواتير + مخزون + باركود</h3><input id="pName" placeholder="اسم الصنف"><input id="pQty" type="number" placeholder="الكمية"><input id="pPrice" type="number" placeholder="السعر"><input id="pBarcode" placeholder="باركود"><button class="btn" onclick="addProduct()">إضافة للمخزون</button><hr><input id="invCust" placeholder="اسم العميل"><select id="invProd"></select><input id="invQty" type="number" placeholder="كمية البيع"><button class="btn" style="background:#dc2626" onclick="sell()">بيع فاتورة - خصم مخزون + قيد + ضريبة</button><div id="invList"></div><div id="prodList"></div></div>
+
+<div id="cust" class="card hidden"><h3>عملاء وموردين</h3><input id="cName" placeholder="اسم العميل"><input id="cPhone" placeholder="تلفون"><input id="cBal" type="number" placeholder="رصيد عليه"><button class="btn" onclick="addCust()">إضافة</button><div id="custList"></div></div>
+<div id="pay" class="card hidden"><h3>رواتب وسلف</h3><input id="eName" placeholder="اسم الموظف"><input id="eSalary" type="number" placeholder="المرتب"><input id="eAdvance" type="number" placeholder="سلفة"><input id="eDed" type="number" placeholder="خصم"><button class="btn" onclick="addPay()">حساب صافي المرتب</button><div id="payList"></div></div>
+
+<div id="assets" class="card hidden"><h3>أصول وإهلاك</h3><input id="aName" placeholder="الأصل - عربية / ثلاجة"><input id="aCost" type="number" placeholder="سعر الشراء"><input id="aYears" type="number" placeholder="سنوات الإهلاك"><button class="btn" onclick="addAsset()">إضافة أصل</button><div id="assetList"></div></div>
+
+<div id="budget" class="card hidden"><h3>موازنة وضريبة 17%</h3><input id="bTarget" type="number" placeholder="هدف الربح"><input id="bExpTarget" type="number" placeholder="هدف المصروفات"><button class="btn" onclick="saveBudget()">حفظ الموازنة</button><div id="budgetBox"></div></div>
+
+<div id="reports" class="card hidden"><h3>تقارير متكاملة</h3><button class="btn" onclick="printReport()">🖨️ طباعة كل التقارير</button><div id="repBox"></div><h4>قائمة التدفقات النقدية</h4><div id="cashFlowBox"></div><h4>سجل التعديلات</h4><div id="auditList"></div></div>
+
+<div id="settings" class="card hidden"><h3>إعدادات ونسخ احتياطي وإقفال سنوي</h3><input id="compName" placeholder="اسم شركتك"><input id="newPass" placeholder="كلمة سر جديدة"><button class="btn" onclick="saveSettings()">حفظ الإعدادات</button><hr><button class="btn" onclick="exportData()">⬇️ تصدير نسخة احتياطية</button><input type="file" id="importFile" onchange="importData(event)"><hr><button class="btn" style="background:#dc2626" onclick="closeYear()">🔒 إقفال 2026 وفتح 2027</button><button class="btn" style="background:#000" onclick="clearAll()">مسح الكل</button></div>
+<script>
+let DB=JSON.parse(localStorage.getItem('V3')||'{"acc":[],"jour":[],"prod":[],"cust":[],"pay":[],"assets":[],"audit":[],"budget":null,"comp":"شركتي","pass":"0905"}');
+let fmt=n=>Number(n||0).toLocaleString('en-US');
+function save(){localStorage.setItem('V3',JSON.stringify(DB));render();}
+function audit(t){DB.audit.push(new Date().toLocaleString()+' - '+t);save();}
+function show(id){document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function login(){if(document.getElementById('pass').value===DB.pass){document.getElementById('loginMsg').innerText='✅ تم الدخول';audit('دخول')}else document.getElementById('loginMsg').innerText='❌ غلط';}
+function addAcc(){if(!accName.value)return;DB.acc.push({name:accName.value,type:accType.value,curr:accCurr.value});audit('إضافة حساب '+accName.value);accName.value='';save();}
+function addJournal(){let amt=+jAmt.value;if(!amt)return;let id=DB.jour.length+1;DB.jour.push({id,desc:jDesc.value,date:jDate.value||new Date().toISOString().slice(0,10),from:jFrom.value,to:jTo.value,amt,center:jCenter.value});audit('قيد '+id+' '+jDesc.value);save();alert('تم حفظ القيد رقم '+id);}
+function repeatJournal(){if(!DB.jour.length)return;let l=DB.jour[DB.jour.length-1];DB.jour.push({...l,id:DB.jour.length+1});audit('تكرار قيد');save();}
+function addProduct(){DB.prod.push({name:pName.value,qty:+pQty.value,price:+pPrice.value,barcode:pBarcode.value});audit('إضافة صنف '+pName.value);save();}
+function sell(){let pr=DB.prod[invProd.selectedIndex];if(!pr)return;let q=+invQty.value;if(q>pr.qty)return alert('الكمية أكبر من المخزون');pr.qty-=q;let total=q*pr.price;let tax=total*0.17;DB.jour.push({id:DB.jour.length+1,desc:'بيع لـ '+invCust.value,from:'الصندوق',to:'المبيعات',amt:total,date:new Date().toISOString().slice(0,10)});audit('بيع '+fmt(total)+' ضريبة '+fmt(tax));save();alert('تم البيع ✅ الإجمالي '+fmt(total)+' + ضريبة = '+fmt(total+tax));}
+function addCust(){DB.cust.push({name:cName.value,phone:cPhone.value,bal:+cBal.value});save();}
+function addPay(){let net=+eSalary.value-(+eAdvance.value||0)-(+eDed.value||0);DB.pay.push({name:eName.value,sal:+eSalary.value,adv:+eAdvance.value,ded:+eDed.value,net});audit('راتب '+eName.value);save();}
+function addAsset(){let dep=+aCost.value/+aYears.value;DB.assets.push({name:aName.value,cost:+aCost.value,years:+aYears.value,dep});save();}
+function saveBudget(){DB.budget={target:+bTarget.value,exp:+bExpTarget.value};save();}
+function saveSettings(){DB.comp=compName.value||DB.comp;if(newPass.value)DB.pass=newPass.value;document.getElementById('userLbl').innerText=DB.comp;save();}
+function exportData(){let b=new Blob([JSON.stringify(DB)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup-V3.json';a.click();}
+function importData(e){let r=new FileReader();r.onload=()=>{DB=JSON.parse(r.result);save();alert('تم الاستيراد ✅')};r.readAsText(e.target.files[0]);}
+function closeYear(){if(!confirm('متأكد تقفل 2026؟'))return;audit('إقفال 2026');alert('تم إقفال 2026 ✅');save();}
+function clearAll(){if(confirm('متأكد؟')&&confirm('تأكيد أخير؟')){localStorage.removeItem('V3');location.reload();}}
+function printReport(){window.print();}
+function render(){
+let opts=DB.acc.map(a=>`<option>${a.name}</option>`).join('');jFrom.innerHTML=opts;jTo.innerHTML=opts;invProd.innerHTML=DB.prod.map(p=>`<option>${p.name} - ${fmt(p.price)}</option>`).join('');
+accList.innerHTML=DB.acc.map(a=>`<div>• ${a.name} - ${a.type} - ${a.curr}</div>`).join('')||'لا حسابات';
+jList.innerHTML=DB.jour.filter(j=>!jSearch.value||j.desc.includes(jSearch.value)).map(j=>`<div>قيد #${j.id} | ${j.date} | ${j.desc} | ${j.from} → ${j.to} | ${fmt(j.amt)}</div>`).join('');
+prodList.innerHTML='<b>المخزون:</b><br>'+DB.prod.map(p=>`• ${p.name} | ${p.qty} | ${fmt(p.price)} | ${p.barcode||'-'}`).join('<br>');
+custList.innerHTML=DB.cust.map(c=>`• ${c.name} - ${c.phone} - عليه ${fmt(c.bal)}`).join('<br>');
+payList.innerHTML=DB.pay.map(p=>`• ${p.name} - صافي ${fmt(p.net)}`).join('<br>');
+assetList.innerHTML=DB.assets.map(a=>`• ${a.name} - تكلفة ${fmt(a.cost)} - إهلاك ${fmt(a.dep)}`).join('<br>');
+budgetBox.innerHTML=DB.budget?`هدف الربح ${fmt(DB.budget.target)}`:'لا موازنة';
+let rev=DB.jour.filter(j=>j.to==='المبيعات').reduce((s,j)=>s+j.amt,0);let exp=DB.jour.filter(j=>j.to==='المصروفات').reduce((s,j)=>s+j.amt,0);
+sCash.innerText=fmt(rev-exp);sProfit.innerText=fmt(rev-exp);sDebt.innerText=fmt(DB.cust.reduce((s,c)=>s+c.bal,0));sExp.innerText=fmt(exp);
+repBox.innerHTML=`<b>${DB.comp}</b><br>مبيعات ${fmt(rev)}<br>مصروفات ${fmt(exp)}<br>ربح ${fmt(rev-exp)}<br>ضريبة 17% ${fmt(rev*0.17)}`;
+cashFlowBox.innerHTML=`داخل ${fmt(rev)} - خارج ${fmt(exp)} = صافي ${fmt(rev-exp)}`;
+auditList.innerHTML=DB.audit.map(a=>`<div>• ${a}</div>`).join('');auditBox.innerHTML='<b>آخر نشاط:</b><br>'+DB.audit.slice(-3).join('<br>');
+let ctx=document.getElementById('chart').getContext('2d');ctx.clearRect(0,0,400,140);ctx.fillStyle='#0f766e';ctx.fillRect(20,100-rev/10000,40,rev/10000);ctx.fillStyle='#dc2626';ctx.fillRect(80,100-exp/10000,40,exp/10000);
+}
+render();
+</script></body></html>
