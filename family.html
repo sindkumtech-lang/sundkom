@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شجرة العائلة - القرابة والورثة</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#fefce8;margin:0;padding:10px}header{background:#166534;color:#fff;padding:14px;border-radius:12px;display:flex;justify-content:space-between}header h2{margin:0;font-size:18px}.card{background:#fff;padding:14px;border-radius:12px;margin-bottom:12px}.hidden{display:none}input,select{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:8px}button.btn{background:#166534;color:#fff;border:0;padding:10px;border-radius:8px;cursor:pointer;font-weight:700;width:100%;margin-top:5px}.small{padding:6px 9px;font-size:12px;width:auto;margin:2px;border:0;border-radius:6px;cursor:pointer;color:#fff}.edit{background:#f59e0b}.del{background:#dc2626}.blue{background:#2563eb}.person{display:inline-block;background:#f0fdf4;border:2px solid #166534;border-radius:12px;padding:10px 14px;margin:6px;text-align:center;cursor:pointer;min-width:110px}.person.female{background:#fdf2f8;border-color:#be185d}.person.selected{border-color:#f59e0b;background:#fef3c7;box-shadow:0 0 0 3px #f59e0b}.person.dead{opacity:.6}.row{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee;padding:6px 0}.box{background:#f0fdf4;padding:12px;border-radius:10px;margin-top:10px}.box2{background:#fef3c7;padding:12px;border-radius:10px;margin-top:10px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.tabs button{border:0;padding:9px 12px;border-radius:20px;background:#fff;cursor:pointer;font-weight:700}</style></head>
+<body>
+<header><h2>🌳 شجرة العائلة - القرابة والورثة</h2><span id="famName">عائلتي</span></header>
+<div class="tabs"><button onclick="show('tree')">🌳 الشجرة</button><button onclick="show('add')">➕ إضافة شخص</button><button onclick="show('rel')">👨‍👩‍👦 القرابة والورثة</button><button onclick="show('settings')">⚙️ إعدادات</button></div>
+<div id="add" class="card"><h3>إضافة شخص جديد</h3><input id="pName" placeholder="الاسم - مثال: محمد أحمد"><select id="pGender"><option value="male">ذكر 👨</option><option value="female">أنثى 👩</option></select><select id="pFather"><option value="">اختر الأب - لو موجود</option></select><select id="pMother"><option value="">اختر الأم - لو موجودة</option></select><select id="pSpouse"><option value="">اختر الزوج / الزوجة - لو متزوج</option></select><select id="pAlive"><option value="alive">حي ✅</option><option value="dead">متوفى ⚰️</option></select><input id="pBirth" placeholder="سنة الميلاد - مثال 1970"><button class="btn" onclick="addPerson()">+ إضافة للشجرة</button><p>مثال: أضف الجد أولاً، بعدين أضف أبوه، بعدين أولاده، الشجرة بتتربط براها.</p></div>
+<div id="tree" class="card"><h3>شجرة العائلة - اضغط على شخصين لمعرفة القرابة</h3><p>الطريقة: اضغط على الشخص الأول، بعدين اضغط على الشخص الثاني، وامشي لقسم القرابة والورثة.</p><input id="searchP" placeholder="بحث عن شخص..." oninput="render()"><div><button class="small blue" onclick="clearSel()">مسح الاختيار</button><button class="small edit" onclick="showExample()">جرب مثال جاهز - عائلة أحمد</button></div><div id="treeBox"></div><div id="personList"></div></div>
+
+<div id="rel" class="card"><h3>👨‍👩‍👦 صلة القرابة ونصيب الورثة</h3><div id="selBox">لسه ما اخترت شخصين. اضغط على شخصين من الشجرة.</div><div id="relBox"></div><div id="inheritBox"></div><h4>شرح الورثة الكامل للمتوفى</h4><select id="deadSel" onchange="showInheritAll()"></select><div id="inheritAllBox"></div></div>
+<div id="settings" class="card hidden"><h3>⚙️ إعدادات وحفظ</h3><input id="famInput" placeholder="اسم العائلة - مثال: آل أحمد"><button class="btn" onclick="saveFamName()">حفظ اسم العائلة</button><hr><button class="btn" onclick="exportFam()">⬇️ تصدير نسخة احتياطية</button><input type="file" id="importFam" onchange="importFam(event)"><hr><button class="btn" style="background:#dc2626" onclick="clearFam()">مسح الشجرة كلها</button><p>البرنامج بيحفظ تلقائياً في جهازك، لو قفلت ورجعت بتلقى شجرتك زي ما هي.</p></div>
+<script>
+let DB=JSON.parse(localStorage.getItem('FAMILY')||'{"people":[],"fam":"عائلتي"}');
+let sel1=null, sel2=null;
+let fmt=n=>Number(n||0).toLocaleString('en-US');
+function save(){localStorage.setItem('FAMILY',JSON.stringify(DB));render();}
+function show(id){document.querySelectorAll('.card').forEach(e=>e.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');}
+function addPerson(){
+ if(!pName.value) return alert('اكتب الاسم');
+ let id=Date.now().toString();
+ DB.people.push({id,name:pName.value,gender:pGender.value,father:pFather.value||null,mother:pMother.value||null,spouse:pSpouse.value||null,alive:pAlive.value,birth:pBirth.value});
+ if(pSpouse.value){let s=DB.people.find(x=>x.id===pSpouse.value); if(s) s.spouse=id;}
+ pName.value=''; save(); alert('تمت الإضافة ✅'); show('tree');
+}
+function selectPerson(id){ if(sel1===id){sel1=null}else if(sel2===id){sel2=null}else if(!sel1) sel1=id; else if(!sel2) sel2=id; else {sel1=id; sel2=null;} render(); if(sel1&&sel2) calcRelation(); }
+function clearSel(){sel1=null;sel2=null;render();}
+function getP(id){return DB.people.find(x=>x.id===id);}
+function parents(p){let a=[]; if(p.father) a.push(getP(p.father)); if(p.mother) a.push(getP(p.mother)); return a.filter(Boolean);}
+function children(p){return DB.people.filter(x=>x.father===p.id||x.mother===p.id);}
+function siblings(p){ if(!p.father&&!p.mother) return []; return DB.people.filter(x=>x.id!==p.id && ((p.father&&x.father===p.father)||(p.mother&&x.mother===p.mother))); }
+function isParent(a,b){return b.father===a.id||b.mother===a.id;}
+function isChild(a,b){return isParent(b,a);}
+function isSibling(a,b){return siblings(a).some(x=>x.id===b.id);}
+function isSpouse(a,b){return a.spouse===b.id||b.spouse===a.id;}
+function isGrandParent(a,b){return parents(b).some(par=>parents(par).some(g=>g.id===a.id));}
+function isGrandChild(a,b){return isGrandParent(b,a);}
+function isUncle(a,b){ // a عم/خال لـ b ?
+  let pars=parents(b); for(let par of pars){ if(siblings(par).some(s=>s.id===a.id)) return true; }
+  return false;
+}
+function isNephew(a,b){return isUncle(b,a);}
+function getRelation(a,b){
+ if(a.id===b.id) return 'نفس الشخص';
+ if(isSpouse(a,b)) return a.gender==='male' ? 'الزوج' : 'الزوجة';
+ if(isParent(a,b)) return a.gender==='male' ? 'الأب' : 'الأم';
+ if(isChild(a,b)) return a.gender==='male' ? 'الابن' : 'البنت';
+ if(isSibling(a,b)) return a.gender==='male' ? 'الأخ' : 'الأخت';
+ if(isGrandParent(a,b)) return a.gender==='male' ? 'الجــد' : 'الحبوبة - الجدة';
+ if(isGrandChild(a,b)) return a.gender==='male' ? 'الحفيد' : 'الحفيدة';
+ if(isUncle(a,b)){
+   let par=parents(b).find(par=>siblings(par).some(s=>s.id===a.id));
+   let parIsFather = par && par.gender==='male';
+   if(a.gender==='male') return parIsFather ? 'العم - أخو الأب' : 'الخال - أخو الأم';
+   else return parIsFather ? 'العمة - أخت الأب' : 'الخالة - أخت الأم';
+ }
+ if(isNephew(a,b)){
+   let par=parents(a).find(par=>siblings(par).some(s=>s.id===b.id));
+   let parIsFather = par && par.gender==='male';
+   if(a.gender==='male') return parIsFather ? 'ابن الأخ - ابن العم / ابن العمة' : 'ابن الأخت - ابن الخال / ابن الخالة';
+   else return parIsFather ? 'بنت الأخ' : 'بنت الأخت';
+ }
+ // ابن عم / ابن خال
+ let aPars=parents(a), bPars=parents(b);
+ for(let ap of aPars) for(let bp of bPars){ if(isSibling(ap,bp)) return a.gender==='male' ? 'ابن العم / ابن الخال - ابن عم الأب أو الأم' : 'بنت العم / بنت الخال'; if(ap.id===bp.id) return 'ابن / بنت عم مشترك'; }
+ // جد مشترك
+ let aGrands=parents(a).flatMap(par=>parents(par)); let bGrands=parents(b).flatMap(par=>parents(par));
+ if(aGrands.some(g=>bGrands.some(h=>h.id===g.id))) return 'أبناء عمومة - جد مشترك';
+ return 'قريب من العائلة - من نفس الشجرة';
+}
+function getInheritShare(deceased, heir){
+ // deceased = المتوفى, heir = الوارث
+ if(deceased.id===heir.id) return 'لا يرث نفسه';
+ if(isSpouse(deceased,heir)){
+   let hasChild=children(deceased).length>0;
+   if(heir.gender==='male') return hasChild ? 'الربع 1/4 - لوجود فرع وارث' : 'النصف 1/2 - لعدم وجود فرع وارث';
+   else return hasChild ? 'الثمن 1/8 - لوجود فرع وارث' : 'الربع 1/4 - لعدم وجود فرع وارث';
+ }
+ if(isParent(deceased,heir)){
+   if(heir.gender==='male') return 'السدس 1/6 + الباقي تعصيباً - الأب يرث السدس فرضاً والباقي';
+   else { let hasChild=children(deceased).length>0; let hasSib=siblings(deceased).length>=2; return (hasChild||hasSib) ? 'السدس 1/6 - لوجود فرع وارث أو أخوة' : 'الثلث 1/3 - لعدم وجود فرع وارث'; }
+ }
+ if(isChild(deceased,heir)){
+   let sons=children(deceased).filter(c=>c.gender==='male'); let daughters=children(deceased).filter(c=>c.gender==='female');
+   if(heir.gender==='male') return 'عصبة - يأخذ الباقي بعد أصحاب الفروض، للذكر مثل حظ الأنثيين';
+   else { if(sons.length>0) return 'عصبة مع الأخ - للذكر مثل حظ الأنثيين'; if(daughters.length===1) return 'النصف 1/2 - بنت واحدة منفردة'; return 'الثلثان 2/3 - يتقاسم مع باقي البنات'; }
+ }
+ if(isSibling(deceased,heir)){
+   let hasChild=children(deceased).length>0; let hasFather=deceased.father?true:false;
+   if(hasChild||hasFather) return 'محجوب - لا يرث لوجود فرع وارث أو أب';
+   if(heir.gender==='male') return 'عصبة - يأخذ الباقي';
+   else return 'النصف 1/2 لو كانت أخت واحدة، والثلثان 2/3 لو أكثر';
+ }
+ if(isGrandParent(deceased,heir)){
+   if(deceased.father&&heir.gender==='male') return 'محجوب بالأب';
+   if(deceased.mother&&heir.gender==='female') return 'محجوب بالأم';
+   return 'السدس 1/6 - الجد / الجدة عند عدم وجود الأب أو الأم';
+ }
+ if(isUncle(deceased,heir)) return 'عصبة - يرث الباقي إذا لم يوجد أقرب منه';
+ if(isNephew(deceased,heir)) return 'عصبة - ابن الأخ يرث عند عدم وجود أقرب';
+ return 'من ذوي الأرحام - يرث إذا لم يوجد صاحب فرض أو عصبة';
+}
+function calcRelation(){
+ let a=getP(sel1), b=getP(sel2); if(!a||!b) return;
+ let relAB=getRelation(a,b); let relBA=getRelation(b,a);
+ relBox.innerHTML=`<div class="box"><b>النتيجة:</b><br>• <b>${a.name}</b> بالنسبة لـ <b>${b.name}</b> هو: <b style="font-size:18px;color:#166534">${relAB}</b><br>• <b>${b.name}</b> بالنسبة لـ <b>${a.name}</b> هو: <b style="font-size:18px;color:#166534">${relBA}</b><br><br><span>مثال: لو اخترت الجد وولد ولده، البرنامج بيقول الجد والحفيد.</span></div>`;
+ // الورثة: نفترض الأول متوفى والثاني وارث، والعكس
+ inheritBox.innerHTML=`<div class="box2"><b>💰 نصيب الورثة:</b><br>• لو توفي <b>${a.name}</b>، فإن <b>${b.name}</b> (${relBA}) يرث: <b>${getInheritShare(a,b)}</b><br><br>• لو توفي <b>${b.name}</b>، فإن <b>${a.name}</b> (${relAB}) يرث: <b>${getInheritShare(b,a)}</b><br><br><small>الحساب حسب أحكام الميراث الإسلامي، وهو حساب تقريبي للتوضيح، والتقسيم النهائي عند القاضي.</small></div>`;
+}
+function showInheritAll(){
+ let d=getP(deadSel.value); if(!d) return;
+ let heirs=DB.people.filter(p=>p.id!==d.id && p.alive==='alive');
+ inheritAllBox.innerHTML=`<div class="box2"><b>ورثة ${d.name} - لو توفي الآن:</b><br>`+heirs.map(h=>`• ${h.name} - ${getRelation(d,h)} - يرث: <b>${getInheritShare(d,h)}</b>`).join('<br')+`</div>`;
+}
+function showExample(){
+ if(DB.people.length>0) return alert('الشجرة فيها ناس، امسحها أولاً لو داير المثال');
+ let g1='1', g2='2', f1='3', m1='4', u1='5', k1='6', s1='7', d1='8';
+ DB.people=[
+  {id:g1,name:'أحمد الجد',gender:'male',father:null,mother:null,spouse:g2,alive:'dead',birth:'1940'},
+  {id:g2,name:'فاطمة الحبوبة',gender:'female',father:null,mother:null,spouse:g1,alive:'dead',birth:'1945'},
+  {id:f1,name:'محمد الأب',gender:'male',father:g1,mother:g2,spouse:m1,alive:'alive',birth:'1970'},
+  {id:m1,name:'مريم الأم',gender:'female',father:null,mother:null,spouse:f1,alive:'alive',birth:'1975'},
+  {id:u1,name:'علي العم',gender:'male',father:g1,mother:g2,spouse:null,alive:'alive',birth:'1972'},
+  {id:k1,name:'زينب العمة',gender:'female',father:g1,mother:g2,spouse:null,alive:'alive',birth:'1974'},
+  {id:s1,name:'يوسف الابن',gender:'male',father:f1,mother:m1,spouse:null,alive:'alive',birth:'2000'},
+  {id:d1,name:'سارة البنت',gender:'female',father:f1,mother:m1,spouse:null,alive:'alive',birth:'2002'},
+ ]; save(); alert('تم إضافة مثال عائلة أحمد ✅ جرب تضغط على الجد وعلى يوسف');
+}
+function saveFamName(){ if(famInput.value){DB.fam=famInput.value; famName.innerText=DB.fam; save();} }
+function exportFam(){let b=new Blob([JSON.stringify(DB)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='family.json';a.click();}
+function importFam(e){let r=new FileReader();r.onload=()=>{DB=JSON.parse(r.result);save();alert('تم الاستيراد ✅')};r.readAsText(e.target.files[0]);}
+function clearFam(){if(confirm('تمسح الشجرة كلها؟')){DB.people=[];sel1=null;sel2=null;save();}}
+function editPerson(id){let p=getP(id);let n=prompt('تعديل الاسم',p.name);if(n!==null)p.name=n;let b=prompt('سنة الميلاد',p.birth||'');if(b!==null)p.birth=b;save();}
+function delPerson(id){if(confirm('تمسح الشخص؟')){DB.people=DB.people.filter(x=>x.id!==id);if(sel1===id)sel1=null;if(sel2===id)sel2=null;save();}}
+function render(){
+ let opts=DB.people.map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+ pFather.innerHTML='<option value="">اختر الأب</option>'+DB.people.filter(p=>p.gender==='male').map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+ pMother.innerHTML='<option value="">اختر الأم</option>'+DB.people.filter(p=>p.gender==='female').map(p=>`<option value="${p.id}">${p.name}</option>`).join('');
+ pSpouse.innerHTML='<option value="">اختر الزوج / الزوجة</option>'+opts;
+ deadSel.innerHTML='<option value="">اختر المتوفى لمعرفة ورثته</option>'+opts;
+ let list=DB.people.filter(p=>!searchP.value||p.name.includes(searchP.value));
+ treeBox.innerHTML=list.map(p=>`<div class="person ${p.gender==='female'?'female':''} ${sel1===p.id||sel2===p.id?'selected':''} ${p.alive==='dead'?'dead':''}" onclick="selectPerson('${p.id}')">${p.gender==='male'?'👨':'👩'}<br><b>${p.name}</b><br><small>${p.alive==='dead'?'متوفى ⚰️':'حي ✅'} ${p.birth||''}</small></div>`).join('')||'لا يوجد أشخاص بعد - أضف شخص أو جرب المثال الجاهز';
+ personList.innerHTML=list.map(p=>`<div class="row"><span>• ${p.name} - ${p.father? 'أبوه: '+(getP(p.father)?.name||''):''} ${p.mother? 'أمه: '+(getP(p.mother)?.name||''):''}</span><span><button class="small edit" onclick="editPerson('${p.id}')">تعديل</button><button class="small del" onclick="delPerson('${p.id}')">حذف</button></span></div>`).join('');
+ if(sel1||sel2){let a=sel1?getP(sel1):null, b=sel2?getP(sel2):null; selBox.innerHTML=`المختار الأول: <b>${a?a.name:'-'}</b> | المختار الثاني: <b>${b?b.name:'-'}</b>`; if(a&&b) calcRelation();} else {selBox.innerHTML='لسه ما اخترت شخصين'; relBox.innerHTML=''; inheritBox.innerHTML='';}
+ famName.innerText=DB.fam;
+}
+render(); show('tree');
+</script></body></html>
