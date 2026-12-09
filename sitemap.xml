@@ -1,12 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- الصفحة الرئيسية - أهم صفحة -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <!-- 1 - الرئيسية - أهم صفحة -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://sindkumtech-lang.github.io/sundkom/logo.png</image:loc>
+      <image:title>سندكم - Sundkom</image:title>
+    </image:image>
   </url>
+
+  <!-- 2 - صفحة الزباين -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/index.html</loc>
     <lastmod>2026-12-09</lastmod>
@@ -14,7 +20,7 @@
     <priority>1.0</priority>
   </url>
 
-  <!-- صفحة كل الروابط -->
+  <!-- 3 - كل الروابط -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/links.html</loc>
     <lastmod>2026-12-09</lastmod>
@@ -22,25 +28,31 @@
     <priority>0.9</priority>
   </url>
 
-  <!-- صفحات الزباين الأساسية -->
+  <!-- 4 - إدارة أعمالي -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/my-day.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
   </url>
+
+  <!-- 5 - شجرة العائلة -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/family.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 6 - الخدمات -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/services.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 7 - صفحة سندكم -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/sanadkom.html</loc>
     <lastmod>2026-12-09</lastmod>
@@ -48,25 +60,31 @@
     <priority>0.8</priority>
   </url>
 
-  <!-- المحاسبة الكاملة -->
+  <!-- 8 - المحاسبة الأساسية -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/accounting.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+
+  <!-- 9 - محاسبة V1 -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/v1-final.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+
+  <!-- 10 - محاسبة V2 -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/v2-kamel.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
+
+  <!-- 11 - محاسبة V3 - الأحدث -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/v3.html</loc>
     <lastmod>2026-12-09</lastmod>
@@ -74,19 +92,27 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- صفحة المدير - أولوية قليلة عشان ما تظهر في قوقل -->
-  <url>
-    <loc>https://sindkumtech-lang.github.io/sundkom/Admin.html</loc>
-    <lastmod>2026-12-09</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.3</priority>
-  </url>
-
-  <!-- صفحة احتياطية -->
+  <!-- 12 - صفحة الزباين الاحتياطية -->
   <url>
     <loc>https://sindkumtech-lang.github.io/sundkom/index0.html</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+
+  <!-- 13 - صفحة 404 - صفحة الخطأ -->
+  <url>
+    <loc>https://sindkumtech-lang.github.io/sundkom/404.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.2</priority>
+  </url>
+
+  <!-- 14 - صفحة المدير - أولوية قليلة عشان ما تظهر في قوقل -->
+  <url>
+    <loc>https://sindkumtech-lang.github.io/sundkom/Admin.html</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.3</priority>
   </url>
 </urlset>
