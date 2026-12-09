@@ -13,7 +13,11 @@
 
 <div class="card"><h3 style="margin:0">📋 القائمة</h3><div id="mainList"></div></div>
 
-<div class="card" style="border:2px solid #166534"><h3 style="margin:0">📊 الجملة</h3><br><div class="grid"><div class="box green">وارد<b id="sIn">0</b></div><div class="box red">منصرف<b id="sOut">0</b></div><div class="box blue">متبقي<b id="sRem">0</b></div><div class="box purple">وارد بنكك+كاش<b id="sInBC">0</b></div><div class="box gold">منصرف بنكك+كاش<b id="sOutBC">0</b></div><div class="box" style="background:#0f172a">آخر حركة<b id="lastM" style="font-size:12px">-</b></div></div></div>
+<div class="card" style="border:2px solid #166534"><h3 style="margin:0">📊 الجملة</h3><br>
+<div class="grid"><div class="box green">وارد<b id="sIn">0</b></div><div class="box red">منصرف<b id="sOut">0</b></div><div class="box blue">متبقي<b id="sRem">0</b></div><div class="box" style="background:#0f172a">آخر حركة<b id="lastM" style="font-size:12px">-</b></div></div>
+<div style="margin-top:10px;background:#fef3c7;padding:10px;border-radius:10px"><b>💳 بنكك لوحده:</b><div class="grid" style="margin-top:6px"><div class="box green">وارد<b id="sInB">0</b></div><div class="box red">منصرف<b id="sOutB">0</b></div><div class="box blue">متبقي<b id="sRemB">0</b></div></div></div>
+<div style="margin-top:10px;background:#dcfce7;padding:10px;border-radius:10px"><b>💵 كاش لوحده:</b><div class="grid" style="margin-top:6px"><div class="box green">وارد<b id="sInC">0</b></div><div class="box red">منصرف<b id="sOutC">0</b></div><div class="box blue">متبقي<b id="sRemC">0</b></div></div></div>
+</div>
 
 <div class="card"><div style="display:flex;gap:6px"><button class="btn" style="background:#2563eb;flex:1" onclick="exportAll()">📤 نسخ</button><button class="btn" style="background:#dc2626;flex:1" onclick="clearAll()">🗑️ مسح الكل</button></div></div>
 <div style="text-align:center;color:#888;font-size:12px">سندكم - الحصاحيصا</div>
@@ -44,7 +48,9 @@ document.getElementById('todayTxt').innerText=new Date().toLocaleDateString('ar-
 document.getElementById('mainList').innerHTML=D.t.length?`<table><tr><th>اليوم + التاريخ</th><th>الحساب</th><th>وارد</th><th>منصرف</th><th>متبقي</th><th></th></tr>${D.t.map(t=>`<tr><td><b>${t.day}</b><br>${t.date}</td><td><b>${t.kind} | ${t.acc}</b><br><small>${t.det}</small></td><td style="color:#16a34a;font-weight:800">${t.type==='in'?fmt(t.amt):'-'}</td><td style="color:#dc2626;font-weight:800">${t.type==='out'?fmt(t.amt):'-'}</td><td><b>${fmt(D.t.filter(x=>x.kind===t.kind&&x.acc===t.acc&&D.t.indexOf(x)<=D.t.indexOf(t)).reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0))}</b></td><td><button class="small edit" onclick="editT(${t.id})">✏️</button><button class="small del" onclick="delT(${t.id})">🗑️</button></td></tr>`).join('')}</table>`:'<p>لا توجد حركات</p>';
 let inA=D.t.filter(x=>x.type==='in'),outA=D.t.filter(x=>x.type==='out');
 document.getElementById('sIn').innerText=fmt(sum(inA));document.getElementById('sOut').innerText=fmt(sum(outA));document.getElementById('sRem').innerText=fmt(sum(inA)-sum(outA));
-document.getElementById('sInBC').innerText=fmt(sum(inA.filter(x=>x.kind==='بنكك'||x.kind==='كاش')));document.getElementById('sOutBC').innerText=fmt(sum(outA.filter(x=>x.kind==='بنكك'||x.kind==='كاش')));
+let inB=inA.filter(x=>x.kind==='بنكك'),outB=outA.filter(x=>x.kind==='بنكك'),inC=inA.filter(x=>x.kind==='كاش'),outC=outA.filter(x=>x.kind==='كاش');
+document.getElementById('sInB').innerText=fmt(sum(inB));document.getElementById('sOutB').innerText=fmt(sum(outB));document.getElementById('sRemB').innerText=fmt(sum(inB)-sum(outB));
+document.getElementById('sInC').innerText=fmt(sum(inC));document.getElementById('sOutC').innerText=fmt(sum(outC));document.getElementById('sRemC').innerText=fmt(sum(inC)-sum(outC));
 let last=[...D.t].sort((a,b)=>b.date.localeCompare(a.date))[0];document.getElementById('lastM').innerHTML=last?`${last.day} - ${last.date} - ${fmt(last.amt)}`:'-';
 let accs=[...new Set(D.t.map(x=>x.kind+' | '+x.acc))];let sel=document.getElementById('accSel');let cur=sel.value;sel.innerHTML=accs.map(k=>`<option>${k}</option>`).join('');if(accs.includes(cur))sel.value=cur;
 }
