@@ -1,80 +1,37 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>المدير - سندكم</title>
-<style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
-header{background:#0f172a;color:#fff;padding:16px;text-align:center}
-main{padding:12px;max-width:800px;margin:auto}
-.card{background:#fff;border-radius:14px;padding:14px;margin-bottom:12px}
-input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin-top:6px}
-.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px;cursor:pointer}
-a{color:#0f766e;font-weight:bold;text-decoration:none}
-.accLink{display:block;background:#0f766e;color:#fff !important;text-align:center;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;font-size:17px;margin-top:10px}
-</style>
-</head>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة المدير - سندكم | Admin</title>
+<link rel="stylesheet" href="style.css">
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;color:#fff;margin:0;padding:12px}header{background:#dc2626;padding:18px;border-radius:14px;text-align:center}.card{background:#1e293b;padding:16px;border-radius:14px;margin:12px 0}.bigBtn{display:flex;gap:12px;align-items:center;background:#fff;color:#000;border:3px solid #f59e0b;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;text-align:right;width:100%;font-family:inherit}.bigBtn .icon{font-size:32px;min-width:50px;text-align:center}.bigBtn b{font-size:16px;display:block}.bigBtn small{color:#555;font-size:12px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff;color:#000}button.btn{background:#dc2626;color:#fff;border:0;padding:13px;border-radius:10px;cursor:pointer;font-weight:700;width:100%;margin-top:6px}.small{padding:9px 12px;border:0;border-radius:9px;color:#fff;cursor:pointer;font-weight:700;margin:3px;font-size:13px}.edit{background:#f59e0b}.del{background:#dc2626}.blue{background:#2563eb}.green{background:#16a34a}.gray{background:#64748b}.catTitle{background:#dc2626;color:#fff;padding:8px 12px;border-radius:10px;margin:14px 0 6px;font-weight:800}</style></head>
 <body>
-<header><h1 style="margin:0">👑 المدير - سندكم</h1><p style="margin:4px 0 0"><a href="index.html" style="color:#fff">⬅️ الرجوع للرئيسية</a></p></header>
-<main>
-<div class="card"><h3 style="margin:0">🔐 دخول المدير - 0905 فقط</h3><p style="font-size:13px;color:#64748b">1234 اتلغت نهائياً</p>
-<input id="adminPassFull" type="password" placeholder="اكتب 0905">
-<button class="add" style="background:#0f172a" onclick="checkAdminPass()">🔓 دخول المدير</button>
-</div>
-<div id="adminPanelFull" style="display:none">
-<div class="card" style="border:2px solid #0f766e;background:#ecfdf5">
-<h3 style="margin:0">📒 سندكم المحاسبة الكاملة</h3>
-<p style="font-size:13px;color:#475569">التقرير الكامل، المصاريف، الدخل، الأرباح، الديون، بنكك وكاش.</p>
-<a class="accLink" href="accounting.html">📒 افتح سندكم المحاسبة الكاملة ➡️</a>
-</div>
-<div class="card"><h3 style="margin:0">📊 داشبورد</h3>
-<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">
-<div style="background:#dcfce7;padding:12px;border-radius:12px">💰 الدخل<br><b id="admIncome" style="font-size:20px">0</b></div>
-<div style="background:#fee2e2;padding:12px;border-radius:12px">🛠️ المصاريف<br><b id="admExp" style="font-size:20px">0</b></div>
-<div style="background:#dbeafe;padding:12px;border-radius:12px">✅ الربح<br><b id="admProfit" style="font-size:20px">0</b></div>
-<div style="background:#fef3c7;padding:12px;border-radius:12px">📦 الطلبات<br><b id="admOrders" style="font-size:20px">0</b></div>
-</div>
-<button class="add" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let inc=0,exp=0;a.forEach(x=>{if(x.t=='مصروف'||x.t=='راتب')exp+=x.amt;else inc+=x.amt;});document.getElementById('admIncome').innerText=inc.toLocaleString();document.getElementById('admExp').innerText=exp.toLocaleString();document.getElementById('admProfit').innerText=(inc-exp).toLocaleString();document.getElementById('admOrders').innerText=o.length;alert('تم تحديث الداشبورد ✅')">🔄 تحديث الداشبورد</button>
-<button class="add" style="background:#25D366" onclick="window.open('https://wa.me/249905662093?text='+encodeURIComponent('تقرير سندكم 📊\nالدخل: '+document.getElementById('admIncome').innerText+'\nالربح: '+document.getElementById('admProfit').innerText),'_blank')">📤 إرسال تقرير واتساب</button>
-</div>
-<div class="card"><h3 style="margin:0">📦 الطلبات</h3>
-<input id="admOName" placeholder="اسم الزبون"><input id="admOPhone" placeholder="تلفون"><input id="admOService" placeholder="الخدمة"><input id="admOPrice" type="number" placeholder="السعر">
-<select id="admOStatus"><option>🆕 جديد</option><option>⏳ قيد التنفيذ</option><option>✅ تم</option><option>❌ ملغي</option></select>
-<button class="add" onclick="let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let n=document.getElementById('admOName').value;let p=Number(document.getElementById('admOPrice').value||0);if(!n||!p)return alert('اكتب الاسم والسعر');o.unshift({n:n,ph:document.getElementById('admOPhone').value,s:document.getElementById('admOService').value,p:p,st:document.getElementById('admOStatus').value});localStorage.setItem('v2_orders',JSON.stringify(o));['admOName','admOPhone','admOService','admOPrice'].forEach(id=>document.getElementById(id).value='');document.getElementById('admOrderShow').click();alert('تم ✅')">➕ إضافة طلب</button>
-<input id="admSearch" placeholder="🔍 ابحث بالاسم أو التلفون" oninput="document.getElementById('admOrderShow').click()">
-<button id="admOrderShow" class="add" style="background:#0f172a" onclick="let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let q=(document.getElementById('admSearch').value||'').toLowerCase();let h='';o.forEach(x=>{if(q&&!(x.n.toLowerCase().includes(q)||x.ph.includes(q)))return;h+='<div style=background:#f8fafc;padding:10px;border-radius:10px;margin-top:8px><b>👤 '+x.n+'</b> - '+x.st+'<br>📞 '+x.ph+' | 🛠️ '+x.s+' | 💰 '+x.p.toLocaleString()+'</div>'});document.getElementById('admOrderList').innerHTML=h||'لا توجد طلبات';">📦 عرض الطلبات</button>
-<div id="admOrderList"></div></div>
-<div class="card"><h3 style="margin:0">💰 الحسابات</h3>
-<select id="admAType"><option value="دخل">💰 دخل</option><option value="مصروف">🛠️ مصروف</option><option value="بنكك">🏦 بنكك</option><option value="كاش">💵 كاش</option><option value="راتب">👷 راتب صنايعي</option></select>
-<input id="admAAmt" type="number" placeholder="المبلغ"><input id="admADesc" placeholder="البيان">
-<button class="add" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let amt=Number(document.getElementById('admAAmt').value||0);if(!amt)return alert('اكتب المبلغ');a.push({t:document.getElementById('admAType').value,amt:amt,d:document.getElementById('admADesc').value||'بدون بيان'});localStorage.setItem('sundkom_acc',JSON.stringify(a));document.getElementById('admAAmt').value='';document.getElementById('admADesc').value='';document.getElementById('admAccShow').click();alert('تم ✅')">➕ إضافة عملية</button>
-<button id="admAccShow" class="add" style="background:#0f172a" onclick="let a=JSON.parse(localStorage.getItem('sundkom_acc')||'[]');let inc=0,exp=0,h='';a.forEach(x=>{if(x.t=='مصروف'||x.t=='راتب')exp+=x.amt;else inc+=x.amt;h+='<div style=display:flex;justify-content:space-between;background:#f8fafc;padding:8px;border-radius:8px;margin-top:6px><span>'+x.t+' - '+x.d+'</span><b>'+x.amt.toLocaleString()+'</b></div>'});document.getElementById('admAccSum').innerHTML='الدخل: <b>'+inc.toLocaleString()+'</b> | المصاريف: <b>'+exp.toLocaleString()+'</b><br><b>الربح: '+(inc-exp).toLocaleString()+'</b>';document.getElementById('admAccList').innerHTML=h||'لا توجد عمليات';">📊 عرض الحسابات</button>
-<div id="admAccSum" style="background:#f1f5f9;padding:12px;border-radius:10px;margin-top:10px"></div><div id="admAccList"></div></div>
-<div class="card"><h3 style="margin:0">👥 العملاء والديون</h3>
-<input id="admDName" placeholder="اسم الزبون المدين"><input id="admDAmt" type="number" placeholder="مبلغ الدين">
-<button class="add" style="background:#f59e0b" onclick="let d=JSON.parse(localStorage.getItem('sundkom_debt')||'[]');let n=document.getElementById('admDName').value;let amt=Number(document.getElementById('admDAmt').value||0);if(!n||!amt)return alert('اكتب الاسم والمبلغ');d.push({n:n,amt:amt});localStorage.setItem('sundkom_debt',JSON.stringify(d));document.getElementById('admDName').value='';document.getElementById('admDAmt').value='';document.getElementById('admCustShow').click();alert('تم ✅')">➕ تسجيل دين</button>
-<button id="admCustShow" class="add" style="background:#0f172a" onclick="let d=JSON.parse(localStorage.getItem('sundkom_debt')||'[]');let o=JSON.parse(localStorage.getItem('v2_orders')||'[]');let tot=0,h='<b>📒 الديون:</b>';d.forEach(x=>{tot+=x.amt;h+='<div style=background:#fef3c7;padding:8px;border-radius:8px;margin-top:6px>👤 '+x.n+' - <b>'+x.amt.toLocaleString()+'</b></div>'});h+='<div><b>إجمالي الديون: '+tot.toLocaleString()+'</b></div><hr><b>👥 عملاء: '+o.length+'</b>';o.forEach(x=>{h+='<div style=background:#f8fafc;padding:8px;border-radius:8px;margin-top:6px>👤 '+x.n+' - '+x.ph+'</div>'});document.getElementById('admCustList').innerHTML=h;">👁️ عرض العملاء والديون</button>
-<div id="admCustList"></div></div>
-<div class="card"><h3 style="margin:0">⚙️ التحكم</h3>
-<input id="admSiteName" value="سندكم لخدمات"><input id="admWa" value="249905662093"><input id="admColor" type="color" value="#0f766e"><input id="admAd" placeholder="إعلان أعلى الموقع">
-<button class="add" onclick="let s={name:document.getElementById('admSiteName').value,wa:document.getElementById('admWa').value,color:document.getElementById('admColor').value,ad:document.getElementById('admAd').value};localStorage.setItem('sundkom_settings',JSON.stringify(s));document.getElementById('admPreview').innerHTML='<div style=background:'+s.color+';color:#fff;padding:12px;border-radius:10px;text-align:center><b>'+s.name+'</b><br>'+s.ad+'</div>';alert('تم حفظ الإعدادات ✅')">💾 حفظ الإعدادات</button>
-<div id="admPreview" style="margin-top:10px"></div></div>
-<div class="card"><h3 style="margin:0">💻 محرر الكود - إضافة بدون حذف</h3>
-<textarea id="customCodeInput" rows="5" placeholder="الصق الكود الجديد هنا..."></textarea>
-<button class="add" style="background:#0f172a" onclick="let cur=localStorage.getItem('sundkom_custom')||'';let nw=document.getElementById('customCodeInput').value;localStorage.setItem('sundkom_custom',cur+'\n'+nw);document.getElementById('customCodeOutput').innerHTML=cur+'\n'+nw;alert('تمت الإضافة بدون حذف القديم ✅')">➕ إضافة الكود بدون حذف القديم</button>
-<div id="customCodeOutput"></div></div>
-<div class="card"><h3 style="margin:0">🔗 روابط سريعة للمدير</h3>
-<a class="accLink" href="accounting.html" style="background:#0f172a">📒 المحاسبة الكاملة</a>
-<a class="accLink" href="index.html" style="background:#64748b">🏠 الرئيسية - كما يراها الزبون</a>
-<a class="accLink" href="services.html" style="background:#64748b">🛠️ صفحة الخدمات</a>
-<p>🌐 sindkumtech-lang.github.io/sundkom/<br>📘 facebook.com/61594656226081<br>💬 0905662093 - 0900766688</p>
-<button class="add" style="background:#ef4444" onclick="if(confirm('تمسح كل البيانات؟')){localStorage.removeItem('sundkom_acc');localStorage.removeItem('v2_orders');localStorage.removeItem('sundkom_debt');alert('تم المسح')}">🗑️ مسح كل البيانات</button></div>
-</div>
-</main>
+<header><h1 style="margin:0">🔐 لوحة المدير - سندكم</h1><p>انت المدير - هنا بتتحكم في كل الصفحات</p><button onclick="window.location.href='index.html'" style="background:#fff;color:#dc2626;border:0;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;width:100%">◀️ رجوع لصفحة الزباين</button></header>
+<div class="card"><h3 style="margin:0">➕ إضافة رابط جديد</h3>
+<input id="fTitle" placeholder="اسم الزر - مثال: صفحة المبيعات"><input id="fUrl" placeholder="الرابط - مثال: sales.html"><input id="fDesc" placeholder="وصف قصير">
+<div style="display:flex;gap:8px"><select id="fIcon" style="flex:1"><option value="📋">📋</option><option value="🌳">🌳</option><option value="💰">💰</option><option value="🏪">🏪</option><option value="📊">📊</option><option value="⏰">⏰</option><option value="🛠️">🛠️</option><option value="🔐">🔐</option><option value="📄">📄</option></select><select id="fColor" style="flex:1"><option value="#166534">أخضر</option><option value="#f59e0b">ذهبي</option><option value="#2563eb">أزرق</option><option value="#7c3aed">بنفسجي</option><option value="#dc2626">أحمر</option></select><select id="fCat" style="flex:1"><option value="⭐ أساسية">⭐ أساسية</option><option value="💰 محاسبة">💰 محاسبة</option><option value="⏰ سريعة">⏰ سريعة</option><option value="📦 أخرى">📦 أخرى</option></select></div>
+<input type="hidden" id="fEditId" value=""><button class="btn" onclick="saveLink()">💾 حفظ الرابط</button></div>
+<div class="card"><h3 style="margin:0">📊 إحصائيات:</h3><div id="stats"></div><div style="margin-top:10px"><button class="small blue" onclick="exportLinks()">📤 نسخ كل الروابط</button><button class="small gray" onclick="resetLinks()">🔄 رجع الأصلي</button></div></div>
+<div class="card"><h3 style="margin:0">🧭 كل روابط الموقع:</h3><div id="linksBox"></div></div>
 <script>
-localStorage.removeItem('sundkom_admin_pass');
-function checkAdminPass(){let e=document.getElementById('adminPassFull').value;if(e==='0905'){document.getElementById('adminPanelFull').style.display='block';alert('أهلا بيك يا مدير ✅');}else alert('كلمة السر غلط - 0905 فقط');}
+let DEFAULT_LINKS=[
+{id:'d1',title:'إدارة أعمالي اليومية',url:'my-day.html',desc:'أعمالك بالزمن، تراكمية، تقارير',icon:'📋',color:'#f59e0b',cat:'⭐ أساسية'},
+{id:'d2',title:'شجرة العائلة',url:'family.html',desc:'أهلك، المخطط، القرابة',icon:'🌳',color:'#166534',cat:'⭐ أساسية'},
+{id:'d3',title:'المحاسبة الكاملة',url:'accounting.html',desc:'المحاسبة الأساسية',icon:'💰',color:'#f59e0b',cat:'💰 محاسبة'},
+{id:'d4',title:'محاسبة V1 - دفتر الأستاذ',url:'v1-final.html',desc:'لوحة - حسابات - قيود (دفتر الأستاذ) - تقارير - إعدادات',icon:'📒',color:'#64748b',cat:'💰 محاسبة'},
+{id:'d5',title:'محاسبة V2 كاملة',url:'v2-kamel.html',desc:'لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول) - تقارير - إعدادات',icon:'📗',color:'#64748b',cat:'💰 محاسبة'},
+{id:'d6',title:'محاسبة V3 - الأحدث',url:'v3.html',desc:'لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول - موازنة) - تقارير - إعدادات',icon:'📘',color:'#16a34a',cat:'💰 محاسبة'},
+{id:'d7',title:'الخدمات',url:'services.html',desc:'كل خدمات سندكم',icon:'🛠️',color:'#2563eb',cat:'⭐ أساسية'},
+{id:'d8',title:'صفحة سندكم',url:'sanadkom.html',desc:'صفحة سندكم',icon:'🏠',color:'#7c3aed',cat:'⭐ أساسية'},
+{id:'d9',title:'كل الروابط',url:'links.html',desc:'30 رابط مرتبة',icon:'🔗',color:'#166534',cat:'⭐ أساسية'},
+];
+let LINKS=JSON.parse(localStorage.getItem('SUNDKOM_LINKS')||'null')||DEFAULT_LINKS;
+function go(u){window.location.href=u;}
+function saveLinks(){localStorage.setItem('SUNDKOM_LINKS',JSON.stringify(LINKS));render();}
+function saveLink(){let t=document.getElementById('fTitle').value.trim(),u=document.getElementById('fUrl').value.trim();if(!t||!u) return alert('اكتب الاسم والرابط');let id=document.getElementById('fEditId').value;let d={title:t,url:u,desc:document.getElementById('fDesc').value,icon:document.getElementById('fIcon').value,color:document.getElementById('fColor').value,cat:document.getElementById('fCat').value};if(id){let l=LINKS.find(x=>x.id===id);if(l)Object.assign(l,d);}else{d.id='u'+Date.now();LINKS.push(d);}document.getElementById('fTitle').value='';document.getElementById('fUrl').value='';document.getElementById('fDesc').value='';document.getElementById('fEditId').value='';saveLinks();alert('✅ تم الحفظ');}
+function editLink(id){let l=LINKS.find(x=>x.id===id);if(!l)return;document.getElementById('fEditId').value=id;document.getElementById('fTitle').value=l.title;document.getElementById('fUrl').value=l.url;document.getElementById('fDesc').value=l.desc||'';document.getElementById('fIcon').value=l.icon;document.getElementById('fColor').value=l.color;document.getElementById('fCat').value=l.cat;window.scrollTo({top:0,behavior:'smooth'});}
+function deleteLink(id){if(!confirm('متأكد تمسح؟'))return;LINKS=LINKS.filter(x=>x.id!==id);saveLinks();}
+function resetLinks(){if(!confirm('ترجع الأصلي؟'))return;LINKS=[...DEFAULT_LINKS];saveLinks();}
+function exportLinks(){let txt=JSON.stringify(LINKS,null,2);navigator.clipboard.writeText(txt).then(()=>alert('✅ تم النسخ')).catch(()=>prompt('انسخ:',txt));}
+function render(){let cats=[...new Set(LINKS.map(l=>l.cat))];let h='';cats.forEach(c=>{h+=`<div class="catTitle">${c} (${LINKS.filter(l=>l.cat===c).length})</div>`;h+=LINKS.filter(l=>l.cat===c).map(l=>`<div class="bigBtn" style="border-color:${l.color}"><span class="icon">${l.icon}</span><span style="flex:1;cursor:pointer" onclick="go('${l.url}')"><b>${l.title}</b><small>${l.desc||''}<br>🔗 ${l.url}</small></span><span><button class="small edit" onclick="editLink('${l.id}')">✏️</button><button class="small del" onclick="deleteLink('${l.id}')">🗑️</button></span></div>`).join('');});document.getElementById('linksBox').innerHTML=h;let fam=JSON.parse(localStorage.getItem('FAMILY_EASY')||'{"people":[]}');let day=JSON.parse(localStorage.getItem('MY_DAY')||'{"tasks":[]}');document.getElementById('stats').innerHTML=`🔗 روابط: ${LINKS.length} | 🌳 العائلة: ${fam.people.length} | 📋 أعمال: ${day.tasks.length}`;}
+render();
 </script>
-</body>
-  </html>
+<script src="main.js"></script>
+</body></html>
