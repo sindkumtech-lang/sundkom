@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sindkumtech-lang.github.io/sundkom/sitemap.xml
