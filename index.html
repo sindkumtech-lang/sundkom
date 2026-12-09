@@ -1,25 +1,44 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>سندكم - للزباين | Sundkom</title>
-<link rel="stylesheet" href="style.css">
 <style>*{box-sizing:border-box;font-family:system-ui}body{background:#fefce8;margin:0;padding:12px}header{background:#166534;color:#fff;padding:22px;border-radius:16px;text-align:center}header img{width:80px;height:80px;border-radius:50%;background:#fff;object-fit:cover}header h1{margin:8px 0 0;font-size:26px}.card{background:#fff;padding:16px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #ddd}.bigBtn{display:flex;gap:12px;align-items:center;background:#fff;border:3px solid #166534;border-radius:16px;padding:14px;margin:10px 0;cursor:pointer;text-align:right;width:100%;font-family:inherit}.bigBtn .icon{font-size:40px;min-width:55px;text-align:center}.bigBtn b{font-size:18px;display:block}.bigBtn small{color:#555;font-size:13px}.catTitle{background:#166534;color:#fff;padding:8px 12px;border-radius:10px;margin:14px 0 6px;font-weight:800}.badge{background:#dc2626;color:#fff;padding:2px 8px;border-radius:20px;font-size:12px}.badge.green{background:#16a34a}.footer{text-align:center;color:#777;font-size:13px;margin:20px 0}</style></head>
 <body>
 <header><img src="logo.png" onerror="this.style.display='none'"><h1>🏠 سندكم لخدمات</h1><p id="todayTxt"></p><p>أهلاً بيك - اختار الخدمة الدايرها 👇</p></header>
 <div class="card">
 <div class="catTitle">⭐ خدماتك اليومية</div>
-<button class="bigBtn" style="border-color:#166534" onclick="go('my-day.html')"><span class="icon">📋</span><span style="flex:1"><b>إدارة أعمالي اليومية</b><small>أعمالك مرتبة بالزمن، تراكمية، متابعة، تقارير، أعمال الأغنياء</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#166534" onclick="go('family.html')"><span class="icon">🌳</span><span style="flex:1"><b>شجرة العائلة <span class="badge green" id="countFamily">...</span></b><small>أهلك، المخطط، القرابة، الورثة</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#2563eb" onclick="go('services.html')"><span class="icon">🛠️</span><span style="flex:1"><b>خدمات سندكم</b><small>كل خدماتنا</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#7c3aed" onclick="go('sanadkom.html')"><span class="icon">🏠</span><span style="flex:1"><b>صفحة سندكم</b><small>تعرف علينا</small></span><span>▶️</span></button>
-<div class="catTitle">💰 المحاسبة - اختار النسخة</div>
-<button class="bigBtn" style="border-color:#f59e0b" onclick="go('accounting.html')"><span class="icon">💰</span><span style="flex:1"><b>المحاسبة الكاملة</b><small>accounting.html</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#94a3b8" onclick="go('v1-final.html')"><span class="icon">📒</span><span style="flex:1"><b>محاسبة V1</b><small>لوحة - حسابات - قيود (دفتر الأستاذ) - تقارير - إعدادات</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#94a3b8" onclick="go('v2-kamel.html')"><span class="icon">📗</span><span style="flex:1"><b>محاسبة V2 كاملة</b><small>لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول) - تقارير - إعدادات</small></span><span>▶️</span></button>
-<button class="bigBtn" style="border-color:#16a34a" onclick="go('v3.html')"><span class="icon">📘</span><span style="flex:1"><b>محاسبة V3 - الأحدث ⭐</b><small>لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول - موازنة) - تقارير - إعدادات</small></span><span>▶️</span></button>
-<div class="catTitle">🔗 روابط النظام</div>
-<button class="bigBtn" style="border-color:#166534" onclick="go('links.html')"><span class="icon">🔗</span><span style="flex:1"><b>كل الروابط - links.html</b><small>30 رابط مرتبة</small></span><span>▶️</span></button>
+
+<button class="bigBtn" style="border-color:#166534" onclick="go('my-day.html')"><span class="icon">📋</span><span style="flex:1"><b>إدارة أعمالي اليومية</b><small>أعمالك مرتبة بالزمن، تراكمية، متابعة، تقارير، أعمال الأغنياء</small><br><small>👆 اضغط هنا للدخول</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#166534" onclick="go('family.html')"><span class="icon">🌳</span><span style="flex:1"><b>شجرة العائلة <span class="badge green" id="countFamily">...</span></b><small>أهلك، المخطط، القرابة، الورثة</small><br><small>👆 اضغط هنا للدخول</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#2563eb" onclick="go('services.html')"><span class="icon">🛠️</span><span style="flex:1"><b>خدمات سندكم</b><small>كل خدماتنا</small><br><small>👆 اضغط هنا</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#7c3aed" onclick="go('sanadkom.html')"><span class="icon">🏠</span><span style="flex:1"><b>صفحة سندكم</b><small>تعرف علينا</small><br><small>👆 اضغط هنا</small></span><span style="font-size:28px">▶️</span></button>
+<div class="catTitle">💰 المحاسبة - اختار النسخة المناسبة ليك</div>
+
+<button class="bigBtn" style="border-color:#f59e0b" onclick="go('accounting.html')"><span class="icon">💰</span><span style="flex:1"><b>المحاسبة الكاملة - سندكم</b><small>accounting.html - النسخة الأساسية</small><br><small>👆 اضغط هنا</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#94a3b8" onclick="go('v1-final.html')"><span class="icon">📒</span><span style="flex:1"><b>محاسبة V1</b><small>لوحة - حسابات - قيود (دفتر الأستاذ) - تقارير - إعدادات</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#94a3b8" onclick="go('v2-kamel.html')"><span class="icon">📗</span><span style="flex:1"><b>محاسبة V2 كاملة</b><small>لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول) - تقارير - إعدادات</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#16a34a" onclick="go('v3.html')"><span class="icon">📘</span><span style="flex:1"><b>محاسبة V3 - الأحدث ⭐</b><small>لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول - موازنة) - تقارير - إعدادات</small></span><span style="font-size:28px">▶️</span></button>
+
+<div class="catTitle">⏰ روابط سريعة - داخل إدارة الأعمال</div>
+
+<button class="bigBtn" style="border-color:#2563eb" onclick="go('my-day.html#now')"><span class="icon">⏰</span><span style="flex:1"><b>شنو المناسب هسي؟</b><small>my-day.html#now - حسب الساعة الآن</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#7c3aed" onclick="go('my-day.html#rich')"><span class="icon">💰</span><span style="flex:1"><b>أعمال الأغنياء</b><small>my-day.html#rich - 30 عمل</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#2563eb" onclick="go('my-day.html#report')"><span class="icon">📊</span><span style="flex:1"><b>تقارير التنفيذ</b><small>my-day.html#report - تقرير اليوم والأسبوع</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#ea580c" onclick="go('my-day.html#follow')"><span class="icon">👀</span><span style="flex:1"><b>قائمة المتابعة</b><small>my-day.html#follow - المتأخرة والشغال فيها</small></span><span style="font-size:28px">▶️</span></button>
+
+<button class="bigBtn" style="border-color:#166534" onclick="go('links.html')"><span class="icon">🔗</span><span style="flex:1"><b>كل الروابط - links.html</b><small>30 رابط مرتبة من الأساسية للفرعية</small></span><span style="font-size:28px">▶️</span></button>
 </div>
-<div class="card"><h3 style="margin:0">📊 ملخص سريع:</h3><div id="summary"></div></div>
-<div class="footer">سندكم - sindkumtech-lang.github.io/sundkom • <a href="Admin.html" style="color:#999">دخول المدير</a></div>
+
+<div class="card"><h3 style="margin:0">📊 ملخص سريع - محدث تلقائياً:</h3><div id="summary" style="margin-top:10px"></div></div>
+
+<div class="footer">سندكم لخدمات - sindkumtech-lang.github.io/sundkom • <a href="Admin.html" style="color:#999">دخول المدير</a></div>
 <script>
 function go(u){window.location.href=u;}
 function todayStr(d=new Date()){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
@@ -28,7 +47,5 @@ let day=JSON.parse(localStorage.getItem('MY_DAY')||'{"tasks":[]}');
 let today=todayStr();let tt=day.tasks.filter(t=>t.date===today);let dn=tt.filter(t=>t.status==='done').length;
 document.getElementById('todayTxt').innerText=new Date().toLocaleDateString('ar-SD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 document.getElementById('countFamily').innerText=fam.people.length+' شخص';
-document.getElementById('summary').innerHTML=`🌳 العائلة: ${fam.people.length} شخص | 📋 أعمال اليوم: ${tt.length} - ${dn} تم ✅ - ${tt.length-dn} باقي`;
-</script>
-<script src="main.js"></script>
-</body></html>
+document.getElementById('summary').innerHTML=`🌳 <b>شجرة العائلة (family.html):</b> ${fam.people.length} شخص<br>📋 <b>أعمال اليوم (my-day.html):</b> ${tt.length} عمل - ${dn} تم ✅ - ${tt.length-dn} باقي ⏳<br>🔁 <b>التراكمي:</b> ${day.tasks.reduce((a,t)=>a+(t.doneCount||0),0)} مرة`;
+</script></body></html>
