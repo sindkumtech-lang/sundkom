@@ -1,0 +1,80 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حياتي - إدارة ذكية</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#f0fdf4;margin:0;padding:10px}header{background:linear-gradient(135deg,#166534,#22c55e);color:#fff;padding:16px;border-radius:16px;text-align:center}header h1{margin:0}header p{margin:4px 0 0;color:#dcfce7}.card{background:#fff;padding:12px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px #ddd}.tabs{display:flex;gap:5px;overflow-x:auto;padding:5px 0}.tabs button{flex:1;white-space:nowrap;padding:9px;background:#e5e7eb;color:#000;font-size:13px}.tabs button.on{background:#166534;color:#fff}input,select,textarea{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:9px;font-size:14px}button{padding:8px;border:0;border-radius:8px;font-weight:700;cursor:pointer;color:#fff;font-size:13px}.btn{width:100%}.small{padding:4px 7px;font-size:11px}.del{background:#dc2626}.green{background:#16a34a}.blue{background:#2563eb}.gold{background:#d97706}.purple{background:#7c3aed}.gray{background:#6b7280}.box{padding:10px;border-radius:10px;text-align:center;color:#fff}.box b{font-size:20px;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}.bar{background:#e5e7eb;height:10px;border-radius:10px;overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:#22c55e}.habit{display:flex;align-items:center;justify-content:space-between;padding:8px;border-bottom:1px solid #eee}.habit b{font-size:15px}.done{text-decoration:line-through;color:#888}.moodBtn{font-size:24px;padding:8px;background:#f8fafc;border:2px solid #eee;border-radius:12px}.moodBtn.on{border-color:#22c55e;background:#dcfce7}.hidden{display:none}.flex{display:flex;gap:5px}.quote{background:#fef9c3;padding:10px;border-radius:10px;text-align:center;font-weight:700}</style></head>
+<body>
+<header><h1>🌿 حياتي</h1><p id="todayTxt"></p><p id="hijriTxt" style="font-size:12px"></p><div class="quote" id="quoteTxt" style="margin-top:8px;color:#000"></div></header>
+<div class="tabs"><button id="t0" class="on" onclick="showTab(0)">🏠 اليوم</button><button id="t1" onclick="showTab(1)">✅ مهام</button><button id="t2" onclick="showTab(2)">🔁 عادات</button><button id="t3" onclick="showTab(3)">🎯 أهداف</button><button id="t4" onclick="showTab(4)">💰 مال</button><button id="t5" onclick="showTab(5)">📝 مذكرات</button></div>
+<!-- اليوم -->
+<div id="page0">
+<div class="card"><h3 style="margin:0">😊 مزاجك اليوم؟</h3><div class="flex" style="justify-content:space-between"><button class="moodBtn" onclick="setMood('😍',this)">😍</button><button class="moodBtn" onclick="setMood('😊',this)">😊</button><button class="moodBtn" onclick="setMood('😐',this)">😐</button><button class="moodBtn" onclick="setMood('😔',this)">😔</button><button class="moodBtn" onclick="setMood('😡',this)">😡</button></div><input id="moodNote" placeholder="مالك؟ اكتب في سطر..."><button class="btn green" onclick="saveMood()">حفظ المزاج</button><div id="moodHist"></div></div>
+<div class="card"><h3 style="margin:0">📊 ملخص اليوم</h3><div class="grid3" style="margin-top:8px"><div class="box green">مهام منجزة<b id="dTask">0 / 0</b></div><div class="box purple">عادات<b id="dHabit">0 / 0</b></div><div class="box blue">متبقي مال<b id="dMoney">0</b></div></div><div style="margin-top:8px">تقدم اليوم<div class="bar"><i id="dBar" style="width:0%"></i></div><small id="dBarTxt">0%</small></div></div>
+<div class="card"><h3 style="margin:0">⭐ أهم 3 مهام اليوم</h3><div id="top3"></div></div>
+<div class="card"><h3 style="margin:0">💡 قاعدة اليوم - من كلامك</h3><p>ابعد عن اللي بيصغرك، وقرب من اللي بيكبرك. الانسحاب من حياة الناس قليلة الأصل مش ندالة، ده قوة وجدعنة مع نفسك.</p></div>
+</div>
+
+<!-- مهام -->
+<div id="page1" class="hidden"><div class="card"><h3 style="margin:0">➕ مهمة جديدة</h3><input id="taskTxt" placeholder="اكتب المهمة..."><select id="taskPri"><option value="🔴 مهم جداً">🔴 مهم جداً</option><option value="🟡 مهم">🟡 مهم</option><option value="🟢 عادي">🟢 عادي</option></select><input id="taskDate" type="date"><button class="btn green" onclick="addTask()">إضافة</button></div><div class="card"><h3 style="margin:0">📋 مهامي</h3><div id="taskList"></div></div></div>
+
+<!-- عادات -->
+<div id="page2" class="hidden"><div class="card"><h3 style="margin:0">➕ عادة جديدة</h3><input id="habitTxt" placeholder="مثال: صلاة الفجر - رياضة - قراءة"><button class="btn purple" onclick="addHabit()">إضافة عادة</button></div><div class="card"><h3 style="margin:0">🔁 عاداتي اليوم</h3><div id="habitList"></div><div style="margin-top:8px">نسبة الالتزام اليوم<div class="bar"><i id="hBar" style="width:0%"></i></div></div></div></div>
+
+<!-- أهداف -->
+<div id="page3" class="hidden"><div class="card"><h3 style="margin:0">🎯 هدف جديد</h3><input id="goalTxt" placeholder="مثال: أحفظ قرآن - أفتح مشروع - أتعلم انجليزي"><input id="goalTarget" type="number" placeholder="الهدف - مثال: 100"><button class="btn blue" onclick="addGoal()">إضافة هدف</button></div><div class="card"><h3 style="margin:0">🏆 أهدافي</h3><div id="goalList"></div></div></div>
+
+<!-- مال -->
+<div id="page4" class="hidden"><div class="card"><h3 style="margin:0">💰 وارد / منصرف سريع</h3><div class="flex"><select id="mType"><option value="in">⬇️ وارد</option><option value="out">⬆️ منصرف</option></select><select id="mKind"><option>بنكك</option><option>كاش</option></select></div><input id="mAmt" type="number" placeholder="المبلغ"><input id="mDet" placeholder="التفاصيل - لمن؟ ليه؟"><button class="btn gold" onclick="addMoney()">حفظ</button></div><div class="card"><h3 style="margin:0">📊 الجملة</h3><div class="grid3"><div class="box green">وارد<b id="mIn">0</b></div><div class="box del" style="background:#dc2626">منصرف<b id="mOut">0</b></div><div class="box blue">متبقي<b id="mRem">0</b></div></div><div style="margin-top:8px;line-height:2;font-weight:800;text-align:center" id="mFormula"></div><div id="mList" style="margin-top:8px"></div></div></div>
+
+<!-- مذكرات -->
+<div id="page5" class="hidden"><div class="card"><h3 style="margin:0">📝 اكتب اللي في قلبك</h3><textarea id="noteTxt" rows="4" placeholder="اكتب هنا... زي كلامك عن البعد والقرب، أو أي فكرة جاتك..."></textarea><button class="btn green" onclick="addNote()">حفظ المذكرة</button></div><div class="card"><h3 style="margin:0">📚 مذكراتي</h3><div id="noteList"></div></div></div>
+
+<div class="card"><div class="flex"><button class="btn blue" style="flex:1" onclick="exportAll()">📤 نسخ احتياطي</button><button class="btn del" style="flex:1" onclick="clearAll()">🗑️ مسح الكل</button></div></div>
+<div style="text-align:center;color:#888;font-size:12px">حياتي - سندكم - الحصاحيصا</div>
+<script>
+let D=JSON.parse(localStorage.getItem('HAYATI')||'{"tasks":[],"habits":[],"goals":[],"money":[],"notes":[],"moods":[]}');
+function save(){localStorage.setItem('HAYATI',JSON.stringify(D));render()}
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function today(){let x=new Date();return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')}
+function showTab(n){for(let i=0;i<6;i++){document.getElementById('page'+i).classList.toggle('hidden',i!==n);document.getElementById('t'+i).classList.toggle('on',i===n)}}
+let quotes=["ابعد عن اللي بيصغرك، وقرب من اللي بيكبرك.","الانسحاب من حياة الناس قليلة الأصل مش ندالة، ده قوة.","خليك باقي على اللي باقي عليك ومقدرك وبس.","قرب لولاد الأصول اللي تقربلهم خطوة يقربولك ألف.","اللي هيخسرك مش هيعوضك تاني."];
+function addTask(){let t=document.getElementById('taskTxt').value.trim();if(!t)return;D.tasks.push({id:Date.now(),txt:t,pri:document.getElementById('taskPri').value,date:document.getElementById('taskDate').value||today(),done:false});document.getElementById('taskTxt').value='';save()}
+function toggleTask(id){let t=D.tasks.find(x=>x.id===id);t.done=!t.done;save()}
+function delTask(id){D.tasks=D.tasks.filter(x=>x.id!==id);save()}
+function addHabit(){let t=document.getElementById('habitTxt').value.trim();if(!t)return;D.habits.push({id:Date.now(),txt:t,days:{}});document.getElementById('habitTxt').value='';save()}
+function toggleHabit(id){let h=D.habits.find(x=>x.id===id);let d=today();h.days[d]=!h.days[d];save()}
+function delHabit(id){D.habits=D.habits.filter(x=>x.id!==id);save()}
+function addGoal(){let t=document.getElementById('goalTxt').value.trim();if(!t)return;D.goals.push({id:Date.now(),txt:t,target:Number(document.getElementById('goalTarget').value)||100,cur:0});document.getElementById('goalTxt').value='';save()}
+function addGoalProg(id){let g=D.goals.find(x=>x.id===id);let v=prompt('أضف تقدم - كم؟', '1');if(v===null)return;g.cur+=Number(v)||0;if(g.cur>g.target)g.cur=g.target;save()}
+function delGoal(id){D.goals=D.goals.filter(x=>x.id!==id);save()}
+function addMoney(){let a=Number(document.getElementById('mAmt').value);if(!a)return alert('اكتب المبلغ');D.money.push({id:Date.now(),type:document.getElementById('mType').value,kind:document.getElementById('mKind').value,amt:a,det:document.getElementById('mDet').value||'',date:today()});document.getElementById('mAmt').value='';document.getElementById('mDet').value='';save()}
+function delMoney(id){D.money=D.money.filter(x=>x.id!==id);save()}
+function addNote(){let t=document.getElementById('noteTxt').value.trim();if(!t)return;D.notes.unshift({id:Date.now(),txt:t,date:today(),time:new Date().toLocaleTimeString('ar-SD',{hour:'2-digit',minute:'2-digit'})});document.getElementById('noteTxt').value='';save()}
+function delNote(id){D.notes=D.notes.filter(x=>x.id!==id);save()}
+let curMood='😊';
+function setMood(m,el){curMood=m;document.querySelectorAll('.moodBtn').forEach(b=>b.classList.remove('on'));el.classList.add('on')}
+function saveMood(){D.moods.unshift({id:Date.now(),mood:curMood,note:document.getElementById('moodNote').value||'',date:today()});document.getElementById('moodNote').value='';save()}
+function exportAll(){navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('✅ تم النسخ'))}
+function clearAll(){if(confirm('متأكد تمسح الكل؟')){D={tasks:[],habits:[],goals:[],money:[],notes:[],moods:[]};save()}}
+function render(){
+document.getElementById('todayTxt').innerText=new Date().toLocaleDateString('ar-SD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+document.getElementById('quoteTxt').innerText='💡 '+quotes[new Date().getDate()%quotes.length];
+let tToday=D.tasks.filter(x=>x.date===today());let tDone=tToday.filter(x=>x.done).length;
+let hDone=D.habits.filter(x=>x.days[today]).length;
+document.getElementById('dTask').innerText=tDone+' / '+tToday.length;
+document.getElementById('dHabit').innerText=hDone+' / '+D.habits.length;
+let mIn=D.money.filter(x=>x.type==='in').reduce((a,x)=>a+x.amt,0),mOut=D.money.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0);
+document.getElementById('dMoney').innerText=fmt(mIn-mOut);
+let prog=(tToday.length+hDone+D.habits.length)>0?Math.round(((tDone+hDone)/(tToday.length+D.habits.length||1))*100):0;
+document.getElementById('dBar').style.width=prog+'%';document.getElementById('dBarTxt').innerText=prog+'%';
+document.getElementById('top3').innerHTML=tToday.slice(0,3).map(x=>`<div style="padding:7px;border-bottom:1px solid #eee">${x.pri} <span class="${x.done?'done':''}">${x.txt}</span></div>`).join('')||'<p>ما عندك مهام اليوم - أضف مهمة</p>';
+document.getElementById('taskList').innerHTML=D.tasks.slice().reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><input type="checkbox" ${x.done?'checked':''} onchange="toggleTask(${x.id})"> <span class="${x.done?'done':''}">${x.pri} ${x.txt}</span><br><small style="color:#888">${x.date}</small></span><button class="small del" onclick="delTask(${x.id})">🗑️</button></div>`).join('')||'<p>لا توجد مهام</p>';
+document.getElementById('habitList').innerHTML=D.habits.map(x=>`<div class="habit"><b>${x.txt}</b><div><button class="small ${x.days[today]?'green':'gray'}" onclick="toggleHabit(${x.id})">${x.days[today]?'✅ تم':'عملتها؟'}</button> <button class="small del" onclick="delHabit(${x.id})">🗑️</button></div></div>`).join('')||'<p>أضف عادة</p>';
+let hP=D.habits.length?Math.round(hDone/D.habits.length*100):0;document.getElementById('hBar').style.width=hP+'%';
+document.getElementById('goalList').innerHTML=D.goals.map(x=>{let p=Math.round(x.cur/x.target*100);return `<div style="padding:8px;border-bottom:1px solid #eee"><b>${x.txt}</b><br><small>${fmt(x.cur)} / ${fmt(x.target)} - ${p}%</small><div class="bar"><i style="width:${p}%"></i></div><button class="small blue" onclick="addGoalProg(${x.id})">+ تقدم</button> <button class="small del" onclick="delGoal(${x.id})">🗑️</button></div>`}).join('')||'<p>أضف هدف</p>';
+document.getElementById('mIn').innerText=fmt(mIn);document.getElementById('mOut').innerText=fmt(mOut);document.getElementById('mRem').innerText=fmt(mIn-mOut);
+document.getElementById('mFormula').innerHTML=`جملة الوارد منه = ${fmt(mIn)}<br>جملة المنصرف عليه = ${fmt(mOut)}<br>جملة المتبقي = ${fmt(mIn-mOut)}`;
+document.getElementById('mList').innerHTML=D.money.slice().reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #eee"><span>${x.kind} - ${x.det}<br><small style="color:#888">${x.date}</small></span><b style="color:${x.type==='in'?'#16a34a':'#dc2626'}">${x.type==='in'?'+ ':'- '}${fmt(x.amt)}</b></div>`).join('')||'';
+document.getElementById('noteList').innerHTML=D.notes.map(x=>`<div style="padding:8px;border-bottom:1px solid #eee;white-space:pre-wrap">${x.txt}<br><small style="color:#888">${x.date} - ${x.time}</small> <button class="small del" onclick="delNote(${x.id})">🗑️</button></div>`).join('')||'<p>لا توجد مذكرات</p>';
+document.getElementById('moodHist').innerHTML=D.moods.slice(0,5).map(x=>`<div style="padding:5px;border-bottom:1px solid #eee">${x.mood} ${x.date} - ${x.note}</div>`).join('')||'';
+document.getElementById('taskDate').value=today();
+}
+render();
+</script></body></html>
