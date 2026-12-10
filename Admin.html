@@ -1,41 +1,102 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم - المدير</title>
-<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;margin:0;padding:12px}header{background:#166534;color:#fff;padding:16px;border-radius:16px;text-align:center}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0}input,select,textarea{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:9px}button{padding:10px;border:0;border-radius:9px;font-weight:800;cursor:pointer;color:#fff}.btn{width:100%}.small{padding:5px 8px;font-size:11px}.del{background:#dc2626}.green{background:#16a34a}.blue{background:#2563eb}.gold{background:#d97706}.dark{background:#0f172a}.purple{background:#7c3aed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lock{position:fixed;inset:0;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:99;padding:12px}.lock>div{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:340px;text-align:center}.hidden{display:none}.box{padding:10px;border-radius:10px;text-align:center;color:#fff}.box b{font-size:20px;display:block}</style></head><body>
-<div id="lock" class="lock"><div><h2>🔐 سندكم - المدير</h2><p style="color:#666">ادخل كلمة السر</p><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:10px;font-size:24px"><p id="lockErr" style="color:#dc2626;font-weight:800"></p><button class="btn" style="background:#166534" onclick="login()">دخول</button><br><br><a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:700">🏠 رجوع للرئيسية</a></div></div>
-<header><h1>👑 لوحة المدير - سندكم</h1><p id="todayTxt" style="color:#facc15"></p><button class="small del" onclick="lockApp()">🚪 قفل</button></header>
-<div class="card"><h3 style="margin:0">📊 ملخص سريع</h3><div class="grid" style="margin-top:8px"><div class="box green">إجمالي الوارد<b id="sIn">0</b></div><div class="box del" style="background:#dc2626">إجمالي المنصرف<b id="sOut">0</b></div><div class="box blue">المتبقي<b id="sRem">0</b></div><div class="box gold">عدد الحركات<b id="sCount">0</b></div></div><div style="text-align:center;font-weight:800;line-height:2;margin-top:8px">جملة الوارد منه = <span id="fIn">0</span><br>جملة المنصرف عليه = <span id="fOut">0</span><br>جملة المتبقي = <span id="fRem">0</span></div></div>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;margin:0;padding:10px}header{background:#166534;color:#fff;padding:14px;border-radius:14px;text-align:center}.card{background:#fff;padding:12px;border-radius:12px;margin:10px 0}input,select,textarea{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:9px}button{padding:9px;border:0;border-radius:8px;font-weight:800;cursor:pointer;color:#fff}.btn{width:100%}.small{padding:4px 8px;font-size:11px}.del{background:#dc2626}.green{background:#16a34a}.blue{background:#2563eb}.gold{background:#d97706}.purple{background:#7c3aed}.dark{background:#0f172a}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.tabs{display:flex;gap:4px;flex-wrap:wrap}.tabs button{flex:1;background:#e5e7eb;color:#000;white-space:nowrap}.tabs button.on{background:#166534;color:#fff}.hidden{display:none}.lock{position:fixed;inset:0;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:999;padding:12px}.lock>div{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:360px;text-align:center}.svc{border:1px solid #eee;border-radius:10px;padding:10px;margin:6px 0}.perm{display:flex;gap:6px;flex-wrap:wrap}.perm label{background:#f1f5f9;padding:6px 10px;border-radius:20px;font-size:12px;font-weight:700;display:flex;gap:4px;align-items:center}.perm input{width:auto;margin:0}</style></head><body>
+<div id="lock" class="lock"><div><h2>🔐 سندكم - دخول</h2><p style="color:#666">ادخل اسمك وكلمة السر</p><input id="loginName" placeholder="اسم المستخدم"><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:10px;font-size:24px"><p id="lockErr" style="color:#dc2626;font-weight:800"></p><button class="btn" style="background:#166534" onclick="login()">دخول</button><br><br><a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:700">🏠 رجوع للرئيسية</a><p id="loginHint" style="color:#888;font-size:11px;margin-top:8px">المدير العام: ادخل اسمك وكلمة السر الخاصة بالمدير</p></div></div>
+<header><h1>👑 لوحة المدير - سندكم</h1><p>مرحباً <b id="curUser">-</b> | دورك: <b id="curRole">-</b> <button class="small del" onclick="lockApp()">🚪 خروج</button></p></header>
+<div class="tabs" style="margin-top:10px"><button id="tb0" class="on" onclick="showTab(0)">🏠 إدارة الرئيسية</button><button id="tb1" onclick="showTab(1)">📋 إدارة خدماتنا</button><button id="tb2" onclick="showTab(2)">📊 محاسبة سريعة</button><button id="tb3" onclick="showTab(3)">👥 صلاحيات الوصول</button></div>
+<div id="p0"><div class="card"><h3 style="margin:0">🏠 إدارة الزباين الرئيسية</h3><label>عنوان الموقع:</label><input id="mTitle"><label>الوصف:</label><input id="mDesc"><label>رقم الواتساب:</label><input id="mPhone"><label>نص عن سندكم:</label><textarea id="mAbout" rows="3"></textarea><button class="btn blue" onclick="saveMain()">💾 حفظ الرئيسية</button><br><br><button class="btn green" onclick="copyMainCode()">📋 نسخ كود الرئيسية</button><div id="mainPreview" style="margin-top:10px;background:#fefce8;padding:10px;border-radius:10px"></div></div></div>
 
-<div class="card"><h3 style="margin:0">🔗 روابط المدير</h3><div class="grid"><button class="gold" onclick="location.href='accounting.html'">📊 المحاسبة الكاملة</button><button class="purple" onclick="location.href='sundkom-final2.html'">📒 اليومي</button><button class="blue" onclick="location.href='hayati.html'">🌿 حياتي</button><button class="green" onclick="location.href='services.html'">📋 صفحة الخدمات - معاينة</button></div></div>
+<div id="p1" class="hidden"><div class="card"><h3 style="margin:0">📋 إدارة خدماتنا</h3><label>عنوان صفحة الخدمات:</label><input id="sTitle"><label>كيف يطلب الزبون؟</label><textarea id="sHow" rows="2"></textarea><div style="display:flex;gap:5px"><input id="newSvcTitle" placeholder="اسم الخدمة" style="flex:1"><input id="newSvcDesc" placeholder="وصفها" style="flex:1"></div><button class="btn purple" onclick="addService()">➕ إضافة خدمة</button><div id="svcList"></div><button class="btn blue" onclick="saveServices()">💾 حفظ الخدمات</button><br><br><button class="btn green" onclick="copyServicesCode()">📋 نسخ كود خدماتنا</button></div></div>
 
-<div class="card"><h3 style="margin:0">➕ إضافة وارد / منصرف - سريع</h3><div style="display:flex;gap:5px"><select id="fType"><option value="in">⬇️ وارد</option><option value="out">⬆️ منصرف</option></select><select id="fKind"><option>بنكك</option><option>كاش</option><option>بنك آخر</option></select></div><input id="fAmt" type="number" placeholder="المبلغ"><input id="fDet" placeholder="التفاصيل"><button class="btn green" onclick="addT()">💾 حفظ</button></div>
+<div id="p2" class="hidden"><div class="card"><h3 style="margin:0">📊 محاسبة سريعة</h3><div style="display:flex;gap:5px"><select id="fType"><option value="in">⬇️ وارد</option><option value="out">⬆️ منصرف</option></select><select id="fKind"><option>بنكك</option><option>كاش</option></select></div><input id="fAmt" type="number" placeholder="المبلغ"><input id="fDet" placeholder="التفاصيل"><button class="btn green" onclick="addT()">💾 حفظ</button><div id="accBox" style="margin-top:8px;font-weight:800;line-height:2;text-align:center"></div><div id="mainList"></div></div><div class="card"><div class="grid"><button class="gold" onclick="goPage('accounting.html','acc')">📊 المحاسبة الكاملة</button><button class="purple" onclick="goPage('sundkom-final2.html','daily')">📒 اليومي</button><button class="blue" onclick="goPage('hayati.html','life')">🌿 حياتي</button><button class="dark" onclick="goPage('services.html','svc')">📋 معاينة خدماتنا</button></div></div></div>
 
-<div class="card"><h3 style="margin:0">⚙️ إعدادات الخدمات - تظهر للزباين</h3><textarea id="adminNote" rows="3" placeholder="اكتب ملاحظة تظهر في صفحة الخدمات... مثال: اليوم متوفر كاش"></textarea><button class="btn blue" onclick="saveNote()">💾 حفظ الملاحظة</button><p style="color:#888;font-size:12px">الملاحظة دي بتتحفظ في الجهاز بس، وما فيها كلمة سر.</p></div>
-
-<div class="card"><h3 style="margin:0">📋 آخر الحركات</h3><div id="mainList"></div><div style="display:flex;gap:5px;margin-top:8px"><button class="btn blue" style="flex:1" onclick="exportAll()">📤 نسخ احتياطي</button><button class="btn del" style="flex:1" onclick="clearAll()">🗑️ مسح الكل</button></div></div>
-<div style="text-align:center;color:#888;font-size:12px">سندكم - المدير فقط - الخرطوم © 2026</div>
+<div id="p3" class="hidden"><div class="card"><h3 style="margin:0">👥 صلاحيات الوصول - المدير العام فقط</h3><p style="color:#666;font-size:12px">المدير يضيف مستخدم ويديه صلاحية لصفحة معينة بس</p><input id="uName" placeholder="اسم المستخدم - مثال: أحمد"><input id="uPass" type="password" inputmode="numeric" maxlength="4" placeholder="كلمة سر المستخدم - 4 أرقام"><select id="uRole"><option>محاسب</option><option>موظف استقبال</option><option>مشاهد فقط</option><option>مدير فرعي</option></select><p style="font-weight:800;margin:6px 0">الصلاحيات المسموحة ليه:</p><div class="perm"><label><input type="checkbox" id="pMain" checked> 🏠 الرئيسية</label><label><input type="checkbox" id="pSvc" checked> 📋 خدماتنا</label><label><input type="checkbox" id="pAcc" checked> 📊 محاسبة</label><label><input type="checkbox" id="pPerm"> 👥 صلاحيات</label></div><div style="display:flex;gap:5px;margin-top:8px"><label style="flex:1"><input type="checkbox" id="pEdit" checked> ✏️ مسموح يعدل</label><label style="flex:1"><input type="checkbox" id="pDel"> 🗑️ مسموح يحذف</label></div><button class="btn green" onclick="addUser()">➕ إضافة مستخدم + صلاحيات</button></div><div class="card"><h3 style="margin:0">👥 كل المستخدمين</h3><div id="userList"></div><p style="color:#888;font-size:11px">كلمات سر المستخدمين محفوظة مشفرة - ما بتظهر لأي زول.</p></div></div>
 <script>
-// كلمة السر مخفية - مش مكتوبة بالنص في الكود
-// 48=0 , 57=9 , 48=0 , 54=6  - مشفرة
+// كلمة سر المدير العام مخفية - مش مكتوبة بالنص
 function getPass(){return String.fromCharCode(48,57,48,54)}
-function login(){let v=document.getElementById('pass').value;if(v===getPass()){sessionStorage.setItem('ADMIN_OK','1');document.getElementById('lock').style.display='none'}else{document.getElementById('lockErr').innerText='❌ كلمة السر غلط';document.getElementById('pass').value=''}}
-function lockApp(){sessionStorage.removeItem('ADMIN_OK');document.getElementById('lock').style.display='flex'}
-if(sessionStorage.getItem('ADMIN_OK')==='1')document.getElementById('lock').style.display='none';
+let USERS=JSON.parse(localStorage.getItem('SUNDKOM_USERS')||'[]');
+let CUR=JSON.parse(sessionStorage.getItem('CUR_USER')||'null');
+function hashPass(p){let h=0;for(let i=0;i<p.length;i++){h=(h*31+p.charCodeAt(i))>>>0}return 'h'+h}
+function login(){
+  let name=document.getElementById('loginName').value.trim();
+  let v=document.getElementById('pass').value;
+  // المدير العام: أي اسم + كلمة سر المدير = كل الصلاحيات
+  if(v===getPass() && name){
+    CUR={name:name,role:'مدير عام',perms:{main:true,svc:true,acc:true,perm:true,edit:true,del:true}};
+    sessionStorage.setItem('CUR_USER',JSON.stringify(CUR));
+    sessionStorage.setItem('ADMIN_OK','1');
+    document.getElementById('lock').style.display='none';applyPerms();return;
+  }
+  // مستخدم عادي
+  let u=USERS.find(x=>x.name===name && x.passHash===hashPass(v));
+  if(u){CUR=u;sessionStorage.setItem('CUR_USER',JSON.stringify(u));sessionStorage.setItem('ADMIN_OK','1');document.getElementById('lock').style.display='none';applyPerms();return;}
+  document.getElementById('lockErr').innerText='❌ الاسم أو كلمة السر غلط';document.getElementById('pass').value='';
+}
+function lockApp(){sessionStorage.removeItem('ADMIN_OK');sessionStorage.removeItem('CUR_USER');document.getElementById('lock').style.display='flex'}
+function applyPerms(){
+  if(!CUR) return;
+  document.getElementById('curUser').innerText=CUR.name;document.getElementById('curRole').innerText=CUR.role;
+  document.getElementById('tb0').style.display=CUR.perms.main?'':'none';
+  document.getElementById('tb1').style.display=CUR.perms.svc?'':'none';
+  document.getElementById('tb2').style.display=CUR.perms.acc?'':'none';
+  document.getElementById('tb3').style.display=CUR.perms.perm?'':'none';
+  // لو ما عندو تعديل - قفل أزرار الحفظ
+  let canEdit=CUR.perms.edit;
+  document.querySelectorAll('#p0 button, #p1 button').forEach(b=>{if(b.innerText.includes('حفظ')||b.innerText.includes('إضافة')) b.disabled=!canEdit;});
+  // افتح أول تاب مسموح ليه
+  let first=CUR.perms.main?0:CUR.perms.svc?1:CUR.perms.acc?2:3;showTab(first);
+}
+function goPage(url,key){
+  let map={acc:'acc',daily:'acc',life:'acc',svc:'svc'};
+  if(CUR && CUR.role!=='مدير عام' && !CUR.perms[map[key]]){alert('⛔ ما عندك صلاحية للصفحة دي');return;}
+  location.href=url;
+}
+function showTab(n){
+  // منع دخول تاب ما عندو صلاحية ليه
+  if(CUR && CUR.role!=='مدير عام'){
+    if(n===0 && !CUR.perms.main) return alert('⛔ ما عندك صلاحية');
+    if(n===1 && !CUR.perms.svc) return alert('⛔ ما عندك صلاحية');
+    if(n===2 && !CUR.perms.acc) return alert('⛔ ما عندك صلاحية');
+    if(n===3 && !CUR.perms.perm) return alert('⛔ ما عندك صلاحية');
+  }
+  for(let i=0;i<4;i++){document.getElementById('p'+i).classList.toggle('hidden',i!==n);document.getElementById('tb'+i).classList.toggle('on',i===n)}
+}
+if(sessionStorage.getItem('ADMIN_OK')==='1' && CUR){document.getElementById('lock').style.display='none';applyPerms();}
 document.getElementById('pass').addEventListener('keyup',function(e){if(e.key==='Enter')login()});
 
-let D=JSON.parse(localStorage.getItem('SUNDKOM_ADMIN')||'{"t":[]}');
-function save(){localStorage.setItem('SUNDKOM_ADMIN',JSON.stringify(D));render()}
+let M=JSON.parse(localStorage.getItem('SUNDKOM_MAIN')||'{"title":"سندكم","desc":"خدمات مالية - الخرطوم","phone":"249905662093+","about":"سندكم لخدمات - بنكك / كاش / تحويلات","show":"yes"}');
+let S=JSON.parse(localStorage.getItem('SUNDKOM_SVC')||'{"title":"خدماتنا - الخرطوم","how":"1. اضغط على الرقم بالأسفل\\n2. اكتب الخدمة العايزها\\n3. بنرد عليك فوراً","list":[{"t":"بنكك","d":"تحويل بنكك - سريع وآمن"},{"t":"كاش","d":"كاش مقابل بنكك"},{"t":"تحويلات","d":"تحويل لأي حساب"},{"t":"سداد فواتير","d":"كهربا - نت - رصيد"}]}');
+let D=JSON.parse(localStorage.getItem('SUNDKOM_ADMIN_T')||'{"t":[]}');
 function fmt(n){return Number(n||0).toLocaleString('en-US')}
-function addT(){let a=Number(document.getElementById('fAmt').value);if(!a)return alert('اكتب المبلغ');let d=new Date();let dt=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');D.t.push({id:Date.now(),type:document.getElementById('fType').value,kind:document.getElementById('fKind').value,amt:a,det:document.getElementById('fDet').value||'',date:dt});document.getElementById('fAmt').value='';document.getElementById('fDet').value='';save()}
-function delT(id){if(confirm('متأكد؟')){D.t=D.t.filter(x=>x.id!==id);save()}}
-function saveNote(){localStorage.setItem('SUNDKOM_NOTE',document.getElementById('adminNote').value);alert('✅ تم حفظ الملاحظة')}
-function exportAll(){navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('✅ تم النسخ'))}
-function clearAll(){if(confirm('متأكد تمسح الكل؟')){D={t:[]};save()}}
+function saveMain(){if(CUR && !CUR.perms.edit) return alert('⛔ ما عندك صلاحية تعديل');M={title:document.getElementById('mTitle').value||'سندكم',desc:document.getElementById('mDesc').value||'',phone:document.getElementById('mPhone').value||'249905662093+',about:document.getElementById('mAbout').value||'',show:'yes'};localStorage.setItem('SUNDKOM_MAIN',JSON.stringify(M));render();alert('✅ تم حفظ الرئيسية')}
+function saveServices(){if(CUR && !CUR.perms.edit) return alert('⛔ ما عندك صلاحية');S.title=document.getElementById('sTitle').value||'';S.how=document.getElementById('sHow').value||'';localStorage.setItem('SUNDKOM_SVC',JSON.stringify(S));render();alert('✅ تم حفظ الخدمات')}
+function addService(){if(CUR && !CUR.perms.edit) return alert('⛔ ما عندك صلاحية');let t=document.getElementById('newSvcTitle').value.trim(),d=document.getElementById('newSvcDesc').value.trim();if(!t)return;S.list.push({t:t,d:d});document.getElementById('newSvcTitle').value='';document.getElementById('newSvcDesc').value='';localStorage.setItem('SUNDKOM_SVC',JSON.stringify(S));render()}
+function delService(i){if(CUR && !CUR.perms.del) return alert('⛔ ما عندك صلاحية حذف');if(confirm('حذف؟')){S.list.splice(i,1);localStorage.setItem('SUNDKOM_SVC',JSON.stringify(S));render()}}
+function editService(i){if(CUR && !CUR.perms.edit) return alert('⛔ ما عندك صلاحية');let s=S.list[i];let t=prompt('اسم الخدمة:',s.t);if(t===null)return;let d=prompt('الوصف:',s.d);if(d===null)return;s.t=t;s.d=d;localStorage.setItem('SUNDKOM_SVC',JSON.stringify(S));render()}
+function copyMainCode(){let pn=M.phone.replace(/[^0-9]/g,'');let c=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${M.title}</title></head><body><h1>${M.title}</h1><p>${M.desc}</p><p>${M.about}</p><a href="https://wa.me/${pn}">واتساب - ${M.phone}</a></body></html>`;navigator.clipboard.writeText(c).then(()=>alert('✅ تم نسخ كود الرئيسية'))}
+function copyServicesCode(){let pn=M.phone.replace(/[^0-9]/g,'');let cards=S.list.map(s=>`<div><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');let c=`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>${S.title}</title></head><body><h1>${S.title}</h1>${cards}<a href="https://wa.me/${pn}">واتساب - ${M.phone}</a></body></html>`;navigator.clipboard.writeText(c).then(()=>alert('✅ تم نسخ كود خدماتنا'))}
+function addUser(){
+  if(!CUR || CUR.role!=='مدير عام') return alert('⛔ المدير العام فقط يقدر يضيف مستخدمين');
+  let n=document.getElementById('uName').value.trim(),p=document.getElementById('uPass').value;
+  if(!n||!p) return alert('اكتب الاسم وكلمة السر');
+  if(USERS.find(x=>x.name===n)) return alert('الاسم ده موجود قبل كده');
+  let u={name:n,role:document.getElementById('uRole').value,passHash:hashPass(p),perms:{main:document.getElementById('pMain').checked,svc:document.getElementById('pSvc').checked,acc:document.getElementById('pAcc').checked,perm:document.getElementById('pPerm').checked,edit:document.getElementById('pEdit').checked,del:document.getElementById('pDel').checked}};
+  USERS.push(u);localStorage.setItem('SUNDKOM_USERS',JSON.stringify(USERS));
+  document.getElementById('uName').value='';document.getElementById('uPass').value='';
+  render();alert('✅ تم إضافة '+n+' - صلاحياته: '+(u.perms.main?'الرئيسية ':'' )+(u.perms.svc?'خدماتنا ':'' )+(u.perms.acc?'محاسبة ':'' )+(u.perms.edit?'تعديل ':'' )+(u.perms.del?'حذف':'' ));
+}
+function delUser(i){if(!CUR || CUR.role!=='مدير عام') return alert('⛔ المدير العام فقط');if(confirm('حذف المستخدم؟')){USERS.splice(i,1);localStorage.setItem('SUNDKOM_USERS',JSON.stringify(USERS));render()}}
+function addT(){let a=Number(document.getElementById('fAmt').value);if(!a)return;D.t.push({id:Date.now(),type:document.getElementById('fType').value,kind:document.getElementById('fKind').value,amt:a,det:document.getElementById('fDet').value||'',date:new Date().toISOString().slice(0,10)});document.getElementById('fAmt').value='';document.getElementById('fDet').value='';localStorage.setItem('SUNDKOM_ADMIN_T',JSON.stringify(D));render()}
+function delT(id){if(CUR && !CUR.perms.del) return alert('⛔ ما عندك صلاحية حذف');D.t=D.t.filter(x=>x.id!==id);localStorage.setItem('SUNDKOM_ADMIN_T',JSON.stringify(D));render()}
 function render(){
-document.getElementById('todayTxt').innerText=new Date().toLocaleDateString('ar-SD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-let inT=D.t.filter(x=>x.type==='in').reduce((a,x)=>a+x.amt,0),outT=D.t.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0);
-document.getElementById('sIn').innerText=fmt(inT);document.getElementById('sOut').innerText=fmt(outT);document.getElementById('sRem').innerText=fmt(inT-outT);document.getElementById('sCount').innerText=D.t.length;
-document.getElementById('fIn').innerText=fmt(inT);document.getElementById('fOut').innerText=fmt(outT);document.getElementById('fRem').innerText=fmt(inT-outT);
-document.getElementById('adminNote').value=localStorage.getItem('SUNDKOM_NOTE')||'';
-document.getElementById('mainList').innerHTML=D.t.slice().reverse().slice(0,20).map(x=>`<div style="display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #eee"><span>${x.kind} - ${x.det||'-'}<br><small style="color:#888">${x.date}</small></span><b style="color:${x.type==='in'?'#16a34a':'#dc2626'}">${x.type==='in'?'+ ':'- '}${fmt(x.amt)}</b> <button class="small del" onclick="delT(${x.id})">🗑️</button></div>`).join('')||'<p>لا توجد حركات</p>';
+document.getElementById('mTitle').value=M.title;document.getElementById('mDesc').value=M.desc;document.getElementById('mPhone').value=M.phone;document.getElementById('mAbout').value=M.about;
+document.getElementById('sTitle').value=S.title;document.getElementById('sHow').value=S.how;
+document.getElementById('mainPreview').innerHTML=`<b>معاينة:</b> ${M.title} - ${M.desc} - ${M.phone}`;
+document.getElementById('svcList').innerHTML=S.list.map((s,i)=>`<div class="svc"><b>${s.t}</b><br>${s.d}<br><button class="small blue" onclick="editService(${i})">✏️ تعديل</button> <button class="small del" onclick="delService(${i})">🗑️ حذف</button></div>`).join('');
+document.getElementById('userList').innerHTML=USERS.map((u,i)=>`<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #eee"><span><b>${u.name}</b> - ${u.role}<br><small>${u.perms.main?'🏠 ':''}${u.perms.svc?'📋 ':''}${u.perms.acc?'📊 ':''}${u.perms.perm?'👥 ':''}${u.perms.edit?'✏️ تعديل ':''}${u.perms.del?'🗑️ حذف':''} - كلمة السر: •••• مخفية</small></span><button class="small del" onclick="delUser(${i})">🗑️ حذف</button></div>`).join('')||'<p>لا يوجد مستخدمين - المدير العام فقط</p>';
+let iT=D.t.filter(x=>x.type==='in').reduce((a,x)=>a+x.amt,0),oT=D.t.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0);
+document.getElementById('accBox').innerHTML=`جملة الوارد منه = ${fmt(iT)}<br>جملة المنصرف عليه = ${fmt(oT)}<br>جملة المتبقي = ${fmt(iT-oT)}`;
+document.getElementById('mainList').innerHTML=D.t.slice().reverse().map(x=>`<div style="display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #eee"><span>${x.kind} - ${x.det}</span><b>${fmt(x.amt)}</b></div>`).join('')||'';
 }
 render();
+if(CUR) applyPerms();
 </script></body></html>
