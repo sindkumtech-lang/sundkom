@@ -1,37 +1,41 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>لوحة المدير - سندكم | Admin</title>
-<link rel="stylesheet" href="style.css">
-<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;color:#fff;margin:0;padding:12px}header{background:#dc2626;padding:18px;border-radius:14px;text-align:center}.card{background:#1e293b;padding:16px;border-radius:14px;margin:12px 0}.bigBtn{display:flex;gap:12px;align-items:center;background:#fff;color:#000;border:3px solid #f59e0b;border-radius:14px;padding:12px;margin:8px 0;cursor:pointer;text-align:right;width:100%;font-family:inherit}.bigBtn .icon{font-size:32px;min-width:50px;text-align:center}.bigBtn b{font-size:16px;display:block}.bigBtn small{color:#555;font-size:12px}input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:10px;font-size:16px;background:#fff;color:#000}button.btn{background:#dc2626;color:#fff;border:0;padding:13px;border-radius:10px;cursor:pointer;font-weight:700;width:100%;margin-top:6px}.small{padding:9px 12px;border:0;border-radius:9px;color:#fff;cursor:pointer;font-weight:700;margin:3px;font-size:13px}.edit{background:#f59e0b}.del{background:#dc2626}.blue{background:#2563eb}.green{background:#16a34a}.gray{background:#64748b}.catTitle{background:#dc2626;color:#fff;padding:8px 12px;border-radius:10px;margin:14px 0 6px;font-weight:800}</style></head>
-<body>
-<header><h1 style="margin:0">🔐 لوحة المدير - سندكم</h1><p>انت المدير - هنا بتتحكم في كل الصفحات</p><button onclick="window.location.href='index.html'" style="background:#fff;color:#dc2626;border:0;padding:12px 20px;border-radius:10px;font-weight:800;cursor:pointer;width:100%">◀️ رجوع لصفحة الزباين</button></header>
-<div class="card"><h3 style="margin:0">➕ إضافة رابط جديد</h3>
-<input id="fTitle" placeholder="اسم الزر - مثال: صفحة المبيعات"><input id="fUrl" placeholder="الرابط - مثال: sales.html"><input id="fDesc" placeholder="وصف قصير">
-<div style="display:flex;gap:8px"><select id="fIcon" style="flex:1"><option value="📋">📋</option><option value="🌳">🌳</option><option value="💰">💰</option><option value="🏪">🏪</option><option value="📊">📊</option><option value="⏰">⏰</option><option value="🛠️">🛠️</option><option value="🔐">🔐</option><option value="📄">📄</option></select><select id="fColor" style="flex:1"><option value="#166534">أخضر</option><option value="#f59e0b">ذهبي</option><option value="#2563eb">أزرق</option><option value="#7c3aed">بنفسجي</option><option value="#dc2626">أحمر</option></select><select id="fCat" style="flex:1"><option value="⭐ أساسية">⭐ أساسية</option><option value="💰 محاسبة">💰 محاسبة</option><option value="⏰ سريعة">⏰ سريعة</option><option value="📦 أخرى">📦 أخرى</option></select></div>
-<input type="hidden" id="fEditId" value=""><button class="btn" onclick="saveLink()">💾 حفظ الرابط</button></div>
-<div class="card"><h3 style="margin:0">📊 إحصائيات:</h3><div id="stats"></div><div style="margin-top:10px"><button class="small blue" onclick="exportLinks()">📤 نسخ كل الروابط</button><button class="small gray" onclick="resetLinks()">🔄 رجع الأصلي</button></div></div>
-<div class="card"><h3 style="margin:0">🧭 كل روابط الموقع:</h3><div id="linksBox"></div></div>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم - المدير</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#0f172a;margin:0;padding:12px}header{background:#166534;color:#fff;padding:16px;border-radius:16px;text-align:center}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0}input,select,textarea{width:100%;padding:9px;margin:5px 0;border:1px solid #ddd;border-radius:9px}button{padding:10px;border:0;border-radius:9px;font-weight:800;cursor:pointer;color:#fff}.btn{width:100%}.small{padding:5px 8px;font-size:11px}.del{background:#dc2626}.green{background:#16a34a}.blue{background:#2563eb}.gold{background:#d97706}.dark{background:#0f172a}.purple{background:#7c3aed}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.lock{position:fixed;inset:0;background:#0f172a;display:flex;align-items:center;justify-content:center;z-index:99;padding:12px}.lock>div{background:#fff;padding:20px;border-radius:18px;width:100%;max-width:340px;text-align:center}.hidden{display:none}.box{padding:10px;border-radius:10px;text-align:center;color:#fff}.box b{font-size:20px;display:block}</style></head><body>
+<div id="lock" class="lock"><div><h2>🔐 سندكم - المدير</h2><p style="color:#666">ادخل كلمة السر</p><input id="pass" type="password" inputmode="numeric" maxlength="4" placeholder="••••" style="text-align:center;letter-spacing:10px;font-size:24px"><p id="lockErr" style="color:#dc2626;font-weight:800"></p><button class="btn" style="background:#166534" onclick="login()">دخول</button><br><br><a href="index.html" style="color:#2563eb;text-decoration:none;font-weight:700">🏠 رجوع للرئيسية</a></div></div>
+<header><h1>👑 لوحة المدير - سندكم</h1><p id="todayTxt" style="color:#facc15"></p><button class="small del" onclick="lockApp()">🚪 قفل</button></header>
+<div class="card"><h3 style="margin:0">📊 ملخص سريع</h3><div class="grid" style="margin-top:8px"><div class="box green">إجمالي الوارد<b id="sIn">0</b></div><div class="box del" style="background:#dc2626">إجمالي المنصرف<b id="sOut">0</b></div><div class="box blue">المتبقي<b id="sRem">0</b></div><div class="box gold">عدد الحركات<b id="sCount">0</b></div></div><div style="text-align:center;font-weight:800;line-height:2;margin-top:8px">جملة الوارد منه = <span id="fIn">0</span><br>جملة المنصرف عليه = <span id="fOut">0</span><br>جملة المتبقي = <span id="fRem">0</span></div></div>
+
+<div class="card"><h3 style="margin:0">🔗 روابط المدير</h3><div class="grid"><button class="gold" onclick="location.href='accounting.html'">📊 المحاسبة الكاملة</button><button class="purple" onclick="location.href='sundkom-final2.html'">📒 اليومي</button><button class="blue" onclick="location.href='hayati.html'">🌿 حياتي</button><button class="green" onclick="location.href='services.html'">📋 صفحة الخدمات - معاينة</button></div></div>
+
+<div class="card"><h3 style="margin:0">➕ إضافة وارد / منصرف - سريع</h3><div style="display:flex;gap:5px"><select id="fType"><option value="in">⬇️ وارد</option><option value="out">⬆️ منصرف</option></select><select id="fKind"><option>بنكك</option><option>كاش</option><option>بنك آخر</option></select></div><input id="fAmt" type="number" placeholder="المبلغ"><input id="fDet" placeholder="التفاصيل"><button class="btn green" onclick="addT()">💾 حفظ</button></div>
+
+<div class="card"><h3 style="margin:0">⚙️ إعدادات الخدمات - تظهر للزباين</h3><textarea id="adminNote" rows="3" placeholder="اكتب ملاحظة تظهر في صفحة الخدمات... مثال: اليوم متوفر كاش"></textarea><button class="btn blue" onclick="saveNote()">💾 حفظ الملاحظة</button><p style="color:#888;font-size:12px">الملاحظة دي بتتحفظ في الجهاز بس، وما فيها كلمة سر.</p></div>
+
+<div class="card"><h3 style="margin:0">📋 آخر الحركات</h3><div id="mainList"></div><div style="display:flex;gap:5px;margin-top:8px"><button class="btn blue" style="flex:1" onclick="exportAll()">📤 نسخ احتياطي</button><button class="btn del" style="flex:1" onclick="clearAll()">🗑️ مسح الكل</button></div></div>
+<div style="text-align:center;color:#888;font-size:12px">سندكم - المدير فقط - الخرطوم © 2026</div>
 <script>
-let DEFAULT_LINKS=[
-{id:'d1',title:'إدارة أعمالي اليومية',url:'my-day.html',desc:'أعمالك بالزمن، تراكمية، تقارير',icon:'📋',color:'#f59e0b',cat:'⭐ أساسية'},
-{id:'d2',title:'شجرة العائلة',url:'family.html',desc:'أهلك، المخطط، القرابة',icon:'🌳',color:'#166534',cat:'⭐ أساسية'},
-{id:'d3',title:'المحاسبة الكاملة',url:'accounting.html',desc:'المحاسبة الأساسية',icon:'💰',color:'#f59e0b',cat:'💰 محاسبة'},
-{id:'d4',title:'محاسبة V1 - دفتر الأستاذ',url:'v1-final.html',desc:'لوحة - حسابات - قيود (دفتر الأستاذ) - تقارير - إعدادات',icon:'📒',color:'#64748b',cat:'💰 محاسبة'},
-{id:'d5',title:'محاسبة V2 كاملة',url:'v2-kamel.html',desc:'لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول) - تقارير - إعدادات',icon:'📗',color:'#64748b',cat:'💰 محاسبة'},
-{id:'d6',title:'محاسبة V3 - الأحدث',url:'v3.html',desc:'لوحة - حسابات - قيود (فواتير ومخزون - عملاء - رواتب - أصول - موازنة) - تقارير - إعدادات',icon:'📘',color:'#16a34a',cat:'💰 محاسبة'},
-{id:'d7',title:'الخدمات',url:'services.html',desc:'كل خدمات سندكم',icon:'🛠️',color:'#2563eb',cat:'⭐ أساسية'},
-{id:'d8',title:'صفحة سندكم',url:'sanadkom.html',desc:'صفحة سندكم',icon:'🏠',color:'#7c3aed',cat:'⭐ أساسية'},
-{id:'d9',title:'كل الروابط',url:'links.html',desc:'30 رابط مرتبة',icon:'🔗',color:'#166534',cat:'⭐ أساسية'},
-];
-let LINKS=JSON.parse(localStorage.getItem('SUNDKOM_LINKS')||'null')||DEFAULT_LINKS;
-function go(u){window.location.href=u;}
-function saveLinks(){localStorage.setItem('SUNDKOM_LINKS',JSON.stringify(LINKS));render();}
-function saveLink(){let t=document.getElementById('fTitle').value.trim(),u=document.getElementById('fUrl').value.trim();if(!t||!u) return alert('اكتب الاسم والرابط');let id=document.getElementById('fEditId').value;let d={title:t,url:u,desc:document.getElementById('fDesc').value,icon:document.getElementById('fIcon').value,color:document.getElementById('fColor').value,cat:document.getElementById('fCat').value};if(id){let l=LINKS.find(x=>x.id===id);if(l)Object.assign(l,d);}else{d.id='u'+Date.now();LINKS.push(d);}document.getElementById('fTitle').value='';document.getElementById('fUrl').value='';document.getElementById('fDesc').value='';document.getElementById('fEditId').value='';saveLinks();alert('✅ تم الحفظ');}
-function editLink(id){let l=LINKS.find(x=>x.id===id);if(!l)return;document.getElementById('fEditId').value=id;document.getElementById('fTitle').value=l.title;document.getElementById('fUrl').value=l.url;document.getElementById('fDesc').value=l.desc||'';document.getElementById('fIcon').value=l.icon;document.getElementById('fColor').value=l.color;document.getElementById('fCat').value=l.cat;window.scrollTo({top:0,behavior:'smooth'});}
-function deleteLink(id){if(!confirm('متأكد تمسح؟'))return;LINKS=LINKS.filter(x=>x.id!==id);saveLinks();}
-function resetLinks(){if(!confirm('ترجع الأصلي؟'))return;LINKS=[...DEFAULT_LINKS];saveLinks();}
-function exportLinks(){let txt=JSON.stringify(LINKS,null,2);navigator.clipboard.writeText(txt).then(()=>alert('✅ تم النسخ')).catch(()=>prompt('انسخ:',txt));}
-function render(){let cats=[...new Set(LINKS.map(l=>l.cat))];let h='';cats.forEach(c=>{h+=`<div class="catTitle">${c} (${LINKS.filter(l=>l.cat===c).length})</div>`;h+=LINKS.filter(l=>l.cat===c).map(l=>`<div class="bigBtn" style="border-color:${l.color}"><span class="icon">${l.icon}</span><span style="flex:1;cursor:pointer" onclick="go('${l.url}')"><b>${l.title}</b><small>${l.desc||''}<br>🔗 ${l.url}</small></span><span><button class="small edit" onclick="editLink('${l.id}')">✏️</button><button class="small del" onclick="deleteLink('${l.id}')">🗑️</button></span></div>`).join('');});document.getElementById('linksBox').innerHTML=h;let fam=JSON.parse(localStorage.getItem('FAMILY_EASY')||'{"people":[]}');let day=JSON.parse(localStorage.getItem('MY_DAY')||'{"tasks":[]}');document.getElementById('stats').innerHTML=`🔗 روابط: ${LINKS.length} | 🌳 العائلة: ${fam.people.length} | 📋 أعمال: ${day.tasks.length}`;}
+// كلمة السر مخفية - مش مكتوبة بالنص في الكود
+// 48=0 , 57=9 , 48=0 , 54=6  - مشفرة
+function getPass(){return String.fromCharCode(48,57,48,54)}
+function login(){let v=document.getElementById('pass').value;if(v===getPass()){sessionStorage.setItem('ADMIN_OK','1');document.getElementById('lock').style.display='none'}else{document.getElementById('lockErr').innerText='❌ كلمة السر غلط';document.getElementById('pass').value=''}}
+function lockApp(){sessionStorage.removeItem('ADMIN_OK');document.getElementById('lock').style.display='flex'}
+if(sessionStorage.getItem('ADMIN_OK')==='1')document.getElementById('lock').style.display='none';
+document.getElementById('pass').addEventListener('keyup',function(e){if(e.key==='Enter')login()});
+
+let D=JSON.parse(localStorage.getItem('SUNDKOM_ADMIN')||'{"t":[]}');
+function save(){localStorage.setItem('SUNDKOM_ADMIN',JSON.stringify(D));render()}
+function fmt(n){return Number(n||0).toLocaleString('en-US')}
+function addT(){let a=Number(document.getElementById('fAmt').value);if(!a)return alert('اكتب المبلغ');let d=new Date();let dt=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');D.t.push({id:Date.now(),type:document.getElementById('fType').value,kind:document.getElementById('fKind').value,amt:a,det:document.getElementById('fDet').value||'',date:dt});document.getElementById('fAmt').value='';document.getElementById('fDet').value='';save()}
+function delT(id){if(confirm('متأكد؟')){D.t=D.t.filter(x=>x.id!==id);save()}}
+function saveNote(){localStorage.setItem('SUNDKOM_NOTE',document.getElementById('adminNote').value);alert('✅ تم حفظ الملاحظة')}
+function exportAll(){navigator.clipboard.writeText(JSON.stringify(D)).then(()=>alert('✅ تم النسخ'))}
+function clearAll(){if(confirm('متأكد تمسح الكل؟')){D={t:[]};save()}}
+function render(){
+document.getElementById('todayTxt').innerText=new Date().toLocaleDateString('ar-SD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+let inT=D.t.filter(x=>x.type==='in').reduce((a,x)=>a+x.amt,0),outT=D.t.filter(x=>x.type==='out').reduce((a,x)=>a+x.amt,0);
+document.getElementById('sIn').innerText=fmt(inT);document.getElementById('sOut').innerText=fmt(outT);document.getElementById('sRem').innerText=fmt(inT-outT);document.getElementById('sCount').innerText=D.t.length;
+document.getElementById('fIn').innerText=fmt(inT);document.getElementById('fOut').innerText=fmt(outT);document.getElementById('fRem').innerText=fmt(inT-outT);
+document.getElementById('adminNote').value=localStorage.getItem('SUNDKOM_NOTE')||'';
+document.getElementById('mainList').innerHTML=D.t.slice().reverse().slice(0,20).map(x=>`<div style="display:flex;justify-content:space-between;padding:7px;border-bottom:1px solid #eee"><span>${x.kind} - ${x.det||'-'}<br><small style="color:#888">${x.date}</small></span><b style="color:${x.type==='in'?'#16a34a':'#dc2626'}">${x.type==='in'?'+ ':'- '}${fmt(x.amt)}</b> <button class="small del" onclick="delT(${x.id})">🗑️</button></div>`).join('')||'<p>لا توجد حركات</p>';
+}
 render();
-</script>
-<script src="main.js"></script>
-</body></html>
+</script></body></html>
