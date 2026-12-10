@@ -3,35 +3,121 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>الخدمات - سندكم</title>
+<title>سندكم - خدماتنا</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui;background:#f1f5f9}
-header{background:#0f766e;color:#fff;padding:16px;text-align:center}
-header a{color:#fff;font-weight:bold;text-decoration:none}
-main{padding:12px;max-width:800px;margin:auto}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.svc{background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:16px;text-align:center;cursor:pointer}
-.add{width:100%;background:#0f766e;color:#fff;border:0;padding:12px;border-radius:10px;font-weight:bold;margin-top:10px}
+*{box-sizing:border-box;font-family:system-ui}
+body{background:#fefce8;margin:0;padding:12px}
+header{background:#166534;color:#fff;padding:18px;border-radius:16px;text-align:center}
+header img{width:70px;height:70px;border-radius:50%;background:#fff;object-fit:cover;border:3px solid #facc15}
+.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px #ddd}
+.price{background:#fef3c7;padding:10px;border-radius:10px;text-align:center;font-weight:800;margin:6px 0}
+.price b{font-size:20px;color:#166534}
+a{display:block;text-decoration:none;color:#fff;padding:12px;border-radius:10px;margin:6px 0;text-align:center;font-weight:800}
+.green{background:#16a34a}
+.blue{background:#2563eb}
+.gold{background:#d97706}
+.dark{background:#0f172a}
+.purple{background:#7c3aed}
+.small{font-size:12px;color:#666;text-align:center}
+.phoneBox{background:#0f172a;color:#fff;padding:12px;border-radius:12px;text-align:center}
+.phoneBox b{font-size:24px;letter-spacing:1px;color:#facc15;display:block;direction:ltr}
+.list{line-height:2}
+.list b{color:#166534}
 </style>
 </head>
 <body>
-<header><h1 style="margin:0">🛠️ خدمات سندكم</h1><p><a href="index.html">⬅️ الرئيسية</a></p></header>
-<main>
-<div class="grid">
-<div class="svc" onclick="go('سباكة')"><div style="font-size:32px">🚰</div><b>سباكة</b><br><small>تصليح مواسير - حمامات</small></div>
-<div class="svc" onclick="go('كهرباء')"><div style="font-size:32px">⚡</div><b>كهرباء</b><br><small>تمديدات - صيانة</small></div>
-<div class="svc" onclick="go('توصيل')"><div style="font-size:32px">🛵</div><b>توصيل</b><br><small>توصيل سريع الخرطوم</small></div>
-<div class="svc" onclick="go('صيانة')"><div style="font-size:32px">🔧</div><b>صيانة</b><br><small>صيانة عامة</small></div>
-<div class="svc" onclick="go('بناء')"><div style="font-size:32px">🏗️</div><b>بناء</b><br><small>بناء وتشطيب</small></div>
-<div class="svc" onclick="go('نظافة')"><div style="font-size:32px">🧹</div><b>نظافة</b><br><small>نظافة منازل ومكاتب</small></div>
+
+<header>
+<img src="logo.png" alt="سندكم">
+<h1>💰 سندكم</h1>
+<p style="color:#facc15">خدماتنا - الخرطوم</p>
+</header>
+
+<!-- الرقم الواحد -->
+<div class="card">
+<h3 style="margin:0">📞 رقمنا الواحد فقط</h3>
+<div class="phoneBox" style="margin-top:8px">واتساب / اتصال مباشر<b>249905662093+</b></div>
+<a class="green" href="https://wa.me/249905662093">💬 واتساب - 249905662093+</a>
+<a class="blue" href="tel:249905662093">📞 اتصال - 249905662093+</a>
 </div>
-<div style="background:#fff;border-radius:14px;padding:14px;margin-top:12px;text-align:center">
-<h3>📞 0905662093 - 0900766688</h3>
-<button class="add" style="background:#25D366" onclick="window.open('https://wa.me/249905662093?text='+encodeURIComponent('سلام عليكم، سندكم 👋'),'_blank')">💬 واتساب سندكم</button>
+
+<!-- بنكك -->
+<div class="card">
+<h3 style="margin:0">⬇️ بنكك</h3>
+<div class="price">تحويل بنكك<br><b>سريع وآمن - إشعار فوري</b></div>
+<p class="list">
+✅ تحويل لأي حساب بنكك<br>
+✅ إشعار فوري بعد التحويل<br>
+✅ متاح طول اليوم<br>
+للطلب: <b>249905662093+</b>
+</p>
+<a class="green" href="https://wa.me/249905662093?text=عايز تحويل بنكك">اطلب بنكك - 249905662093+</a>
 </div>
-</main>
-<script>
-function go(s){window.open('https://wa.me/249905662093?text='+encodeURIComponent('سلام عليكم، داير خدمة: '+s),'_blank')}
-</script>
+
+<!-- كاش -->
+<div class="card">
+<h3 style="margin:0">💵 كاش</h3>
+<div class="price">كاش مقابل بنكك<br><b>اسألنا عن السعر اليوم - واتساب</b></div>
+<p class="list">
+✅ تستلم كاشك فوراً<br>
+✅ بدون انتظار<br>
+للطلب: <b>249905662093+</b>
+</p>
+<a class="gold" href="https://wa.me/249905662093?text=عايز كاش">اطلب كاش - 249905662093+</a>
+</div>
+
+<!-- تحويلات -->
+<div class="card">
+<h3 style="margin:0">🔄 تحويلات</h3>
+<div class="price">تحويل لأي حساب<br><b>249905662093+</b></div>
+<p class="list">
+✅ بنكك<br>
+✅ بنك آخر<br>
+✅ كاش<br>
+للطلب: <b>249905662093+</b>
+</p>
+<a class="blue" href="https://wa.me/249905662093?text=عايز تحويل">اطلب تحويل - 249905662093+</a>
+</div>
+
+<!-- سداد فواتير -->
+<div class="card">
+<h3 style="margin:0">🧾 سداد فواتير</h3>
+<div class="price">كهربا - نت - رصيد<br><b>249905662093+</b></div>
+<p class="list">
+✅ سداد كهربا<br>
+✅ شحن رصيد - نت<br>
+✅ سداد فوري بإشعار<br>
+للطلب: <b>249905662093+</b>
+</p>
+<a class="dark" href="https://wa.me/249905662093?text=عايز اسدد فاتورة">اسدد فاتورة - 249905662093+</a>
+</div>
+
+<!-- شحن -->
+<div class="card">
+<h3 style="margin:0">📱 شحن وتغذية</h3>
+<div class="price">شحن حسابك<br><b>249905662093+</b></div>
+<p>تغذية حساب بنكك أو أي حساب<br>للطلب: <b>249905662093+</b></p>
+<a class="purple" href="https://wa.me/249905662093?text=عايز اشحن حسابي">اشحن حسابي - 249905662093+</a>
+</div>
+
+<!-- كيف تطلب -->
+<div class="card">
+<h3 style="margin:0">ℹ️ كيف تطلب؟</h3>
+<p class="list">
+1. اضغط واتساب<br>
+2. اكتب الخدمة العايزها<br>
+3. بنرد عليك فوراً<br><br>
+رقمنا الوحيد: <b>249905662093+</b><br>
+مافي رقم تاني - لو زول اداك رقم تاني ما تتعامل معاه
+</p>
+</div>
+
+<!-- رجوع -->
+<div class="card">
+<a class="dark" href="index.html">🏠 رجوع للرئيسية</a>
+</div>
+
+<p class="small">سندكم - الخرطوم © 2026 - 249905662093+</p>
+
 </body>
-</html>
+  </html>
