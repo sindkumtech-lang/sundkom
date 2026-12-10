@@ -20,4 +20,5 @@
 let clicks=0;
 function adminClick(){clicks++;if(clicks>=3){document.getElementById('adminBox').classList.remove('hidden');clicks=0}else{setTimeout(()=>{clicks=0},2000)}}
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
 </body></html>
