@@ -1,6 +1,4 @@
-// سندكم - زر فوق: السابق / الرئيسية / التالي + زر تحت: الرئيسية
-// نسخة نظيفة - v3 - بدون تكرار
-
+// سندكم - الزباين: بدون أزرار فوق - باقي الصفحات: فوق + تحت
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
@@ -18,10 +16,14 @@ self.addEventListener('fetch', e => {
       let isHome = url.endsWith('index.html') || url.endsWith('/') || url.endsWith('sundkom');
       if (isHome) return res;
 
-      // ترتيب الصفحات
+      // صفحة الزباين - بدون أزرار فوق ولا تحت - نظيفة تماماً
+      let isCustomer = url.endsWith('services.html');
+      if (isCustomer) return res;
+
+      // ترتيب الصفحات - للمدير وباقي الصفحات فقط
       let pages = ['index.html','services.html','sundkom-final2.html','accounting.html','hayati.html','family.html'];
       let cur = pages.findIndex(p => url.endsWith(p));
-      if (cur === -1) cur = 1;
+      if (cur === -1) cur = 2;
 
       let prev = cur > 0 ? pages[cur-1] : pages[pages.length-1];
       let next = cur < pages.length-1 ? pages[cur+1] : pages[0];
