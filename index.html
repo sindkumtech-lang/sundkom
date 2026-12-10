@@ -1,9 +1,23 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>سندكم</title>
-<style>*{box-sizing:border-box;font-family:system-ui}body{background:#fefce8;margin:0;padding:12px}header{background:#166534;color:#fff;padding:22px;border-radius:16px;text-align:center}header img{width:80px;height:80px;border-radius:50%;background:#fff;object-fit:cover}header h1{margin:8px 0 0;font-size:26px}</style></head>
-<body>
-<header><img src="logo.png" onerror="this.style.display='none'"><h1>🏠 سندكم</h1><p>الصفحة فارغة - جاهزة للبناء من جديد</p></header>
-</body></html>
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم</title></head>
-<body>
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>سندكم - خدمات</title>
+<style>*{box-sizing:border-box;font-family:system-ui}body{background:#fefce8;margin:0;padding:12px}header{background:#166534;color:#fff;padding:18px;border-radius:16px;text-align:center}header img{width:70px;height:70px;border-radius:50%;background:#fff;object-fit:cover;border:3px solid #facc15}.card{background:#fff;padding:14px;border-radius:14px;margin:10px 0;box-shadow:0 2px 8px #ddd}a{display:block;text-decoration:none;color:#fff;padding:12px;border-radius:10px;margin:6px 0;text-align:center;font-weight:800}.green{background:#16a34a}.blue{background:#2563eb}.gold{background:#d97706}.purple{background:#7c3aed}.dark{background:#0f172a}.red{background:#dc2626}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}.small{font-size:12px;color:#666;text-align:center}.hidden{display:none}</style></head><body>
+<header><img id="logoImg" src="logo.png" onclick="adminClick()"><h1>💰 سندكم</h1><p style="color:#facc15">خدمات مالية - الخرطوم</p><small style="color:#dcfce7">اضغط على اللوجو 3 مرات لدخول المدير</small></header>
+
+<div class="card"><h3 style="margin:0">👋 للزباين</h3>
+<a class="green" href="services.html">📋 خدماتنا وأسعارنا</a>
+<a class="blue" href="https://wa.me/249905662093">💬 واتساب سندكم</a>
+</div>
+
+<div id="adminBox" class="card hidden"><h3 style="margin:0">👑 للمدير - خاص</h3>
+<a class="dark" href="Admin.html">🔐 دخول المدير</a>
+<div class="grid"><a class="gold" href="accounting.html">📊 المحاسبة الكاملة</a><a class="purple" href="sundkom-final2.html">📒 اليومي - وارد / منصرف</a></div>
+<a class="blue" href="hayati.html">🌿 حياتي - إدارة يومي</a>
+<a class="red" href="family.html">👨‍👩‍👧 العائلة</a>
+</div>
+
+<div class="card"><h3 style="margin:0">ℹ️ عن سندكم</h3><p>سندكم لخدمات - بنكك / كاش / تحويلات / سداد فواتير<br>جملة الوارد منه = الناتج<br>جملة المنصرف عليه = الناتج<br>جملة المتبقي = الناتج</p></div>
+<p class="small">سندكم - الخرطوم © 2026</p>
+<script>
+let clicks=0;
+function adminClick(){clicks++;if(clicks>=3){document.getElementById('adminBox').classList.remove('hidden');clicks=0}else{setTimeout(()=>{clicks=0},2000)}}
+</script>
 </body></html>
