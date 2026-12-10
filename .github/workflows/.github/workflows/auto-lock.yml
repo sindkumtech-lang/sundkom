@@ -1,0 +1,46 @@
+name: 🔐 قفل تلقائي لكل الصفحات
+
+on:
+  push:
+    branches: [ main ]
+    paths: [ '*.html' ]
+
+permissions:
+  contents: write
+
+jobs:
+  auto-lock:
+    # ما تشتغل لو الكوميت ده هو نفسو من البوت - عشان ما تعمل حلقة
+    if: "!contains(github.event.head_commit.message, '🔐 قفل تلقائي')"
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: إضافة lock.js تلقائياً
+        run: |
+          for f in *.html; do
+            # تخطي الرئيسية وخدماتنا - مفتوحين
+            if [ "$f" = "index.html" ] || [ "$f" = "services.html" ]; then
+              echo "تخطي $f - مفتوحة"
+              continue
+            fi
+            # لو الصفحة فيها lock.js أصلاً - تخطي
+            if grep -q "lock.js" "$f"; then
+              echo "تخطي $f - فيها قفل أصلاً"
+              continue
+            fi
+            # أضف سطر القفل بعد <head> - حتى لو فيه خصائص
+            # بيشتغل مع <head> و <head lang="ar"> و <head ...>
+            perl -i -pe 's|<head[^>]*>|$&<script src="lock.js"></script>| if !$done; $done=1 if /<head/' "$f"
+            echo "تم قفل $f ✅"
+          done
+
+      - name: حفظ التعديل
+        run: |
+          git config user.name "sundkom-bot"
+          git config user.email "bot@sundkom.com"
+          git add *.html
+          git diff --cached --quiet || git commit -m "🔐 قفل تلقائي - إضافة lock.js [skip ci]"
+          git push
